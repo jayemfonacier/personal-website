@@ -7,7 +7,19 @@ from playwright.sync_api import sync_playwright
 
 def check(page):
     titles = page.locator('#projects .project-title').all_text_contents()
-    assert page.locator('.project-card').filter(has_text='Marketing Automation').locator('.project-period').inner_text() == '2025–Dec 2026'
+    periods = page.locator('#projects .project-period').all_text_contents()
+    assert periods == (
+        ['Dec 2026–Present'] * 4 + ['2025–Dec 2026', '2025', '2025']
+        + ['2024–Present'] * 4 + ['2024', '2024', '2020–2024', '2019–2020',
+                                  '2018–2019', '2017–2018', '2016–2017']
+    )
+    assert page.locator('.project-card:visible').evaluate_all("""cards => cards.every(card => {
+        const date = card.querySelector('.project-period').getBoundingClientRect()
+        const box = card.getBoundingClientRect()
+        const title = card.querySelector('.project-title').getBoundingClientRect()
+        return date.width > 0 && date.height > 0 && date.left >= box.left &&
+            date.right <= box.right && (date.top >= title.bottom || date.left >= title.right)
+    })""")
     assert not page.locator('#projects a, #projects [href], #projects [src]').count()
     skills = page.locator('#skills .skill-item').all_text_contents()
     assert titles[:2] == ['Schedule Automation', 'Game Prototyping']
