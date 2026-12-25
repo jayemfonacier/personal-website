@@ -1,11 +1,38 @@
 """Exercise the static homepage through a loopback server."""
 import os
+import re
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 from playwright.sync_api import sync_playwright
 
 
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def date_key(value, *, end=False):
+    match = re.fullmatch(r"(?:([A-Z][a-z]{2}) )?([1-9][0-9]{3})", value)
+    assert match, "Expected a year or month and year"
+    month, year = match.groups()
+    if month:
+        assert month in MONTHS, "Unknown month"
+        return int(year), MONTHS.index(month) + 1
+    return int(year), 12 if end else 1
+
+
+def check_periods(cards):
+    for labels in cards:
+        assert len(labels) == 1, "Each card needs exactly one period"
+        start, separator, end = labels[0].partition("–")
+        first = date_key(start)
+        if separator and end != "Present":
+            assert first <= date_key(end, end=True), "End precedes start"
+
+
 def check(page):
+    check_periods(page.locator('#projects .project-card').evaluate_all("""
+        cards => cards.map(card => Array.from(
+            card.querySelectorAll('.project-period'), el => el.textContent.trim()))
+    """))
     titles = page.locator('#projects .project-title').all_text_contents()
     periods = page.locator('#projects .project-period').all_text_contents()
     assert periods == (
@@ -50,6 +77,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), SimpleHTTPRequestHandler) as server, 
         page = browser.new_page(viewport={'width': width, 'height': 800})
         page.route('https://**/*', lambda route: route.abort())
         page.goto(f'http://127.0.0.1:{server.server_port}/')
+        # Keep anchor navigation deterministic while checking card geometry.
+        page.add_style_tag(content="html { scroll-behavior: auto !important }")
         for theme in ['light', 'dark']:
             assert page.locator('html').get_attribute('data-theme') == theme
             for section in ['projects', 'skills']:
