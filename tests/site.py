@@ -7,11 +7,20 @@ from playwright.sync_api import sync_playwright
 
 def check(page):
     titles = page.locator('#projects .project-title').all_text_contents()
-    assert page.locator('.project-period').nth(2).inner_text() == '2025–Dec 2026'
+    assert page.locator('.project-card').filter(has_text='Marketing Automation').locator('.project-period').inner_text() == '2025–Dec 2026'
     assert not page.locator('#projects a, #projects [href], #projects [src]').count()
     skills = page.locator('#skills .skill-item').all_text_contents()
     assert titles[:2] == ['Schedule Automation', 'Game Prototyping']
-    assert len(titles) == len(set(titles)) == 16
+    assert len(titles) == len(set(titles)) == 18
+    for title, detail in [
+        ('Schedule Automation', '30 minutes'),
+        ('Game Prototyping', 'versioned saves'),
+        ('Health Record Dashboard', 'upcoming screenings'),
+        ('Travel Track Import & Export', 'repeat GPX uploads'),
+        ('Business Hours Scheduling', 'original time'),
+    ]:
+        card = page.locator('.project-card').filter(has_text=title)
+        assert detail in card.locator('.project-desc').text_content()
     assert len(skills) == len(set(skills)) == 57
     assert {'PowerShell', 'Calendar Automation', 'Micro-batch Processing',
             'Pipeline Unit Testing', 'SharePoint', 'SQL', 'Codex', 'Claude (including Cowork)', 'ChatGPT'} <= set(skills)
