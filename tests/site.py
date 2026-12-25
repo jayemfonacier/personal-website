@@ -36,7 +36,7 @@ def check(page):
     titles = page.locator('#projects .project-title').all_text_contents()
     periods = page.locator('#projects .project-period').all_text_contents()
     assert periods == (
-        ['Dec 2026–Present'] * 4 + ['2025–Dec 2026', '2025', '2025']
+        ['Dec 2026–Present'] * 5 + ['2025–Dec 2026', '2025', '2025']
         + ['2024–Present'] * 4 + ['2024', '2024', '2020–2024', '2019–2020',
                                   '2018–2019', '2017–2018', '2016–2017']
     )
@@ -49,9 +49,10 @@ def check(page):
     })""")
     assert not page.locator('#projects a, #projects [href], #projects [src]').count()
     skills = page.locator('#skills .skill-item').all_text_contents()
-    assert titles[:2] == ['Schedule Automation', 'Game Prototyping']
-    assert len(titles) == len(set(titles)) == 18
+    assert titles[:3] == ['AI-Assisted Project Operations Dashboard', 'Schedule Automation', 'Game Prototyping']
+    assert len(titles) == len(set(titles)) == 19
     for title, detail in [
+        ('AI-Assisted Project Operations Dashboard', 'save checkpoints locally'),
         ('Schedule Automation', '30 minutes'),
         ('Game Prototyping', 'versioned saves'),
         ('Health Record Dashboard', 'upcoming screenings'),
@@ -95,14 +96,14 @@ with ThreadingHTTPServer(('127.0.0.1', 0), SimpleHTTPRequestHandler) as server, 
                 if section == 'projects':
                     backwards = False
                     buttons = page.locator('#work-pages button')
-                    for number in [1, 2, 3, 2, 1]:
+                    for number in [1, 2, 3, 4, 3, 2, 1]:
                         assert buttons.first.is_disabled() == (number == 1)
-                        assert buttons.last.is_disabled() == (number == 3)
-                        assert page.locator('#work-pages span').inner_text() == f'Page {number} of 3'
+                        assert buttons.last.is_disabled() == (number == 4)
+                        assert page.locator('#work-pages span').inner_text() == f'Page {number} of 4'
                         visible = page.locator('.project-card:visible .project-title')
                         assert visible.all_text_contents() == page.locator('.project-title').all_text_contents()[(number-1)*6:number*6]
                         check(page)
-                        if number == 3:
+                        if number == 4:
                             backwards = True
                         if number == 1 and backwards:
                             break
@@ -116,7 +117,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), SimpleHTTPRequestHandler) as server, 
                 assert not issues, issues
             print(width, theme, 'passed')
             page.locator('#themeToggle').press('Enter')
-        page.evaluate("showWorkPage(3)")
+        page.evaluate("showWorkPage(4)")
         for size in [7, 6, 0]:
             page.evaluate("""size => {
                 grid.replaceChildren(...Array.from(grid.children).slice(0, size))
