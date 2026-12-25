@@ -10,6 +10,29 @@ visible copy. Leave out identifying combinations of details and private links.
 The grid shows six cards per page. After replacing the list, call
 `showWorkPage()` to return to the first page.
 
+## Work Log timelines
+
+On every website update, a private maintainer or scheduled reviewer checks
+repository metadata and meaningful activity. Publish only anonymised periods.
+Keep repository mappings, credentials, source details and project or client
+names out of public files, commits and pull requests. Never query private
+repositories from the browser.
+
+1. Verify a start for each card. Use the GitHub repository creation month
+   as a proxy when available. Otherwise use the earliest verified commit or
+   source and record the fallback privately. Preserve professional dates and
+   year-only precision. Hold undated additions for verification. Never guess.
+2. Owner-confirmed end dates take precedence. Otherwise use `Dec 2026–Present`
+   style for confirmed ongoing work. Check substantive changes such as features,
+   fixes and tests. Ignore routine bot updates and timestamp-only changes.
+3. After three calendar months without meaningful activity, replace `Present`
+   with the last meaningful activity month. For example, activity on 15 Jan
+   becomes inactive on 15 Apr, with Jan as the end month. This indicates
+   inactivity only. Never infer successful completion. Restore `Present` when
+   substantive work resumes unless an owner-confirmed end still applies.
+4. If evidence is unavailable, leave verified dates intact and flag the gap
+   privately. Review all changed periods before updating test expectations.
+
 ## Checks
 
 With Python Playwright and Chromium installed, run `python tests/site.py`.
