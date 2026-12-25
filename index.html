@@ -476,6 +476,32 @@ h1.hero-name {
   letter-spacing: 0.01em;
 }
 
+.project-card[hidden] { display: none; }
+.project-header { flex-wrap: wrap; }
+#projects .project-period, #projects .section-label { color: var(--secondary); }
+#work-title { scroll-margin-top: 88px; }
+#work-pages:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  font-size: 0.84rem;
+}
+#work-pages button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--muted-border);
+  border-radius: var(--radius-sm);
+  color: var(--body);
+  background: var(--surface);
+  font: inherit;
+  cursor: pointer;
+}
+#work-pages button:disabled { color: var(--secondary); cursor: default; }
+#work-pages button:focus-visible { outline: 2px solid var(--accent); }
+
 /* ─── SKILLS ─── */
 .skills-grid {
   display: grid;
@@ -1011,10 +1037,10 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
   <div class="container">
     <div class="reveal">
       <div class="section-label">Work Log</div>
-      <h2 class="section-title">Work Log</h2>
+      <h2 class="section-title" id="work-title" tabindex="-1">Work Log</h2>
     </div>
     <div class="reveal">
-      <div class="projects-grid">
+      <div class="projects-grid" id="work-items">
 
       <!-- 2025–Present -->
       <div class="project-card">
@@ -1281,6 +1307,11 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
         </div>
       </div>
 
+    </div>
+    <div id="work-pages" role="group" aria-label="Work Log pages" hidden>
+      <button type="button" aria-controls="work-items">Previous</button>
+      <span role="status"></span>
+      <button type="button" aria-controls="work-items">Next</button>
     </div>
     </div>
   </div>
@@ -1583,6 +1614,37 @@ navLinks.querySelectorAll('a').forEach(link => {
     mobileToggle.textContent = '☰';
   });
 });
+// Work Log
+const grid = document.getElementById('work-items');
+const pager = document.getElementById('work-pages');
+const [previous, next] = pager.querySelectorAll('button');
+const pageSize = 6;
+let currentPage = 1;
+
+function showWorkPage(page = 1) {
+  const cards = Array.from(grid.children);
+  const total = Math.ceil(cards.length / pageSize);
+  currentPage = Math.max(1, Math.min(page, total));
+  cards.forEach((card, index) => {
+    card.hidden = Math.floor(index / pageSize) !== currentPage - 1;
+  });
+  pager.hidden = total <= 1;
+  previous.disabled = currentPage === 1;
+  next.disabled = currentPage >= total;
+  pager.querySelector('[role="status"]').textContent = total ? `Page ${currentPage} of ${total}` : '';
+}
+
+function changeWorkPage(step) {
+  showWorkPage(currentPage + step);
+  const heading = document.getElementById('work-title');
+  heading.focus({ preventScroll: true });
+  heading.scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+
+previous.addEventListener('click', () => changeWorkPage(-1));
+next.addEventListener('click', () => changeWorkPage(1));
+showWorkPage();
+
 // ─── SCROLL REVEAL ───
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
