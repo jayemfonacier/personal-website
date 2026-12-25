@@ -4,6 +4,9 @@ The site uses static HTML, CSS and JavaScript in index.html. No build is require
 Run `python -m http.server 8000 --bind 127.0.0.1` and open http://127.0.0.1:8000/.
 Use Work Log and Skills in the navigation. Review the narrow menu and both themes.
 
+Keep Work Log cards in display order. Use generic capabilities, confirmed periods
+and non-sensitive outcomes. Review tags, icons, comments and attributes as well as
+visible copy. Leave out identifying combinations of details and private links.
 The grid shows six cards per page. After replacing the list, call
 `showWorkPage()` to return to the first page.
 

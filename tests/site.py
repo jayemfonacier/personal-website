@@ -6,7 +6,16 @@ from playwright.sync_api import sync_playwright
 
 
 def check(page):
-    for selector in ['.project-card:visible',]:
+    titles = page.locator('#projects .project-title').all_text_contents()
+    assert page.locator('.project-period').nth(2).inner_text() == '2025–Dec 2026'
+    assert not page.locator('#projects a, #projects [href], #projects [src]').count()
+    skills = page.locator('#skills .skill-item').all_text_contents()
+    assert titles[:2] == ['Schedule Automation', 'Game Prototyping']
+    assert len(titles) == len(set(titles)) == 16
+    assert len(skills) == len(set(skills)) == 57
+    assert {'PowerShell', 'Calendar Automation', 'Micro-batch Processing',
+            'Pipeline Unit Testing', 'SharePoint', 'SQL', 'Codex', 'Claude (including Cowork)', 'ChatGPT'} <= set(skills)
+    for selector in ['.project-card:visible', '.skill-item']:
         assert page.locator(selector).evaluate_all(
             'els => els.every(e => e.innerText.trim() && e.scrollWidth <= e.clientWidth + 1)')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -52,7 +61,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), SimpleHTTPRequestHandler) as server, 
             check(page)
             if os.getenv("AXE_JS"):
                 page.add_script_tag(path=os.environ["AXE_JS"])
-                issues = page.evaluate("""async () => (await axe.run('#projects'))
+                issues = page.evaluate("""async () => (await axe.run('#projects, #skills'))
                     .violations.map(v => [v.id, v.nodes[0].target])""")
                 assert not issues, issues
             print(width, theme, 'passed')
