@@ -40,13 +40,13 @@
   if(initial==='allow') enable();
   const css=document.createElement('link');css.rel='stylesheet';css.href='/analytics.css';document.head.append(css);
   const panel=document.createElement('aside');
-  panel.className='analytics-choice';panel.setAttribute('aria-label','Analytics preferences');panel.hidden=true;
+  panel.className='analytics-choice';panel.id='analytics-panel';panel.setAttribute('aria-label','Privacy and analytics');panel.hidden=true;
   const message=document.createElement('p');
   message.textContent='Optional analytics helps me understand which work is useful, including page visits and engagement time. It is off unless you allow it.';
   const choices=document.createElement('div');choices.className='analytics-actions';
   const button=(text,action)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',action);return b;};
   function choose(value) {
-    write(value);panel.hidden=true;
+    write(value);panel.hidden=true;settings.setAttribute('aria-expanded','false');
     if(value==='allow') enable();
     else { expire(); if(started) location.reload(); }
   }
@@ -55,9 +55,11 @@
   const privacy=document.createElement('a');privacy.href='/privacy/';privacy.textContent='Privacy notice';choices.append(privacy);
   panel.append(message,choices);
   document.body.append(panel);
-  const settings=button('Analytics preferences',()=>{panel.hidden=!panel.hidden; if(!panel.hidden) choices.querySelector('button')?.focus();});
-  settings.className='analytics-settings';
-  (document.getElementById('analytics-settings') || document.body).append(settings);
+  const settings=button('Privacy & analytics',()=>{panel.hidden=!panel.hidden;settings.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden) choices.querySelector('button')?.focus();});
+  settings.className='analytics-settings';settings.setAttribute('aria-controls','analytics-panel');
+  const settingsHost=document.getElementById('analytics-settings');
+  if(settingsHost)settingsHost.replaceChildren(settings);else document.body.append(settings);
   if(initial===null||!['allow','deny'].includes(initial)) panel.hidden=false;
   if(navigator.globalPrivacyControl===true) { expire(); panel.hidden=true; }
+  settings.setAttribute('aria-expanded',String(!panel.hidden));
 })();

@@ -812,4 +812,4 @@ Feel free to reach out — whether it's about a project, a question, or just to 
 - Optional Google Analytics 4 Standard, disabled by default unless visitors consent.
 - No advertising personalization, optional account sharing, or enhanced measurement.
 - Private reports, canonical page paths and sanitized referrals.
-- Visitor analytics preferences and privacy notice: /privacy/.
+- One compact Privacy & analytics control; visitor preferences and privacy notice: /privacy/.

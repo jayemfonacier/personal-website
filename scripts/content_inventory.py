@@ -86,7 +86,7 @@ def compose():
     lines+=['','## Public contact information','',doc.one('contact-intro')]
     for a in doc.cls('contact-btn'):lines.append('- '+a.text()+' ('+a.attrs['href']+')')
     lines+=['','## Presentation rules','- Work Log: six entries per page; every entry has a unique case study with Problem, Solution, Architecture and Results / Impact.','- Skills and credentials: three representative entries per group, expand to read every remaining entry.','- Use verified brand assets for confirmed technologies and credential providers; use neutral symbols for unverified/generic components. Preserve sources in ICON_CREDITS.md and icon JSON files.','- Keep the hero and background concise; prioritize actual current data engineering, AI orchestration and delivery experience.','- No private client association or unverified metrics. Preserve verified dates and issue/expiry details.']
-    lines+=['','## Website privacy and analytics','- Optional Google Analytics 4 Standard, disabled by default unless visitors consent.','- No advertising personalization, optional account sharing, or enhanced measurement.','- Private reports, canonical page paths and sanitized referrals.','- Visitor analytics preferences and privacy notice: /privacy/.']
+    lines+=['','## Website privacy and analytics','- Optional Google Analytics 4 Standard, disabled by default unless visitors consent.','- No advertising personalization, optional account sharing, or enhanced measurement.','- Private reports, canonical page paths and sanitized referrals.','- One compact Privacy & analytics control; visitor preferences and privacy notice: /privacy/.']
     return '\n'.join(lines)+'\n'
 if __name__=='__main__':
     path=ROOT/'CONTENT.md';s=compose()
