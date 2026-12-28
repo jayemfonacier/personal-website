@@ -3,7 +3,7 @@ import re
 root=Path(__file__).resolve().parents[1]
 html=(root/'index.html').read_text()
 css=(root/'ambient-hex.css').read_text()
-assert html.count('href="/ambient-hex.css?v=1"')==1
+assert html.count('href="/ambient-hex.css?v=2"')==1
 assert 'pointer-events:none' in css and 'z-index:-1' in css
 assert len(re.findall(r'@keyframes hex-drift-',css))==2
 for motion in re.findall(r'@keyframes.*?\n',css):
