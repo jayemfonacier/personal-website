@@ -1,10 +1,39 @@
 """Exercise the static homepage through a loopback server."""
 import os
 import re
+import sys
+from pathlib import Path
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
-from playwright.sync_api import sync_playwright
 
+
+
+# Static checks remain runnable on a machine without Chromium or Playwright.
+def check_compact_static():
+    html = Path(__file__).resolve().parent.parent.joinpath('index.html').read_text()
+    for section, kind, noun, counts in [
+        ('skills', 'skill', 'skills', [8, 7, 5, 11, 6, 6, 14]),
+        ('certifications', 'cert', 'certifications', [10, 11, 5]),
+    ]:
+        fragment = html.split(f'<section id="{section}"', 1)[1].split('</section>', 1)[0]
+        groups = fragment.split(f'<div class="{kind}-group">')[1:]
+        assert len(groups) == len(counts)
+        for group, count in zip(groups, counts):
+            preview, extras = group.split('<details class="compact-list">', 1)
+            assert preview.count(f'class="{kind}-item"') == 3
+            contents, after = extras.split('</details>', 1)
+            assert not after.count(f'class="{kind}-item"')
+            assert contents.count(f'class="{kind}-item"') == count - 3
+            assert f'Show {count - 3} more {noun}' in contents
+            assert f'Hide {count - 3} additional {noun}' in contents
+        assert fragment.count(f'class="{kind}-item"') == sum(counts)
+
+check_compact_static()
+if '--static-only' in sys.argv:
+    print('Static disclosure markup passed: 57 skills, 26 certifications, 10 groups.')
+    raise SystemExit(0)
+
+from playwright.sync_api import sync_playwright
 
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
@@ -67,12 +96,39 @@ def check(page):
     assert len(skills) == len(set(skills)) == 57
     assert {'PowerShell', 'Calendar Automation', 'Micro-batch Processing',
             'Pipeline Unit Testing', 'SharePoint', 'SQL', 'Codex', 'Claude (including Cowork)', 'ChatGPT'} <= set(skills)
-    for selector in ['.project-card:visible', '.skill-item']:
+    for selector in ['.project-card:visible', '.skill-item:visible', '.cert-item:visible']:
         assert page.locator(selector).evaluate_all(
             'els => els.every(e => e.innerText.trim() && e.scrollWidth <= e.clientWidth + 1)')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert not page.locator('button:not([aria-label]):empty, img:not([alt])').count()
 
+
+
+def check_compact(page):
+    for section, kind, counts in [('#skills', 'skill', [8, 7, 5, 11, 6, 6, 14]),
+                                  ('#certifications', 'cert', [10, 11, 5])]:
+        groups = page.locator(f'{section} .{kind}-group')
+        assert groups.count() == len(counts)
+        for group, count in zip(groups.all(), counts):
+            details = group.locator('details.compact-list')
+            summary = details.locator('summary')
+            assert details.count() == 1
+            assert details.get_attribute('open') is None
+            assert group.locator(f'.{kind}-item:visible').count() == 3
+            assert group.locator(f'.{kind}-item').count() == count
+            assert summary.locator('.compact-show').is_visible()
+            assert not summary.locator('.compact-hide').is_visible()
+            summary.press('Enter')
+            assert details.get_attribute('open') is not None
+            assert group.locator(f'.{kind}-item:visible').count() == count
+            assert summary.locator('.compact-hide').is_visible()
+            assert not summary.locator('.compact-show').is_visible()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            summary.press('Space')
+            assert details.get_attribute('open') is None
+            assert group.locator(f'.{kind}-item:visible').count() == 3
+    assert page.locator('#skills .skill-item:visible').count() == 21
+    assert page.locator('#certifications .cert-item:visible').count() == 9
 
 with ThreadingHTTPServer(('127.0.0.1', 0), SimpleHTTPRequestHandler) as server, sync_playwright() as pw:
     Thread(target=server.serve_forever, daemon=True).start()
@@ -85,7 +141,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), SimpleHTTPRequestHandler) as server, 
         page.add_style_tag(content="html { scroll-behavior: auto !important }")
         for theme in ['light', 'dark']:
             assert page.locator('html').get_attribute('data-theme') == theme
-            for section in ['projects', 'skills']:
+            for section in ['projects', 'skills', 'certifications']:
                 if page.locator('#mobileToggle').is_visible():
                     page.locator('#mobileToggle').press('Enter')
                 page.locator(f'nav a[href="#{section}"]').press('Enter')
@@ -113,9 +169,10 @@ with ThreadingHTTPServer(('127.0.0.1', 0), SimpleHTTPRequestHandler) as server, 
                         (buttons.first if backwards else buttons.last).press('Enter')
                         assert page.locator('#work-title:focus').count()
             check(page)
+            check_compact(page)
             if os.getenv("AXE_JS"):
                 page.add_script_tag(path=os.environ["AXE_JS"])
-                issues = page.evaluate("""async () => (await axe.run('#projects, #skills'))
+                issues = page.evaluate("""async () => (await axe.run('#projects, #skills, #certifications'))
                     .violations.map(v => [v.id, v.nodes[0].target])""")
                 assert not issues, issues
             print(width, theme, 'passed')
@@ -142,6 +199,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), SimpleHTTPRequestHandler) as server, 
             assert page.locator('#scope').inner_text().strip()
             assert page.locator('#diagram .node').count() >= 3
             assert page.locator('#diagram .link').count() >= 2
+            assert page.locator('#diagram image').count() >= page.locator('#diagram .node').count()
             assert page.locator('.mobile-node:visible').count() >= 3 if width <= 600 else page.locator('#diagram').is_visible()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             assert page.locator('#back').get_attribute('href') == f'index.html?workPage={index//6+1}#projects'
