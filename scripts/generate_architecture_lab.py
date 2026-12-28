@@ -215,6 +215,7 @@ def markdown(data):
     return '\n'.join(lines)+'\n'
 def outputs(data):
     icons=json.loads((ROOT/'case-icons.json').read_text())
+    icons['databricks']=json.loads((ROOT/'cert-icons.json').read_text())['databricks']
     return {ROOT/'LAB_CONTENT.md':markdown(data),ROOT/'architecture-lab/index.html':index(data),**{ROOT/route(a)/'index.html':article(a,icons) for a in data}}
 if __name__=='__main__':
     data=validate(sources(),complete='--fixture' not in sys.argv)
