@@ -9,6 +9,25 @@ data=validate(sources(),complete='--fixture' not in sys.argv)
 home=(ROOT/'index.html').read_text()
 assert home.count('<section id="architecture-lab"')==1 and home.count('href="/architecture-lab/"')==1
 assert home.index('id="services"')<home.index('id="architecture-lab"')<home.index('id="experience"')
+preview=home.split('<section id="architecture-lab"',1)[1].split('</section>',1)[0]
+assert preview.count('class="lab-card"')==3
+assert all(preview.count('data-platform="'+platform+'"')==1 for platform in ('Databricks','Fabric','Snowflake'))
+assert 'Show more · All '+str(len(data))+' designs' in preview
+assert all('/architecture-lab/'+slug+'/' in preview for slug in ('databricks-adf-batch-foundation','fabric-retail-foot-traffic-lakehouse-warehouse','snowflake-batch-warehouse-autosuspend'))
+assert '/lab-cards.css?v=1' in home and '/assets/snowflake.svg' in preview
+hub=(ROOT/'architecture-lab/index.html').read_text()
+assert hub.count('class="lab-card"')==len(data) and hub.count('class="lab-card-diagram"')==len(data)
+assert all(id_ in hub for id_ in ('id="lab-prev"','id="lab-next"','id="lab-page"'))
+def luminance(color):
+    vals=[int(color[i:i+2],16)/255 for i in (0,2,4)]
+    vals=[v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4 for v in vals]
+    return sum(a*b for a,b in zip(vals,(.2126,.7152,.0722)))
+accents=re.findall(r'--platform-accent:#([0-9a-f]+);--platform-bg:#([0-9a-f]+);',(ROOT/'lab-cards.css').read_text())
+assert len(accents)==6
+for fg,bg in accents:
+    a,b=sorted([luminance(fg),luminance(bg)])
+    assert (b+.05)/(a+.05)>=4.5,(fg,bg)
+print('Homepage has three featured cards; all 23 hub cards have snapshots and six accessible platform color pairs')
 for p,s in outputs(data).items():
     assert p.read_text()==s
     if p.suffix!='.html':continue
@@ -41,8 +60,8 @@ class QuietHandler(SimpleHTTPRequestHandler):
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(QuietHandler,directory=str(ROOT)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 try:
-    for p in ['','architecture-lab/','lab.js?v=1','lab.css?v=1','favicon.svg','privacy/','sitemap.xml']+[route(a) for a in data]:
+    for p in ['','architecture-lab/','lab.js?v=2','lab.css?v=2','lab-cards.css?v=1','assets/snowflake.svg','favicon.svg','privacy/','sitemap.xml']+[route(a) for a in data]:
         with urlopen('http://127.0.0.1:'+str(server.server_port)+'/'+p) as resp:
             assert resp.status==200 and resp.read(),p
-    print(len(data)+7,'production-path HTTP responses OK (homepage, lab index, assets, articles)')
+    print(len(data)+9,'production-path HTTP responses OK (homepage, lab index, assets, articles)')
 finally:server.shutdown();server.server_close()

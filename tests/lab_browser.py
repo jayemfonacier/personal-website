@@ -22,15 +22,18 @@ try:
         page.goto(base+'/')
         page.locator('a[href="/architecture-lab/"]').click()
         assert page.url==base+'/architecture-lab/'
-        assert page.locator('.lab-card:visible').count()==len(data)
+        assert page.locator('.lab-card:visible').count()==6
+        assert page.locator('#lab-page').inner_text()=='Page 1 of 4'
+        page.locator('#lab-next').click(); assert page.locator('#lab-page').inner_text()=='Page 2 of 4'
+        page.locator('#lab-prev').click(); assert page.locator('#lab-page').inner_text()=='Page 1 of 4'
         def no_overflow():
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),(width,page.url)
         no_overflow()
         for platform in sorted({a['platform'] for a in data}):
             page.locator('#lab-filters select[name=platform]').select_option(platform)
-            assert page.locator('.lab-card:visible').count()==sum(a['platform']==platform for a in data)
+            assert page.locator('.lab-card:visible').count()==min(6,sum(a['platform']==platform for a in data))
             page.locator('#lab-filters select[name=level]').select_option('Advanced')
-            assert page.locator('.lab-card:visible').count()==sum(a['platform']==platform and a['level']=='Advanced' for a in data)
+            assert page.locator('.lab-card:visible').count()==min(6,sum(a['platform']==platform and a['level']=='Advanced' for a in data))
             page.locator('#lab-filters select[name=level]').select_option('all')
         page.locator('#lab-filters select[name=platform]').select_option('all')
         page.locator('.lab-card:visible h2 a').first.click()
