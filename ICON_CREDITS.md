@@ -68,3 +68,7 @@ The credential rows use provider or product logos for identification only, not e
 For the SAFe credential, the issuer name is shown as text rather than altering an opaque mark or claiming a specific badge version. The Azure mark is used as a user-selected Microsoft visual identifier for SC-900, PL-300 and PL-900; the actual certification names remain unchanged. Logo containers are transparent. All displayed image backgrounds are transparent; the SAFe and DevOps Institute issuers are identified by reusable text marks where no compatible transparent authorized artwork was verified.
 
 Architecture Lab platform labels identify the corresponding educational reference designs. In addition to the existing Databricks and Fabric assets, the local Snowflake icon is the [Simple Icons Snowflake SVG](https://github.com/simple-icons/simple-icons/blob/develop/icons/snowflake.svg), colored sky blue for identification; trademark rights remain with Snowflake.
+
+## Portfolio social preview
+
+The social-preview illustration depicts tools used in the independent portfolio, not sponsors or endorsements. Existing Azure, Fabric, Databricks and Snowflake assets retain their listed sources. Additional marks: [OpenAI Blossom](https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/openai.svg) and [Claude](https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/claude-color.svg), via Lobe Icons; names and marks belong to their respective owners. See [OpenAI brand guidelines](https://openai.com/brand/).
