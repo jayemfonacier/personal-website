@@ -42,6 +42,9 @@ Infrastructure-as-code with Terraform, CI/CD pipeline setup, cloud cost monitori
 
 ### Data Engineering & AI Automation
 IT Consulting | Oct 2024 – Present
+- Coordinate specialized AI agents across personal and professional engineering initiatives, translating requirements into scoped tasks, repository handoffs, independent review and controlled releases.
+- Design scheduled and on-demand automation workflows with clear ownership, checkpointing, regression tests, performance gates and human approval boundaries.
+- Apply AI-assisted engineering to data-platform design, API integrations, pipeline troubleshooting, quality checks and technical documentation; prototype local-first software and productivity tools.
 
 ### Data Engineering Manager → Senior Data Engineer
 Procter & Gamble | Sep 2020 – Oct 2024

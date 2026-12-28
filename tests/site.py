@@ -11,7 +11,7 @@ from threading import Thread
 # Static checks remain runnable on a machine without Chromium or Playwright.
 def check_compact_static():
     html = Path(__file__).resolve().parent.parent.joinpath('index.html').read_text()
-    assert html.index('<section id="hero"') < html.index('<section id="about"') < html.index('<section id="projects"') < html.index('<section id="services"') < html.index('<section id="experience"') < html.index('<section id="skills"') < html.index('<section id="certifications"') < html.index('<section id="education"')
+    assert html.index('<section id="hero"') < html.index('<section id="about"') < html.index('<section id="ai-workflow"') < html.index('<section id="projects"') < html.index('<section id="services"') < html.index('<section id="experience"') < html.index('<section id="skills"') < html.index('<section id="certifications"') < html.index('<section id="education"')
     for section, kind, noun, counts in [
         ('skills', 'skill', 'skills', [8, 7, 5, 14, 10, 6, 6, 16]),
         ('certifications', 'cert', 'certifications', [10, 11, 6]),
@@ -46,7 +46,7 @@ def check_workflow():
     assert html.count('id="ai-workflow"')==1
     workflow=html.split('id="ai-workflow"',1)[1].split('</section>',1)[0]
     assert workflow.count('class="workflow-node')==8 and 'workflow-feedback' in workflow
-    assert html.index('id="projects"')<html.index('id="ai-workflow"')<html.index('id="services"')
+    assert html.index('id="about"')<html.index('id="ai-workflow"')<html.index('id="projects"')<html.index('id="github-activity"')<html.index('id="services"')
     assert html.index('id="analytics-settings"')<html.index('</footer>') and html.index('id="analytics-settings"')>html.index('<footer>')
     pages=[root/'index.html',root/'case-study.html',root/'privacy/index.html',*root.glob('work/*/index.html')]
     assert all('href="/favicon.svg"' in p.read_text() for p in pages)
