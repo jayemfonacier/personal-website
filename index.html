@@ -58,8 +58,8 @@
   --border:       #2E2E2B;
   --muted-border: #3A3A37;
   --body:         #EEECEA;
-  --secondary:    #A8A6A0;
-  --placeholder:  #6A6864;
+  --secondary:    #D0CEC9;
+  --placeholder:  #BCBAB5;
   --accent:       #5B8DF6;
   --accent-hover: #7AA3FA;
   --accent-muted: #1A2340;
@@ -1030,6 +1030,9 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
 @media(max-width:340px){.hero-actions .hero-primary,.hero-actions .hero-cta{white-space:normal}.feature-panel-metrics{gap:5px}.feature-panel-work .work-group-controls button{flex-wrap:wrap}}
 
 
+/* Legible supporting copy on charcoal; keep headings visually distinct. */
+[data-theme="dark"] .hero-headline,[data-theme="dark"] .about-text{font-weight:400}
+[data-theme="dark"] .timeline-bullets li::before{color:var(--placeholder)}
 /* Keep the dark sections distinct without washing the entire screen in color. */
 [data-theme="dark"] .feature-panel-work{background:linear-gradient(140deg,#202221,#1b2329)}
 [data-theme="dark"] .feature-panel-lab{background:linear-gradient(140deg,#202221,#20232e)}
