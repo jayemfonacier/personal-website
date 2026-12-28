@@ -1,0 +1,55 @@
+"""Test hero styling, credential counts and section-backdrop scope on local desktop/mobile."""
+import json, os, re, sys
+from pathlib import Path
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from functools import partial
+from threading import Thread
+ROOT=Path(__file__).resolve().parents[1]
+html=(ROOT/'index.html').read_text()
+hero=html.split('<section id="hero">',1)[1].split('</section>',1)[0]
+cert=html.split('<section id="certifications"',1)[1].split('</section>',1)[0]
+counts=[x.count('class="cert-item"') for x in cert.split('<div class="cert-group">')[1:]]
+assert [int(n) for n in re.findall(r'<strong>(\d+)</strong>',hero)]==counts==[10,11,6]
+logos=json.loads((ROOT/'cert-icons.json').read_text())
+assert logos['azure']['data'] in hero and logos['databricks']['data'] in hero
+assert hero.count('class="hero-cert-item" href="#certifications"')==3
+assert hero.count('class="hero-focus-row ')==3 and hero.count('class="hero-focus-icon"')==3
+assert '#projects{background:linear-gradient(' in html and '#architecture-lab{background:radial-gradient(' in html
+assert '.hero-actions .hero-cta{background:transparent' in html
+assert 'prefers-reduced-motion' in (ROOT/'ambient-hex.css').read_text()
+print('Hero credential counts, icons, action styles and both backdrops validated statically')
+if '--static-only' in sys.argv: sys.exit(0)
+from playwright.sync_api import sync_playwright
+with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(ROOT))) as server,sync_playwright() as pw:
+    Thread(target=server.serve_forever,daemon=True).start()
+    browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--no-sandbox'])
+    for width in (390,1366):
+        for theme in ('light','dark'):
+            page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
+            page.route('https://**/*',lambda route: route.abort())
+            page.goto(f'http://127.0.0.1:{server.server_port}/')
+            if page.locator('html').get_attribute('data-theme')!=theme:page.locator('#themeToggle').click()
+            assert page.locator('html').get_attribute('data-theme')==theme
+            assert page.locator('.hero-certs strong').all_text_contents()==['10','11','6']
+            assert page.locator('.hero-cert-logo').count()==2
+            assert page.locator('.hero-cert-logo').evaluate_all('(xs)=>xs.every(x=>x.complete&&x.naturalWidth>0)')
+            assert page.locator('.hero-focus-row').count()==3
+            assert page.locator('.hero-focus-icon svg').count()==3
+            assert page.locator('.hero-primary').evaluate('(e)=>getComputedStyle(e).backgroundColor') != page.locator('.hero-cta').evaluate('(e)=>getComputedStyle(e).backgroundColor')
+            assert page.locator('.hero-primary').bounding_box()['height']>=44 and page.locator('.hero-cta').bounding_box()['height']>=44
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            bgs=[page.locator(s).evaluate('(e)=>getComputedStyle(e).backgroundImage') for s in ('#projects','#architecture-lab')]
+            assert all('gradient' in b for b in bgs) and bgs[0]!=bgs[1]
+            page.locator('[data-work-filter=personal]').click();assert page.locator('.project-card[data-work-group=personal]:visible').count()==6
+            assert page.locator('.project-card[data-work-group=personal] .project-period').count()==0
+            page.locator('[data-work-filter=professional]').click();assert page.locator('.project-card[data-work-group=professional]:visible').count()==6
+            if out:=os.getenv('HERO_SCREENSHOTS'):
+                Path(out).mkdir(parents=True,exist_ok=True)
+                page.locator('#hero').screenshot(path=str(Path(out)/f'hero-{width}-{theme}.png'),animations='disabled')
+                if width==1366:
+                    page.locator('#projects').scroll_into_view_if_needed(); page.wait_for_timeout(650)
+                    page.locator('#projects').screenshot(path=str(Path(out)/f'work-{theme}.png'),animations='disabled')
+                    page.locator('#architecture-lab').scroll_into_view_if_needed();page.wait_for_timeout(650)
+                    page.locator('#architecture-lab').screenshot(path=str(Path(out)/f'lab-{theme}.png'),animations='disabled')
+            print(width,theme,'hero and both backdrop checks passed');page.close()
+    browser.close();server.shutdown()

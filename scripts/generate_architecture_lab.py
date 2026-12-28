@@ -52,7 +52,15 @@ def shell(title,description,path,body,article=False):
     return f'''<!doctype html>
 <html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>{h(title)} | John Matthew Fonacier</title><meta name="description" content="{h(description)}"><link rel="canonical" href="{h(canon)}">
-<meta property="og:type" content="{'article' if article else 'website'}"><meta property="og:title" content="{h(title)}"><meta property="og:description" content="{h(description)}"><meta property="og:url" content="{h(canon)}"><meta name="twitter:card" content="summary">
+<meta property="og:type" content="{'article' if article else 'website'}"><meta property="og:title" content="{h(title)}"><meta property="og:description" content="{h(description)}"><meta property="og:url" content="{h(canon)}"><meta property="og:image" content="https://jmfonacier.dev/assets/social-preview-v1.jpg">
+<meta property="og:image:secure_url" content="https://jmfonacier.dev/assets/social-preview-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="John Matthew Fonacier — Data Architecture &amp; AI Orchestration portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jmfonacier.dev/assets/social-preview-v1.jpg">
+<meta name="twitter:image:alt" content="John Matthew Fonacier — Data Architecture &amp; AI Orchestration portfolio">
 <link rel="stylesheet" href="/case-study.css"><link rel="stylesheet" href="/lab.css?v={1 if article else 2}">{"" if article else '<link rel="stylesheet" href="/lab-cards.css?v=1">'}
 </head><body><header><div class="top"><a class="back" href="{'/architecture-lab/' if article else '/#architecture-lab'}">← {'Architecture Lab' if article else 'Portfolio'}</a><button type="button" class="theme" id="theme" aria-label="Toggle color theme" hidden>Toggle theme</button></div></header>
 <main class="lab-intro">{body}</main>

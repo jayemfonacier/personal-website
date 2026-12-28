@@ -61,7 +61,15 @@ def render(case, i, cases):
 <meta property="og:title" content="{h(title)}">
 <meta property="og:description" content="{h(desc)}">
 <meta property="og:url" content="{h(canonical)}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://jmfonacier.dev/assets/social-preview-v1.jpg">
+<meta property="og:image:secure_url" content="https://jmfonacier.dev/assets/social-preview-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="John Matthew Fonacier — Data Architecture &amp; AI Orchestration portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jmfonacier.dev/assets/social-preview-v1.jpg">
+<meta name="twitter:image:alt" content="John Matthew Fonacier — Data Architecture &amp; AI Orchestration portfolio">
 <link rel="stylesheet" href="../../case-study.css">
 </head>
 <body>

@@ -12,7 +12,15 @@
 <meta property="og:title" content="John Matthew Fonacier — Data Architecture &amp; AI Orchestration">
 <meta property="og:description" content="Data architecture, data engineering and AI orchestration portfolio with 20 work case studies and 23 architecture reference designs.">
 <meta property="og:url" content="https://jmfonacier.dev/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://jmfonacier.dev/assets/social-preview-v1.jpg">
+<meta property="og:image:secure_url" content="https://jmfonacier.dev/assets/social-preview-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="John Matthew Fonacier — Data Architecture &amp; AI Orchestration portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jmfonacier.dev/assets/social-preview-v1.jpg">
+<meta name="twitter:image:alt" content="John Matthew Fonacier — Data Architecture &amp; AI Orchestration portfolio">
 <link rel="stylesheet" href="/ambient-hex.css?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -919,6 +927,56 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
 .activity-grid{display:grid;grid-template-rows:repeat(7,minmax(0,1fr));grid-template-columns:repeat(var(--weeks),minmax(0,1fr));grid-auto-flow:column;gap:3px}.activity-cell{display:block;aspect-ratio:1;border-radius:3px;min-width:0}.activity-cell.blank{visibility:hidden}.activity-cell.level-0{background:var(--subtle);border:1px solid var(--border)}.activity-cell.level-1{background:#c6efdb}.activity-cell.level-2{background:#7bd6b1}.activity-cell.level-3{background:#159a71}.activity-cell.level-4{background:#086b48}[data-theme=dark] .activity-cell.level-1{background:#204f3f}[data-theme=dark] .activity-cell.level-2{background:#2e8060}[data-theme=dark] .activity-cell.level-3{background:#34d399}[data-theme=dark] .activity-cell.level-4{background:#86efac}
 .activity-legend{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:10px;color:var(--secondary);font-size:.68rem}.activity-legend i{width:12px;height:12px}.activity-details{border-top:1px solid var(--border);padding-top:10px;margin-top:12px;font-size:.8rem;color:var(--secondary)}.activity-details summary{cursor:pointer;color:var(--body);font-weight:500}.activity-details ul{margin:10px 0 0 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;}.activity-refresh{margin-top:12px}.activity-caption{margin-top:10px}
 @media(max-width:560px){.activity-card{padding:12px}.activity-heatmap{grid-template-columns:24px minmax(0,1fr);gap:3px}.activity-grid{gap:2px}.activity-days{gap:2px;font-size:.57rem}.activity-stats{grid-template-columns:1fr 1fr}.activity-stats>div:last-child{grid-column:1/-1}.activity-details ul{grid-template-columns:1fr}.activity-cell{border-radius:2px}}
+
+/* Hero refinement: primary action, secondary contact, credential evidence and visual focus. */
+.hero-actions .hero-primary,.hero-actions .hero-cta{min-height:46px;padding:11px 18px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:.88rem;font-weight:600;text-decoration:none}
+.hero-actions .hero-primary{color:#fff;background:#2b5ce6;border:1px solid #2b5ce6;box-shadow:0 2px 12px rgba(43,92,230,.18)}
+[data-theme="dark"] .hero-actions .hero-primary{color:#101a2d;background:#78a0ff;border-color:#78a0ff}
+.hero-actions .hero-primary:hover{background:#1d4bd2;color:#fff}
+[data-theme="dark"] .hero-actions .hero-primary:hover{background:#a1bcff;color:#101a2d}
+.hero-actions .hero-cta{background:transparent;border:1px solid var(--border);color:var(--body);box-shadow:none}
+.hero-actions .hero-cta:hover{background:var(--accent-muted);border-color:var(--accent);color:var(--body);box-shadow:none}
+.hero-actions a:focus-visible,.hero-certs a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.hero-certs{gap:8px;margin-top:24px}
+.hero-cert-item{min-height:40px;display:inline-flex;align-items:center;gap:7px;border-radius:9px;padding:7px 11px;white-space:nowrap;color:var(--secondary);background:var(--surface);text-decoration:none}
+.hero-cert-item:hover{border-color:var(--accent);color:var(--body)}
+.hero-cert-item strong{color:var(--body);font-size:.95rem;font-weight:700}
+.hero-cert-logo{width:22px;height:22px;object-fit:contain}
+.hero-cert-wordmark{font:700 .64rem/1 system-ui,sans-serif;letter-spacing:-.03em;color:var(--body)}
+.hero-capabilities{position:relative;border-color:var(--border);background:linear-gradient(140deg,var(--surface),var(--accent-muted));padding:22px;border-radius:16px;box-shadow:var(--shadow-sm)}
+.hero-capabilities::before{content:"";position:absolute;top:0;left:23px;width:48px;height:3px;background:var(--accent);border-radius:0 0 4px 4px}
+.hero-capability-label{margin-bottom:9px;letter-spacing:.11em}
+.hero-capabilities>.hero-focus-row{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:12px;padding:12px 0}
+.hero-focus-icon{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:var(--accent-muted);color:var(--accent);border:1px solid var(--border)}
+.hero-focus-platform .hero-focus-icon{background:#e5f0fd;color:#2862b6}
+.hero-focus-ai .hero-focus-icon{background:#eae6fc;color:#6144bc}
+.hero-focus-software .hero-focus-icon{background:#e1f3eb;color:#14724f}
+[data-theme="dark"] .hero-focus-platform .hero-focus-icon{background:#243854;color:#a1c9ff}
+[data-theme="dark"] .hero-focus-ai .hero-focus-icon{background:#34294e;color:#c6b4ff}
+[data-theme="dark"] .hero-focus-software .hero-focus-icon{background:#203c32;color:#7ce0af}
+.hero-focus-copy{display:grid;gap:3px;min-width:0}
+.hero-capabilities .hero-focus-copy strong{font-size:.98rem}
+.hero-capabilities .hero-focus-copy span{font-size:.8rem;line-height:1.4}
+/* Work Log: calm tinted band, a visible boundary and a simple blue section accent. */
+#projects{background:linear-gradient(135deg,#edf3ff 0%,#f3f5f8 52%,#e8f2f3 100%);border-block:1px solid #d9e4f5}
+[data-theme="dark"] #projects{background:linear-gradient(135deg,#19263b 0%,#1b2029 49%,#172d32 100%);border-block:1px solid #2b3d53}
+#projects .section-label{color:#2454bf}
+[data-theme="dark"] #projects .section-label{color:#9dbdff}
+#projects #work-title{position:relative;display:inline-block;padding-bottom:14px}
+#projects #work-title::after{content:"";position:absolute;left:0;bottom:0;width:72px;height:3px;background:var(--accent);border-radius:2px}
+#projects .project-card{box-shadow:var(--shadow-sm)}
+@media(max-width:480px){.hero-actions{gap:8px}.hero-actions .hero-primary,.hero-actions .hero-cta{padding:10px 13px}.hero-cert-item{white-space:normal;max-width:100%}.hero-capabilities{padding:17px}.hero-capabilities>.hero-focus-row{grid-template-columns:38px minmax(0,1fr);gap:10px}.hero-focus-icon{width:38px;height:38px}}
+
+
+/* Architecture Lab receives a distinct, static research-oriented section band. */
+#architecture-lab{background:radial-gradient(ellipse at 90% 10%,#dcdffb 0%,transparent 54%),linear-gradient(125deg,#eef3ff 0%,#f8f7fe 58%,#e9eafa 100%);border-block:1px solid #dce0f4}
+[data-theme="dark"] #architecture-lab{background:radial-gradient(ellipse at 90% 10%,#303657 0%,transparent 54%),linear-gradient(125deg,#1b253c 0%,#202235 58%,#25233a 100%);border-block:1px solid #343c5a}
+#architecture-lab .section-label{color:#3856b7}
+[data-theme="dark"] #architecture-lab .section-label{color:#a5b9ff}
+#architecture-lab .section-title{position:relative;display:inline-block;padding-bottom:14px}
+#architecture-lab .section-title::after{content:"";position:absolute;left:0;bottom:0;width:72px;height:3px;background:var(--accent);border-radius:2px}
+#architecture-lab .lab-card{box-shadow:var(--shadow-sm)}
+
 </style>
 <link rel="stylesheet" href="/lab-cards.css?v=1">
 <link rel="stylesheet" href="/header-nav.css?v=3">
@@ -962,16 +1020,16 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
       Get in touch
     </a></div>
     <div class="hero-certs">
-      <span class="hero-cert-item">Microsoft credentials</span>
-      <span class="hero-cert-item">Databricks credentials</span>
-      <span class="hero-cert-item">SAFe &amp; professional credentials</span>
+      <a class="hero-cert-item" href="#certifications"><img class="hero-cert-logo" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTI4IDEyOCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImF6dXJlLW9yaWdpbmFsLWEiIHgxPSI2MC45MTkiIHkxPSI5LjYwMiIgeDI9IjE4LjY2NyIgeTI9IjEzNC40MjMiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjMTE0QThCIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDY2OUJDIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImF6dXJlLW9yaWdpbmFsLWIiIHgxPSI3NC4xMTciIHkxPSI2Ny43NzIiIHgyPSI2NC4zNDQiIHkyPSI3MS4wNzYiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLW9wYWNpdHk9Ii4zIi8+PHN0b3Agb2Zmc2V0PSIuMDcxIiBzdG9wLW9wYWNpdHk9Ii4yIi8+PHN0b3Agb2Zmc2V0PSIuMzIxIiBzdG9wLW9wYWNpdHk9Ii4xIi8+PHN0b3Agb2Zmc2V0PSIuNjIzIiBzdG9wLW9wYWNpdHk9Ii4wNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1vcGFjaXR5PSIwIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImF6dXJlLW9yaWdpbmFsLWMiIHgxPSI2OC43NDIiIHkxPSI1Ljk2MSIgeDI9IjExNS4xMjIiIHkyPSIxMjkuNTI1IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzNDQ0JGNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI4OTJERiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGQ9Ik00Ni4wOS4wMDJoNDAuNjg1TDQ0LjU0MSAxMjUuMTM3YTYuNDg1IDYuNDg1IDAgMDEtNi4xNDYgNC40MTNINi43MzNhNi40ODIgNi40ODIgMCAwMS01LjI2Mi0yLjY5OSA2LjQ3NCA2LjQ3NCAwIDAxLS44NzYtNS44NDhMMzkuOTQ0IDQuNDE0QTYuNDg4IDYuNDg4IDAgMDE0Ni4wOSAweiIgZmlsbD0idXJsKCNhenVyZS1vcmlnaW5hbC1hKSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLjU4NyA0LjQ2OCkgc2NhbGUoLjkxOTA0KSIvPjxwYXRoIGQ9Ik05Ny4yOCA4MS42MDdIMzcuOTg3YTIuNzQzIDIuNzQzIDAgMDAtMS44NzQgNC43NTFsMzguMSAzNS41NjJhNS45OTEgNS45OTEgMCAwMDQuMDg3IDEuNjFoMzMuNTc0eiIgZmlsbD0iIzAwNzhkNCIvPjxwYXRoIGQ9Ik00Ni4wOS4wMDJBNi40MzQgNi40MzQgMCAwMDM5LjkzIDQuNUwuNjQ0IDEyMC44OTdhNi40NjkgNi40NjkgMCAwMDYuMTA2IDguNjUzaDMyLjQ4YTYuOTQyIDYuOTQyIDAgMDA1LjMyOC00LjUzMWw3LjgzNC0yMy4wODkgMjcuOTg1IDI2LjEwMWE2LjYxOCA2LjYxOCAwIDAwNC4xNjUgMS41MTloMzYuMzk2bC0xNS45NjMtNDUuNjE2LTQ2LjUzMy4wMTFMODYuOTIyLjAwMnoiIGZpbGw9InVybCgjYXp1cmUtb3JpZ2luYWwtYikiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC41ODcgNC40NjgpIHNjYWxlKC45MTkwNCkiLz48cGF0aCBkPSJNOTguMDU1IDQuNDA4QTYuNDc2IDYuNDc2IDAgMDA5MS45MTcuMDAySDQ2LjU3NWE2LjQ3OCA2LjQ3OCAwIDAxNi4xMzcgNC40MDZsMzkuMzUgMTE2LjU5NGE2LjQ3NiA2LjQ3NiAwIDAxLTYuMTM3IDguNTVoNDUuMzQ0YTYuNDggNi40OCAwIDAwNi4xMzYtOC41NXoiIGZpbGw9InVybCgjYXp1cmUtb3JpZ2luYWwtYykiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC41ODcgNC40NjgpIHNjYWxlKC45MTkwNCkiLz48L3N2Zz4K" alt="" width="25" height="25"><span><strong>10</strong> Microsoft</span></a>
+      <a class="hero-cert-item" href="#certifications"><img class="hero-cert-logo" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUiIGhlaWdodD0iMTciIHZpZXdCb3g9IjAgMCAxNSAxNyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IkRhdGFicmlja3MgTG9nbyAtIEljb24iPgo8cGF0aCBpZD0iRGF0YWJyaWNrcy9pY29uIiBkPSJNMTMuNzE5NCA2LjYwNzQ2TDcuMjU1MDYgMTAuMzM4TDAuMzMyOTI4IDYuMzUyMTRMMCA2LjUzNjU0TDAgOS40MzAxNkw3LjI1NTA2IDEzLjYwMDRMMTMuNzE5NCA5Ljg4NDA2VjExLjQxNkw3LjI1NTA2IDE1LjE0NjVMMC4zMzI5MjggMTEuMTYwN0wwIDExLjM0NTFMMCAxMS44NDE1TDcuMjU1MDYgMTYuMDExN0wxNC40OTYyIDExLjg0MTVWOC45NDc4OUwxNC4xNjMzIDguNzYzNDlMNy4yNTUwNiAxMi43MzUxTDAuNzc2ODMyIDkuMDE4ODFMMC43NzY4MzIgNy40ODY5TDcuMjU1MDYgMTEuMjAzMkwxNC40OTYyIDcuMDMzVjQuMTgxOTNMMTQuMTM1NiAzLjk2OTE3TDcuMjU1MDYgNy45MjY2MUwxLjEwOTc2IDQuNDA4ODhMNy4yNTUwNiAwLjg3Njk2N0wxMi4zMDQ1IDMuNzg0NzdMMTIuNzQ4NCAzLjUyOTQ1VjMuMTc0ODRMNy4yNTUwNiAwLjAxMTcxODdMMCA0LjE4MTkzTDAgNC42MzU4M0w3LjI1NTA2IDguODA2MDVMMTMuNzE5NCA1LjA3NTU1VjYuNjA3NDZaIiBmaWxsPSIjRkYzNjIxIi8+CjwvZz4KPC9zdmc+Cg==" alt="" width="25" height="25"><span><strong>11</strong> Databricks</span></a>
+      <a class="hero-cert-item" href="#certifications"><span class="hero-cert-wordmark" aria-hidden="true">SAFe</span><span><strong>6</strong> Other credentials</span></a>
     </div>
     </div>
     <aside class="hero-capabilities" aria-label="Current specializations">
       <span class="hero-capability-label">Current focus</span>
-      <div><strong>Data platforms</strong><span>Architecture · Fabric · Databricks</span></div>
-      <div><strong>AI orchestration</strong><span>Multi-agent workflows · Quality gates</span></div>
-      <div><strong>Software &amp; automation</strong><span>Integrations · Reliable delivery</span></div>
+      <div class="hero-focus-row hero-focus-platform"><span class="hero-focus-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><div class="hero-focus-copy"><strong>Data platforms</strong><span>Architecture · Fabric · Databricks</span></div></div>
+      <div class="hero-focus-row hero-focus-ai"><span class="hero-focus-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5m-7 5v-5h14v5"/></svg></span><div class="hero-focus-copy"><strong>AI orchestration</strong><span>Multi-agent workflows · Quality gates</span></div></div>
+      <div class="hero-focus-row hero-focus-software"><span class="hero-focus-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16"/></svg></span><div class="hero-focus-copy"><strong>Software &amp; automation</strong><span>Integrations · Reliable delivery</span></div></div>
     </aside>
   </div>
 </section>
