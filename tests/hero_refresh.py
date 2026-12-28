@@ -13,12 +13,16 @@ assert [int(n) for n in re.findall(r'<strong>(\d+)</strong>',hero)]==counts==[10
 logos=json.loads((ROOT/'cert-icons.json').read_text())
 assert logos['azure']['data'] in hero and logos['databricks']['data'] in hero
 assert hero.count('class="hero-cert-item" href="#certifications"')==3
+assert hero.count('class="hero-cert-generic"')==1 and 'SAFe' not in hero
 assert hero.count('class="hero-focus-row ')==3 and hero.count('class="hero-focus-icon"')==3
 assert '#projects{background:linear-gradient(' in html and '#architecture-lab{background:radial-gradient(' in html
 assert '.hero-actions .hero-cta{background:transparent' in html
 assert 'prefers-reduced-motion' in (ROOT/'ambient-hex.css').read_text()
+assert '.hero-actions { animation: fadeUp 0.5s 0.3s ease both; }' in html
+assert not re.search(r'\.hero-cta\s*\{\s*animation:', html)
+assert '@media(prefers-reduced-motion:reduce){.hero-eyebrow,h1.hero-name,.hero-headline,.hero-actions' in html
 assert '.hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))' in html
-assert '.hero-cert-logo,.hero-cert-wordmark{width:28px;height:28px' in html
+assert '.hero-cert-logo,.hero-cert-generic{width:28px;height:28px' in html
 assert html.count('class="feature-panel feature-panel-work"')==1
 assert html.count('class="feature-panel feature-panel-lab"')==1
 assert '23</strong><span>Reference designs' in html and '3</strong><span>Data platforms' in html
@@ -43,13 +47,14 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,direct
             assert page.locator('.hero-focus-icon svg').count()==3
             assert page.locator('.hero-primary').evaluate('(e)=>getComputedStyle(e).backgroundColor') != page.locator('.hero-cta').evaluate('(e)=>getComputedStyle(e).backgroundColor')
             assert page.locator('.hero-primary').bounding_box()['height']>=44 and page.locator('.hero-cta').bounding_box()['height']>=44
+            assert page.locator('.hero-actions').evaluate('(e)=>getComputedStyle(e).animationName')=='none'
             buttons=[page.locator(s).bounding_box() for s in ('.hero-primary','.hero-cta')]
             assert abs(buttons[0]['width']-buttons[1]['width'])<=1 and abs(buttons[0]['height']-buttons[1]['height'])<=1
             badges=page.locator('.hero-cert-item').evaluate_all('(xs)=>xs.map(x=>{const r=x.getBoundingClientRect();return {w:r.width,h:r.height,y:r.y}})')
             assert max(b['w'] for b in badges)-min(b['w'] for b in badges)<=1
             assert max(b['h'] for b in badges)-min(b['h'] for b in badges)<=1
             assert max(b['y'] for b in badges)-min(b['y'] for b in badges)<=1
-            icons=page.locator('.hero-cert-logo,.hero-cert-wordmark').evaluate_all('(xs)=>xs.map(x=>{const r=x.getBoundingClientRect();return {w:r.width,h:r.height}})')
+            icons=page.locator('.hero-cert-logo,.hero-cert-generic').evaluate_all('(xs)=>xs.map(x=>{const r=x.getBoundingClientRect();return {w:r.width,h:r.height}})')
             assert all(i['w']==28 and i['h']==28 for i in icons)
             assert page.locator('.feature-panel').count()==2
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -67,4 +72,10 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,direct
                     page.locator('#architecture-lab').scroll_into_view_if_needed();page.wait_for_timeout(650)
                     page.locator('#architecture-lab').screenshot(path=str(Path(out)/f'lab-{theme}.png'),animations='disabled')
             print(width,theme,'hero and both backdrop checks passed');page.close()
+    page=browser.new_page(viewport={'width':1366,'height':900},reduced_motion='no-preference')
+    page.route('https://**/*',lambda route:route.abort())
+    page.goto(f'http://127.0.0.1:{server.server_port}/')
+    assert page.locator('.hero-actions').evaluate('(e)=>getComputedStyle(e).animationName')=='fadeUp'
+    assert page.locator('.hero-actions a').evaluate_all('(xs)=>xs.every(x=>getComputedStyle(x).animationName==="none")')
+    page.close()
     browser.close();server.shutdown()

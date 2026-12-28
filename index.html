@@ -782,7 +782,7 @@ footer {
 .hero-eyebrow { animation: fadeUp 0.5s ease both; }
 h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
 .hero-headline { animation: fadeUp 0.5s 0.2s ease both; }
-.hero-cta     { animation: fadeUp 0.5s 0.3s ease both; }
+.hero-actions { animation: fadeUp 0.5s 0.3s ease both; }
 .hero-stats   { animation: fadeUp 0.5s 0.4s ease both; }
 
 /* ─── RESPONSIVE ─── */
@@ -942,7 +942,6 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
 .hero-cert-item:hover{border-color:var(--accent);color:var(--body)}
 .hero-cert-item strong{color:var(--body);font-size:.95rem;font-weight:700}
 .hero-cert-logo{width:22px;height:22px;object-fit:contain}
-.hero-cert-wordmark{font:700 .64rem/1 system-ui,sans-serif;letter-spacing:-.03em;color:var(--body)}
 .hero-capabilities{position:relative;border-color:var(--border);background:linear-gradient(140deg,var(--surface),var(--accent-muted));padding:22px;border-radius:16px;box-shadow:var(--shadow-sm)}
 .hero-capabilities::before{content:"";position:absolute;top:0;left:23px;width:48px;height:3px;background:var(--accent);border-radius:0 0 4px 4px}
 .hero-capability-label{margin-bottom:9px;letter-spacing:.11em}
@@ -959,7 +958,7 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
 .hero-capabilities .hero-focus-copy span{font-size:.8rem;line-height:1.4}
 /* Work Log: calm tinted band, a visible boundary and a simple blue section accent. */
 #projects{background:linear-gradient(135deg,#edf3ff 0%,#f3f5f8 52%,#e8f2f3 100%);border-block:1px solid #d9e4f5}
-[data-theme="dark"] #projects{background:linear-gradient(135deg,#19263b 0%,#1b2029 49%,#172d32 100%);border-block:1px solid #2b3d53}
+[data-theme="dark"] #projects{background:linear-gradient(135deg,#171c24 0%,#171817 54%,#17201d 100%);border-block:1px solid #2a3035}
 #projects .section-label{color:#2454bf}
 [data-theme="dark"] #projects .section-label{color:#9dbdff}
 #projects #work-title{position:relative;display:inline-block;padding-bottom:14px}
@@ -970,7 +969,7 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
 
 /* Architecture Lab receives a distinct, static research-oriented section band. */
 #architecture-lab{background:radial-gradient(ellipse at 90% 10%,#dcdffb 0%,transparent 54%),linear-gradient(125deg,#eef3ff 0%,#f8f7fe 58%,#e9eafa 100%);border-block:1px solid #dce0f4}
-[data-theme="dark"] #architecture-lab{background:radial-gradient(ellipse at 90% 10%,#303657 0%,transparent 54%),linear-gradient(125deg,#1b253c 0%,#202235 58%,#25233a 100%);border-block:1px solid #343c5a}
+[data-theme="dark"] #architecture-lab{background:radial-gradient(ellipse at 90% 8%,#222330 0%,transparent 53%),linear-gradient(125deg,#181c24 0%,#171817 58%,#1b1c24 100%);border-block:1px solid #2d303b}
 #architecture-lab .section-label{color:#3856b7}
 [data-theme="dark"] #architecture-lab .section-label{color:#a5b9ff}
 #architecture-lab .section-title{position:relative;display:inline-block;padding-bottom:14px}
@@ -983,9 +982,10 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
 .hero-actions .hero-primary,.hero-actions .hero-cta{width:100%;min-width:0;min-height:48px;padding:10px 12px;text-align:center;white-space:nowrap}
 .hero-certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:560px;align-items:stretch;gap:8px}
 .hero-cert-item{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:8px;min-height:52px;padding:8px 10px;white-space:normal;line-height:1.3}
-.hero-cert-logo,.hero-cert-wordmark{width:28px;height:28px;display:grid;place-items:center;object-fit:contain;justify-self:center}
+.hero-cert-logo,.hero-cert-generic{width:28px;height:28px;display:grid;place-items:center;object-fit:contain;justify-self:center}
 .hero-cert-logo{padding:3px}
-.hero-cert-wordmark{font:700 .59rem/1 system-ui,sans-serif;text-align:center;letter-spacing:-.04em}
+.hero-cert-generic{color:#7750b5}
+[data-theme="dark"] .hero-cert-generic{color:#bca7ff}
 .hero-cert-item>span:last-child{min-width:0;overflow-wrap:anywhere}
 .hero-cert-item strong{font-variant-numeric:tabular-nums}
 .feature-panel{position:relative;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center;padding:22px;margin:0 0 22px;background:linear-gradient(140deg,var(--surface),var(--accent-muted));border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-sm)}
@@ -1025,6 +1025,11 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
 @media(max-width:520px){.hero-actions{gap:8px;width:100%;max-width:344px}.hero-actions .hero-primary,.hero-actions .hero-cta{padding:10px 8px;font-size:.83rem;gap:6px}.hero-certs{gap:6px}.hero-cert-item{grid-template-columns:1fr;text-align:center;gap:3px;padding:8px 4px;min-height:76px}.hero-cert-item>span:last-child{display:grid;align-items:center;gap:1px;font-size:.68rem}.hero-cert-item strong{font-size:.95rem}.feature-panel-work .work-group-controls button{font-size:.76rem;padding:9px 7px}.feature-panel-metrics div{padding:8px 6px}.feature-panel-metrics span{font-size:.65rem}}
 @media(max-width:340px){.hero-actions .hero-primary,.hero-actions .hero-cta{white-space:normal}.feature-panel-metrics{gap:5px}.feature-panel-work .work-group-controls button{flex-wrap:wrap}}
 
+
+/* Keep the dark sections distinct without washing the entire screen in color. */
+[data-theme="dark"] .feature-panel-work{background:linear-gradient(140deg,#202221,#1b2329)}
+[data-theme="dark"] .feature-panel-lab{background:linear-gradient(140deg,#202221,#20232e)}
+@media(prefers-reduced-motion:reduce){.hero-eyebrow,h1.hero-name,.hero-headline,.hero-actions,.hero-stats{animation:none}}
 </style>
 <link rel="stylesheet" href="/lab-cards.css?v=1">
 <link rel="stylesheet" href="/header-nav.css?v=3">
@@ -1070,7 +1075,7 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
     <div class="hero-certs">
       <a class="hero-cert-item" href="#certifications"><img class="hero-cert-logo" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTI4IDEyOCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImF6dXJlLW9yaWdpbmFsLWEiIHgxPSI2MC45MTkiIHkxPSI5LjYwMiIgeDI9IjE4LjY2NyIgeTI9IjEzNC40MjMiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjMTE0QThCIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDY2OUJDIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImF6dXJlLW9yaWdpbmFsLWIiIHgxPSI3NC4xMTciIHkxPSI2Ny43NzIiIHgyPSI2NC4zNDQiIHkyPSI3MS4wNzYiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLW9wYWNpdHk9Ii4zIi8+PHN0b3Agb2Zmc2V0PSIuMDcxIiBzdG9wLW9wYWNpdHk9Ii4yIi8+PHN0b3Agb2Zmc2V0PSIuMzIxIiBzdG9wLW9wYWNpdHk9Ii4xIi8+PHN0b3Agb2Zmc2V0PSIuNjIzIiBzdG9wLW9wYWNpdHk9Ii4wNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1vcGFjaXR5PSIwIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImF6dXJlLW9yaWdpbmFsLWMiIHgxPSI2OC43NDIiIHkxPSI1Ljk2MSIgeDI9IjExNS4xMjIiIHkyPSIxMjkuNTI1IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzNDQ0JGNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI4OTJERiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGQ9Ik00Ni4wOS4wMDJoNDAuNjg1TDQ0LjU0MSAxMjUuMTM3YTYuNDg1IDYuNDg1IDAgMDEtNi4xNDYgNC40MTNINi43MzNhNi40ODIgNi40ODIgMCAwMS01LjI2Mi0yLjY5OSA2LjQ3NCA2LjQ3NCAwIDAxLS44NzYtNS44NDhMMzkuOTQ0IDQuNDE0QTYuNDg4IDYuNDg4IDAgMDE0Ni4wOSAweiIgZmlsbD0idXJsKCNhenVyZS1vcmlnaW5hbC1hKSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLjU4NyA0LjQ2OCkgc2NhbGUoLjkxOTA0KSIvPjxwYXRoIGQ9Ik05Ny4yOCA4MS42MDdIMzcuOTg3YTIuNzQzIDIuNzQzIDAgMDAtMS44NzQgNC43NTFsMzguMSAzNS41NjJhNS45OTEgNS45OTEgMCAwMDQuMDg3IDEuNjFoMzMuNTc0eiIgZmlsbD0iIzAwNzhkNCIvPjxwYXRoIGQ9Ik00Ni4wOS4wMDJBNi40MzQgNi40MzQgMCAwMDM5LjkzIDQuNUwuNjQ0IDEyMC44OTdhNi40NjkgNi40NjkgMCAwMDYuMTA2IDguNjUzaDMyLjQ4YTYuOTQyIDYuOTQyIDAgMDA1LjMyOC00LjUzMWw3LjgzNC0yMy4wODkgMjcuOTg1IDI2LjEwMWE2LjYxOCA2LjYxOCAwIDAwNC4xNjUgMS41MTloMzYuMzk2bC0xNS45NjMtNDUuNjE2LTQ2LjUzMy4wMTFMODYuOTIyLjAwMnoiIGZpbGw9InVybCgjYXp1cmUtb3JpZ2luYWwtYikiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC41ODcgNC40NjgpIHNjYWxlKC45MTkwNCkiLz48cGF0aCBkPSJNOTguMDU1IDQuNDA4QTYuNDc2IDYuNDc2IDAgMDA5MS45MTcuMDAySDQ2LjU3NWE2LjQ3OCA2LjQ3OCAwIDAxNi4xMzcgNC40MDZsMzkuMzUgMTE2LjU5NGE2LjQ3NiA2LjQ3NiAwIDAxLTYuMTM3IDguNTVoNDUuMzQ0YTYuNDggNi40OCAwIDAwNi4xMzYtOC41NXoiIGZpbGw9InVybCgjYXp1cmUtb3JpZ2luYWwtYykiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC41ODcgNC40NjgpIHNjYWxlKC45MTkwNCkiLz48L3N2Zz4K" alt="" width="25" height="25"><span><strong>10</strong> Microsoft</span></a>
       <a class="hero-cert-item" href="#certifications"><img class="hero-cert-logo" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUiIGhlaWdodD0iMTciIHZpZXdCb3g9IjAgMCAxNSAxNyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IkRhdGFicmlja3MgTG9nbyAtIEljb24iPgo8cGF0aCBpZD0iRGF0YWJyaWNrcy9pY29uIiBkPSJNMTMuNzE5NCA2LjYwNzQ2TDcuMjU1MDYgMTAuMzM4TDAuMzMyOTI4IDYuMzUyMTRMMCA2LjUzNjU0TDAgOS40MzAxNkw3LjI1NTA2IDEzLjYwMDRMMTMuNzE5NCA5Ljg4NDA2VjExLjQxNkw3LjI1NTA2IDE1LjE0NjVMMC4zMzI5MjggMTEuMTYwN0wwIDExLjM0NTFMMCAxMS44NDE1TDcuMjU1MDYgMTYuMDExN0wxNC40OTYyIDExLjg0MTVWOC45NDc4OUwxNC4xNjMzIDguNzYzNDlMNy4yNTUwNiAxMi43MzUxTDAuNzc2ODMyIDkuMDE4ODFMMC43NzY4MzIgNy40ODY5TDcuMjU1MDYgMTEuMjAzMkwxNC40OTYyIDcuMDMzVjQuMTgxOTNMMTQuMTM1NiAzLjk2OTE3TDcuMjU1MDYgNy45MjY2MUwxLjEwOTc2IDQuNDA4ODhMNy4yNTUwNiAwLjg3Njk2N0wxMi4zMDQ1IDMuNzg0NzdMMTIuNzQ4NCAzLjUyOTQ1VjMuMTc0ODRMNy4yNTUwNiAwLjAxMTcxODdMMCA0LjE4MTkzTDAgNC42MzU4M0w3LjI1NTA2IDguODA2MDVMMTMuNzE5NCA1LjA3NTU1VjYuNjA3NDZaIiBmaWxsPSIjRkYzNjIxIi8+CjwvZz4KPC9zdmc+Cg==" alt="" width="25" height="25"><span><strong>11</strong> Databricks</span></a>
-      <a class="hero-cert-item" href="#certifications"><span class="hero-cert-wordmark" aria-hidden="true">SAFe</span><span><strong>6</strong> Other credentials</span></a>
+      <a class="hero-cert-item" href="#certifications"><span class="hero-cert-generic" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M7 7h10M7 10h5"/><circle cx="15.5" cy="15" r="3.2" fill="var(--surface)"/><path d="m13.3 17.4-.7 4 2.9-1.6 2.9 1.6-.7-4"/></svg></span><span><strong>6</strong> Other credentials</span></a>
     </div>
     </div>
     <aside class="hero-capabilities" aria-label="Current specializations">
