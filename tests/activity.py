@@ -1,0 +1,17 @@
+from pathlib import Path
+from datetime import datetime,date,timedelta,timezone
+import json
+root=Path(__file__).resolve().parents[1]
+d=json.loads((root/'activity.json').read_text())
+assert set(d)=={'as_of','start','end','scope','days'}
+start=date.fromisoformat(d['start']);end=date.fromisoformat(d['end'])
+asof=datetime.fromisoformat(d['as_of'].replace('Z','+00:00'))
+assert len(d['days'])==90 and end-start==timedelta(days=89) and asof.astimezone(timezone.utc).date()==end
+assert d['scope']=='Selected personal projects; default-branch commits (including agent-assisted work).'
+for i,day in enumerate(d['days']):
+ assert set(day)=={'date','count'} and day['date']==(start+timedelta(days=i)).isoformat()
+ assert type(day['count']) is int and day['count']>=0
+html=(root/'index.html').read_text();assert 'id="github-activity"' in html and 'src="/activity.js"' in html
+assert 'Repository identities, code and commit details stay private.' in html
+js=(root/'activity.js').read_text();assert "fetch('/activity.json'" in js and 'github.com' not in js and 'githubusercontent.com' not in js
+print('90 consecutive days, aggregate-only schema, no private endpoints: '+str(sum(x['count'] for x in d['days']))+' commits')

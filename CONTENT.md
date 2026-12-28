@@ -656,6 +656,11 @@ Logo references: android
 ↺ Failed gates return to correction; verified results inform the next backlog.
 Scheduled and on-demand AI workflows use a shared repository for context, evidence and checkpoints. I set priorities and approval boundaries; independent checks guard quality before release.
 
+## GitHub Activity
+
+Selected personal projects only, including AI-assisted work. Counts reflect default-branch commits, not hours worked or individual productivity. Repository identities, code and commit details stay private.
+Display: rolling 90-day default-branch commit counts, active days, daily heatmap and weekly totals; refreshed aggregate data only.
+
 ## Skills and tools
 
 ### Data Engineering
