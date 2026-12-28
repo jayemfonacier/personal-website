@@ -3,13 +3,13 @@ body{isolation:isolate}
 body::before,body::after{
  content:"";position:fixed;z-index:-1;pointer-events:none;aspect-ratio:1.1;
  width:clamp(250px,44vw,620px);background-repeat:no-repeat;background-size:contain;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 510'%3E%3Cg fill='none' stroke='%232b5ce6' stroke-width='1.5'%3E%3Cpath d='M140 14H420L550 255 420 496H140L10 255Z'/%3E%3Cpath d='M183 82H377L474 255 377 428H183L86 255Z'/%3E%3C/g%3E%3C/svg%3E");
- opacity:.075;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 510'%3E%3Cdefs%3E%3Cpath id='h' d='M140 14H420L550 255 420 496H140L10 255Z M183 82H377L474 255 377 428H183L86 255Z'/%3E%3C/defs%3E%3Cg fill='none' stroke='%23468df4'%3E%3Cuse href='%23h' stroke-width='10' opacity='.10'/%3E%3Cuse href='%23h' stroke-width='5' opacity='.22'/%3E%3Cuse href='%23h' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E");
+ opacity:.11;
 }
 body::before{top:10vh;left:-18vw;animation:hex-drift-a 24s ease-in-out infinite alternate}
-body::after{bottom:-12vh;right:-13vw;transform:rotate(16deg);animation:hex-drift-b 30s ease-in-out infinite alternate;opacity:.055}
-[data-theme="dark"] body::before{opacity:.13}
-[data-theme="dark"] body::after{opacity:.10}
+body::after{bottom:-12vh;right:-13vw;transform:rotate(16deg);animation:hex-drift-b 30s ease-in-out infinite alternate;opacity:.085}
+[data-theme="dark"] body::before{opacity:.24}
+[data-theme="dark"] body::after{opacity:.19}
 @keyframes hex-drift-a{from{transform:translate3d(0,0,0) rotate(-9deg)}to{transform:translate3d(26px,34px,0) rotate(-4deg)}}
 @keyframes hex-drift-b{from{transform:translate3d(0,0,0) rotate(16deg)}to{transform:translate3d(-24px,-30px,0) rotate(11deg)}}
 /* Smaller devices retain the design without sustained animation. */
