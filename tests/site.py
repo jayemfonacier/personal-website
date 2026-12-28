@@ -13,6 +13,8 @@ from threading import Thread
 def check_compact_static():
     html = Path(__file__).resolve().parent.parent.joinpath('index.html').read_text()
     assert html.index('<section id="hero"') < html.index('<section id="about"') < html.index('<section id="ai-workflow"') < html.index('<section id="projects"') < html.index('<section id="services"') < html.index('<section id="experience"') < html.index('<section id="skills"') < html.index('<section id="certifications"') < html.index('<section id="education"')
+    personal=html.split('data-work-group="personal"',1)[1].split('id="work-pages"',1)[0]
+    assert 'class="project-period"' not in personal
     for section, kind, noun, counts in [
         ('skills', 'skill', 'skills', [8, 7, 5, 14, 10, 6, 6, 16]),
         ('certifications', 'cert', 'certifications', [10, 11, 6]),
@@ -82,7 +84,8 @@ def check_periods(cards):
 
 
 def check(page):
-    check_periods(page.locator('#projects .project-card').evaluate_all("""
+    assert page.locator('#projects [data-work-group=personal] .project-period').count()==0
+    check_periods(page.locator('#projects [data-work-group=professional]').evaluate_all("""
         cards => cards.map(card => Array.from(
             card.querySelectorAll('.project-period'), el => el.textContent.trim()))
     """))
@@ -91,9 +94,9 @@ def check(page):
     assert periods == (
         ['2025–Dec 2026', '2025', '2025']
         + ['2024–Present'] * 4 + ['2024', '2024', '2020–2024', '2019–2020',
-                                  '2018–2019', '2017–2018', '2016–2017'] + ['Dec 2026–Present'] * 6
+                                  '2018–2019', '2017–2018', '2016–2017']
     )
-    assert page.locator('.project-card:visible').evaluate_all("""cards => cards.every(card => {
+    assert page.locator('.project-card[data-work-group=professional]:visible').evaluate_all("""cards => cards.every(card => {
         const date = card.querySelector('.project-period').getBoundingClientRect()
         const box = card.getBoundingClientRect()
         const title = card.querySelector('.project-title').getBoundingClientRect()
