@@ -11,6 +11,7 @@ from threading import Thread
 # Static checks remain runnable on a machine without Chromium or Playwright.
 def check_compact_static():
     html = Path(__file__).resolve().parent.parent.joinpath('index.html').read_text()
+    assert html.index('<section id="hero"') < html.index('<section id="about"') < html.index('<section id="projects"') < html.index('<section id="services"') < html.index('<section id="experience"') < html.index('<section id="skills"') < html.index('<section id="certifications"') < html.index('<section id="education"')
     for section, kind, noun, counts in [
         ('skills', 'skill', 'skills', [8, 7, 5, 14, 10, 6, 6, 16]),
         ('certifications', 'cert', 'certifications', [10, 11, 6]),
