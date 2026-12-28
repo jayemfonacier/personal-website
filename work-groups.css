@@ -7,3 +7,38 @@
 .work-category{font-size:.67rem;font-weight:650;letter-spacing:.065em;text-transform:uppercase;color:var(--secondary)}
 [data-work-group="personal"] .work-category{color:#086b48}[data-theme="dark"] [data-work-group="personal"] .work-category{color:#86efac}
 @media(max-width:420px){.work-group-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.work-group-controls button{text-align:left;padding:8px;font-size:.8rem}}
+
+/* Work Log category controls: visible, equal-sized buttons with an unmistakable selection. */
+.feature-panel-work .work-group-controls{gap:10px}
+.feature-panel-work .work-group-controls button{
+  min-height:48px;padding:11px 14px;border:1px solid #a5a9b2;
+  background:#f8fafc;color:#253146;border-radius:10px;
+  font-size:.84rem;font-weight:700;box-shadow:0 2px 3px #17203318;
+  transition:background .15s,border-color .15s,box-shadow .15s
+}
+.feature-panel-work .work-group-controls button:hover{background:#eaf0ff;border-color:#2b5ce6;box-shadow:0 2px 6px #2b5ce633}
+.feature-panel-work .work-group-controls button[aria-pressed="true"]{
+  background:#2b5ce6;color:#fff;border-color:#2b5ce6;box-shadow:0 3px 8px #2b5ce640
+}
+.feature-panel-work .work-group-controls button[aria-pressed="true"]:hover{background:#1a44cc;border-color:#1a44cc}
+.feature-panel-work .work-group-controls button span{
+  color:inherit;background:#e7ebf1;border-color:transparent;opacity:1;
+  min-width:24px;text-align:center;flex:none
+}
+.feature-panel-work .work-group-controls button[aria-pressed="true"] span{background:#ffffff26}
+[data-theme="dark"] .feature-panel-work .work-group-controls button{
+  background:#303946;color:#f4f6fa;border-color:#67778b;box-shadow:0 2px 4px #0004
+}
+[data-theme="dark"] .feature-panel-work .work-group-controls button:hover{background:#3c495a;border-color:#93b5ff}
+[data-theme="dark"] .feature-panel-work .work-group-controls button[aria-pressed="true"]{
+  background:#83aaff;color:#101e38;border-color:#a9c4ff;box-shadow:0 3px 9px #497ce84d
+}
+[data-theme="dark"] .feature-panel-work .work-group-controls button[aria-pressed="true"]:hover{background:#a4c1ff}
+[data-theme="dark"] .feature-panel-work .work-group-controls button span{background:#ffffff14}
+[data-theme="dark"] .feature-panel-work .work-group-controls button[aria-pressed="true"] span{background:#10254b1a}
+@media(max-width:520px){
+  .feature-panel-work .work-group-controls button{font-size:.8rem;padding:10px 9px;gap:5px}
+  .feature-panel-work .work-group-controls button span{padding:3px 5px}
+}
+@media(max-width:360px){.feature-panel-work .work-group-controls{grid-template-columns:1fr}.feature-panel-work .work-group-controls button{flex-wrap:nowrap}}
+@media(prefers-reduced-motion:reduce){.feature-panel-work .work-group-controls button{transition:none}}

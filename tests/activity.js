@@ -20,7 +20,7 @@ const check=(r,expected=data)=>{const e=r.el,days=expected.days.slice(-30);asser
  const valid=await run([data]);check(valid);assert.deepEqual(JSON.parse(valid.saved),data);assert.equal(valid.calls.length,1);
  const older={...data,days:data.days.map((d,i)=>i<60?{...d,count:999}:d)};check(await run([older]),older);
  const retry=await run([null,data]);check(retry);assert.equal(retry.calls.length,2);assert(retry.calls[1].url.startsWith('/activity.json?retry='));assert.equal(retry.calls[1].cache,'no-store');
- const bad=await run([invalid,invalid],{cache:JSON.stringify(data)});check(bad);assert(bad.el.get('activity-range').textContent.includes('Last available snapshot'));
+ const bad=await run([invalid,invalid],{cache:JSON.stringify(data)});check(bad);assert.equal(bad.el.get('activity-stale').hidden,false);assert(!bad.el.has('activity-range'));
  const offline=await run([new Error('offline'),null,data]);assert(offline.el.get('activity-status').textContent.startsWith('Activity data is temporarily unavailable.'));assert.equal(offline.el.get('activity-status').children[0].textContent,'Try again');await offline.el.get('activity-status').children[0].click();check(offline);assert.equal(offline.calls.length,3);
  const corrupt=await run([invalid,invalid],{cache:JSON.stringify(invalid)});assert(corrupt.el.get('activity-status').textContent.startsWith('Activity data is temporarily unavailable.'));
  const blocked=await run([data],{storageBlocked:true});check(blocked);

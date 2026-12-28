@@ -923,16 +923,15 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
 .activity-subsection{margin-top:42px}.activity-heading{font-size:1.55rem;line-height:1.25;font-weight:600;margin:5px 0 0;color:var(--body)}#github-activity .section-label{color:#086b48}[data-theme=dark] #github-activity .section-label{color:#86efac}.activity-card{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:20px;margin-top:24px}.activity-retry{font:inherit;color:var(--body);background:transparent;border:1px solid var(--border);border-radius:6px;padding:4px 10px;cursor:pointer}.activity-retry:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 #activity-loaded:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);align-items:center;gap:clamp(24px,4vw,44px)}
 .activity-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0}
-.activity-stats>div:nth-child(-n+2){padding:14px 16px;background:var(--subtle);border:1px solid var(--border);border-radius:9px}
-.activity-stats>div:last-child{grid-column:1/-1;padding:16px 4px 0;border-top:1px solid var(--border)}
-.activity-stats>div:last-child strong{font-size:clamp(1rem,1.5vw,1.25rem)}
+.activity-stats>div{padding:14px 16px;background:var(--subtle);border:1px solid var(--border);border-radius:9px}
+.activity-stale{grid-column:1/-1;margin:0;color:var(--secondary);font-size:.78rem;line-height:1.45}
 .activity-calendar{min-width:0;padding-left:24px;border-left:1px solid var(--border)}
 .activity-stats>div{display:flex;flex-direction:column;gap:3px;min-width:0}.activity-stats strong{font-size:clamp(1.1rem,2vw,1.6rem);color:var(--body);font-weight:600;line-height:1.3}.activity-stats span,.activity-refresh,.activity-caption{font-size:.8rem;line-height:1.45;color:var(--secondary)}
 .activity-heatmap{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:min(100%,310px);margin:0 auto}.activity-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;font-size:.73rem;font-weight:500;color:var(--secondary);text-align:center;align-items:center}
 .activity-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-flow:row;gap:6px}.activity-cell{display:grid;place-items:center;aspect-ratio:1;border-radius:5px;min-width:0;font-size:clamp(.64rem,1.8vw,.83rem);font-weight:500;color:var(--secondary)}.activity-grid .level-1,.activity-grid .level-2,.activity-grid .level-3,.activity-grid .level-4{color:#152b23}.activity-grid .level-3{color:#07190f}.activity-grid .level-4{color:#fff}[data-theme=dark] .activity-grid .level-1,[data-theme=dark] .activity-grid .level-2{color:#fff}[data-theme=dark] .activity-grid .level-3,[data-theme=dark] .activity-grid .level-4{color:#10291e}.activity-cell.blank{visibility:hidden}.activity-cell.level-0{background:var(--subtle);border:1px solid var(--border)}.activity-cell.level-1{background:#c6efdb}.activity-cell.level-2{background:#7bd6b1}.activity-cell.level-3{background:#159a71}.activity-cell.level-4{background:#086b48}[data-theme=dark] .activity-cell.level-1{background:#204f3f}[data-theme=dark] .activity-cell.level-2{background:#2e8060}[data-theme=dark] .activity-cell.level-3{background:#34d399}[data-theme=dark] .activity-cell.level-4{background:#86efac}
 .activity-legend{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:15px;color:var(--secondary);font-size:.72rem}.activity-legend i{width:12px;height:12px}.activity-details{border-top:1px solid var(--border);padding-top:10px;margin-top:12px;font-size:.8rem;color:var(--secondary)}.activity-details summary{cursor:pointer;color:var(--body);font-weight:500}.activity-details ul{margin:10px 0 0 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;}.activity-refresh{margin-top:12px}.activity-caption{margin-top:10px}
-@media(max-width:760px){#activity-loaded:not([hidden]){grid-template-columns:minmax(0,1fr);gap:20px}.activity-calendar{padding:20px 0 0;border-left:0;border-top:1px solid var(--border)}.activity-stats>div:last-child{padding:12px 2px 0}}
-@media(max-width:560px){.activity-card{padding:14px}.activity-heatmap{gap:12px}.activity-grid{gap:4px}.activity-days{gap:4px;font-size:.66rem}.activity-stats{gap:8px}.activity-stats>div:nth-child(-n+2){padding:12px 10px}.activity-details ul{grid-template-columns:1fr}.activity-cell{border-radius:4px}}
+@media(max-width:760px){#activity-loaded:not([hidden]){grid-template-columns:minmax(0,1fr);gap:20px}.activity-calendar{padding:20px 0 0;border-left:0;border-top:1px solid var(--border)}}
+@media(max-width:560px){.activity-card{padding:14px}.activity-heatmap{gap:12px}.activity-grid{gap:4px}.activity-days{gap:4px;font-size:.66rem}.activity-stats{gap:8px}.activity-stats>div{padding:12px 10px}.activity-details ul{grid-template-columns:1fr}.activity-cell{border-radius:4px}}
 
 /* Hero refinement: primary action, secondary contact, credential evidence and visual focus. */
 .hero-actions .hero-primary,.hero-actions .hero-cta{min-height:46px;padding:11px 18px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:.88rem;font-weight:600;text-decoration:none}
@@ -1046,7 +1045,7 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
 </style>
 <link rel="stylesheet" href="/lab-cards.css?v=1">
 <link rel="stylesheet" href="/header-nav.css?v=3">
-<link rel="stylesheet" href="/work-groups.css?v=1">
+<link rel="stylesheet" href="/work-groups.css?v=2">
 </head>
 
 <body>
@@ -1514,7 +1513,7 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
     <div class="activity-card">
       <p id="activity-status" role="status">Loading the latest activity snapshot…</p>
       <div id="activity-loaded" hidden>
-        <div class="activity-stats"><div><strong id="activity-total">—</strong><span title="Default-branch commits from selected private personal projects, including agent-assisted work">Personal project commits</span></div><div><strong id="activity-days">—</strong><span>Active days</span></div><div><strong id="activity-range">—</strong><span>Reporting period</span></div></div>
+        <div class="activity-stats"><div><strong id="activity-total">—</strong><span title="Default-branch commits from selected private personal projects, including agent-assisted work">Personal project commits</span></div><div><strong id="activity-days">—</strong><span>Active days</span></div><p id="activity-stale" class="activity-stale" role="status" hidden>Showing the last available snapshot.</p></div>
         <div class="activity-calendar">
           <div class="activity-heatmap" aria-label="30-day contribution calendar">
             <div class="activity-days" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
@@ -2128,6 +2127,6 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 <script src="/header-nav.js?v=1" defer></script>
 <script src="/work-groups.js?v=1" defer></script>
 <script src="/analytics.js?v=20261228-2" defer></script>
-<script src="/activity.js?v=20261228-3" defer></script>
+<script src="/activity.js?v=20261228-4" defer></script>
 </body>
 </html>
