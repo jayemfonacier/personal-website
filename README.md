@@ -81,3 +81,21 @@ GA4 Standard uses the portfolio-owned measurement ID. No external analytics scri
 activity.json contains only a rolling 90-day UTC series of aggregate counts across selected personal projects, including agent-assisted default-branch commits. Never publish repository names, commit SHAs, messages, project mappings, access tokens, or private evidence. The website reads only this public aggregate file. A private daily refresh must pin each default branch HEAD, fully paginate the bounded commit collection, deduplicate commit IDs, and validate all counts/date boundaries. Keep the last successful snapshot on error and display its timestamp; never pretend missing days are zero. This is project activity, not hours worked or a metric of personal productivity.
 
 When changing shared JS or CSS, increment the matching version query in the homepage/generator/shared script, regenerate case pages, and verify the refreshed production browser. This avoids stale GitHub Pages assets after deployment. The activity card intentionally omits visible weekly totals, timestamp and long caption; retain the as-of field in data and show a stale-data note only when needed.
+
+## Architecture Lab
+
+This educational section is separate from actual Work Log projects. Edit `lab-data.json` (one scenario per record), then run:
+
+```sh
+python scripts/generate_architecture_lab.py
+python scripts/generate_case_studies.py
+python scripts/content_inventory.py --write
+python scripts/generate_architecture_lab.py --check
+python scripts/generate_case_studies.py --check
+python scripts/content_inventory.py
+python tests/lab.py
+node tests/lab.js
+python tests/lab_browser.py  # local Chromium + Playwright required; blocks external traffic
+```
+
+Commit the generated static article routes, index, sitemap and LAB_CONTENT.md alongside changes to the source. Model resource factors, volumes and throughput are illustrative editable assumptions rather than measured capacity. Validate actual workloads and metrics before any deployment. No client or private repository data is used. The compute calculator makes no network calls.

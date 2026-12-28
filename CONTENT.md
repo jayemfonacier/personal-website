@@ -803,6 +803,10 @@ Feel free to reach out — whether it's about a project, a question, or just to 
 - jayemfonacier@gmail.com (mailto:jayemfonacier@gmail.com)
 - linkedin.com/in/jayemfonacier (https://linkedin.com/in/jayemfonacier)
 
+## Architecture Lab
+- Educational reference designs for Databricks, Microsoft Fabric and Snowflake. See [LAB_CONTENT.md](LAB_CONTENT.md) and lab-data.json for the complete design inventory.
+- Interactive resource estimates model compute and storage units, not measured client consumption or monetary charges.
+
 ## Presentation rules
 - Work Log: six entries per page; every entry has a unique case study with Problem, Solution, Architecture and Results / Impact.
 - Skills and credentials: three representative entries per group, expand to read every remaining entry.
