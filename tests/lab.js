@@ -53,7 +53,9 @@ for(const a of data){
 console.log(data.length+' resource models, unit-separated estimates, defaults, zero, bounds, target and helper event isolation passed');
 {
  const options={platform:{value:'all'},level:{value:'all'},hidden:true,addEventListener(n,cb){this.cb=cb;}};
- const cards=data.map(a=>({dataset:{platform:a.platform,level:a.level},hidden:false}));
+ const hub=fs.readFileSync(require('node:path').join(__dirname,'../architecture-lab/index.html'),'utf8');
+ const shuffled=[...hub.matchAll(/<article class="lab-card" data-platform="([^"]+)" data-level="([^"]+)">/g)].map(m=>({platform:m[1],level:m[2]}));assert.equal(shuffled.length,data.length);
+ const cards=shuffled.map(a=>({dataset:{platform:a.platform,level:a.level},hidden:false}));
  const button=()=>({disabled:false,addEventListener(n,cb){this.cb=cb;}});
  const controls={'lab-count':{textContent:''},'lab-pagination':{hidden:true},'lab-page':{textContent:''},'lab-prev':button(),'lab-next':button()};let ready;
  const doc={querySelector:s=>s==='#lab-filters'?options:null,querySelectorAll:s=>cards,getElementById:s=>controls[s]||null,addEventListener:(n,cb)=>ready=cb};
@@ -61,7 +63,7 @@ console.log(data.length+' resource models, unit-separated estimates, defaults, z
  const visible=()=>cards.map((c,i)=>c.hidden?null:i).filter(i=>i!==null);
  for(const platform of ['all','Databricks','Fabric','Snowflake'])for(const level of ['all','Foundation','Intermediate','Advanced']){
   options.platform.value=platform;options.level.value=level;options.cb();
-  const expected=data.map((a,i)=>(platform==='all'||a.platform===platform)&&(level==='all'||a.level===level)?i:null).filter(i=>i!==null);
+  const expected=shuffled.map((a,i)=>(platform==='all'||a.platform===platform)&&(level==='all'||a.level===level)?i:null).filter(i=>i!==null);
   const pages=Math.max(1,Math.ceil(expected.length/6));
   assert.equal(controls['lab-prev'].disabled,true);assert.equal(controls['lab-pagination'].hidden,pages===1);
   let observed=[];

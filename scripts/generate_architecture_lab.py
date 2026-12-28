@@ -1,5 +1,5 @@
 """Generate indexable educational designs from lab-data.json; no cloud calls."""
-import json,sys,math
+import json,sys,math,random
 from pathlib import Path
 from html import escape
 from urllib.parse import urlparse
@@ -62,7 +62,7 @@ def shell(title,description,path,body,article=False):
 def list_items(content):return '<ul>'+''.join('<li>'+h(x)+'</li>' for x in content)+'</ul>'
 def cards(data,preview=False):
     icons=json.loads((ROOT/'case-icons.json').read_text())
-    marks={'Databricks':icons['databricks']['data'],'Fabric':icons['fabric']['data'],'Snowflake':'/assets/snowflake.svg'}
+    marks={'Databricks':json.loads((ROOT/'cert-icons.json').read_text())['databricks']['data'],'Fabric':icons['fabric']['data'],'Snowflake':'/assets/snowflake.svg'}
     featured_flows={
       'databricks-adf-batch-foundation':['Data Factory','Databricks','Delta Lake'],
       'fabric-retail-foot-traffic-lakehouse-warehouse':['Lakehouse','Warehouse','Power BI'],
@@ -99,9 +99,26 @@ def update_home(data,check=False):
     if css not in updated:updated=updated.replace('</head>',css+'\n</head>',1)
     if check:assert original==updated,'Architecture Lab homepage preview drift'
     else:p.write_text(updated)
+def mixed_order(data):
+    """Stable shuffled platform presentation: spread every platform across pages when feasible."""
+    rng=random.Random(20261228)
+    groups={p:[a for a in data if a['platform']==p] for p in PLATFORMS}
+    sizes=[min(6,len(data)-i) for i in range(0,len(data),6)]
+    if not sizes:return []
+    if min(sizes)>=len(PLATFORMS) and all(len(g)>=len(sizes) for g in groups.values()):
+        # Guarantee one of each platform per page; shuffle the remaining slots.
+        slots=[list(PLATFORMS) for _ in sizes]
+        extras=[p for p,g in groups.items() for _ in range(len(g)-len(sizes))]
+        rng.shuffle(extras)
+        for i,size in enumerate(sizes):
+            for _ in range(size-len(slots[i])):slots[i].append(extras.pop())
+            rng.shuffle(slots[i])
+        # Keep the learning progression within each platform while mixing the cards.
+        return [groups[p].pop(0) for page in slots for p in page]
+    mixed=list(data);rng.shuffle(mixed);return mixed
 def index(data):
     options=lambda ll:''.join(f'<option value="{h(x)}">{h(x)}</option>' for x in ll)
-    body=f'''<p class="eyebrow">Architecture Lab / Reference designs</p><h1>Architecture Lab</h1><p class="lede">Explore {len(data)} data-platform deployment scenarios across Databricks, Microsoft Fabric and Snowflake. Each design includes a proposed architecture, implementation decisions, tradeoffs and an editable compute model.</p><p class="lab-note">Educational reference designs; not deployed client work. All resource and impact estimates are illustrative and must be validated with representative workload benchmarks.</p><form id="lab-filters" class="lab-filter" hidden><label>Platform<select name="platform"><option value="all">All platforms</option>{options(PLATFORMS)}</select></label><label>Complexity<select name="level"><option value="all">All levels</option>{options(LEVELS)}</select></label><p id="lab-count" aria-live="polite">{len(data)} designs</p></form><div class="lab-grid" id="lab-results">{cards(data)}</div><nav class="lab-pagination" id="lab-pagination" aria-label="Architecture Lab pages" hidden><button type="button" id="lab-prev" aria-controls="lab-results">← Previous</button><span id="lab-page" aria-live="polite">Page 1</span><button type="button" id="lab-next" aria-controls="lab-results">Next →</button></nav>'''
+    body=f'''<p class="eyebrow">Architecture Lab / Reference designs</p><h1>Architecture Lab</h1><p class="lede">Explore {len(data)} data-platform deployment scenarios across Databricks, Microsoft Fabric and Snowflake. Each design includes a proposed architecture, implementation decisions, tradeoffs and an editable compute model.</p><p class="lab-note">Educational reference designs; not deployed client work. All resource and impact estimates are illustrative and must be validated with representative workload benchmarks.</p><form id="lab-filters" class="lab-filter" hidden><label>Platform<select name="platform"><option value="all">All platforms</option>{options(PLATFORMS)}</select></label><label>Complexity<select name="level"><option value="all">All levels</option>{options(LEVELS)}</select></label><p id="lab-count" aria-live="polite">{len(data)} designs</p></form><div class="lab-grid" id="lab-results">{cards(mixed_order(data))}</div><nav class="lab-pagination" id="lab-pagination" aria-label="Architecture Lab pages" hidden><button type="button" id="lab-prev" aria-controls="lab-results">← Previous</button><span id="lab-page" aria-live="polite">Page 1</span><button type="button" id="lab-next" aria-controls="lab-results">Next →</button></nav>'''
     return shell('Architecture Lab','Deployment designs and configurable compute estimates for Databricks, Microsoft Fabric and Snowflake.', 'architecture-lab/',body)
 def diagram(a,icons):
     stages=[]
