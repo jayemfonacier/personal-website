@@ -500,7 +500,6 @@ Logo references: android
 ### Personal Projects
 
 #### AI Workflow & Project Operations Hub
-Dec 2026–Present
 Built a local-first project dashboard using JavaScript, browser storage and a local SQLite service. Track task ownership, review decisions and checkpoints; test with fictional data.
 
 Technologies: JavaScript, Local Storage
@@ -529,7 +528,6 @@ Search description: AI Workflow & Project Operations Hub: local-first project ow
 Logo references: javascript, python, sqlite
 
 #### AI Development Automation
-Dec 2026–Present
 Designed scheduled and on-demand engineering workflows that inspect project state, avoid overlapping work, test scoped changes and route release decisions to the owner.
 
 Technologies: AI-assisted Engineering, Automation
@@ -560,7 +558,6 @@ Search description: Personal AI development automation for scoped repository wor
 Logo references: github
 
 #### Hachenverse — Action RPG
-Dec 2026–Present
 An original eco-futurist, top-down single-player RPG prototype in Godot. Playable exploration, weapon-specific combat, equipment, companions, optional quests and versioned saves.
 
 Technologies: Godot, Game Development
@@ -590,7 +587,6 @@ Search description: Hachenverse original eco-futurist single-player action RPG p
 Logo references: godot
 
 #### Vitala — Personal Health OS
-Dec 2026–Present
 A local-first health information prototype with a dashboard for upcoming screenings and next-dose dates, built and tested using synthetic records only.
 
 Technologies: Rust, Data Modelling
@@ -620,7 +616,6 @@ Search description: Vitala personal health information prototype with synthetic 
 Logo references: postgresql, rust
 
 #### Horizon — Personal Travel OS
-Dec 2026–Present
 A private, local-first travel planning and journaling prototype. GPX import detects duplicate tracks and selective export protects unrelated journal entries.
 
 Technologies: Rust, GPX
@@ -651,7 +646,6 @@ Search description: Horizon personal travel OS prototype with local GPX import, 
 Logo references: rust, postgresql
 
 #### My Schedule — Personal Timebox
-Dec 2026–Present
 A local browser planner built from reusable daily templates, with calendar reminders and a data-driven timeline. Public examples omit real schedules and account identifiers.
 
 Technologies: JavaScript, Calendar Automation
@@ -841,7 +835,7 @@ Feel free to reach out — whether it's about a project, a question, or just to 
 - Interactive resource estimates model compute and storage units, not measured client consumption or monetary charges.
 
 ## Presentation rules
-- Work Log: separate Professional Work and Personal Projects views with six entries per page; professional work is default. Personal product names are acknowledged, private repository details are not. Every entry has a unique case study with Problem, Solution, Architecture and Results / Impact.
+- Work Log: separate Professional Work and Personal Projects views with six entries per page; professional work is default. Personal product names are acknowledged; no personal project dates or private repository details are displayed. Every entry has a unique case study with Problem, Solution, Architecture and Results / Impact.
 - Skills and credentials: three representative entries per group, expand to read every remaining entry.
 - Use verified brand assets for confirmed technologies and credential providers; use neutral symbols for unverified/generic components. Preserve sources in ICON_CREDITS.md and icon JSON files.
 - Keep the hero and background concise; prioritize actual current data engineering, AI orchestration and delivery experience.
