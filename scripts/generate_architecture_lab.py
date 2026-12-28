@@ -53,21 +53,55 @@ def shell(title,description,path,body,article=False):
 <html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>{h(title)} | John Matthew Fonacier</title><meta name="description" content="{h(description)}"><link rel="canonical" href="{h(canon)}">
 <meta property="og:type" content="{'article' if article else 'website'}"><meta property="og:title" content="{h(title)}"><meta property="og:description" content="{h(description)}"><meta property="og:url" content="{h(canon)}"><meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="/case-study.css"><link rel="stylesheet" href="/lab.css?v=1">
+<link rel="stylesheet" href="/case-study.css"><link rel="stylesheet" href="/lab.css?v={1 if article else 2}">{"" if article else '<link rel="stylesheet" href="/lab-cards.css?v=1">'}
 </head><body><header><div class="top"><a class="back" href="{'/architecture-lab/' if article else '/#architecture-lab'}">← {'Architecture Lab' if article else 'Portfolio'}</a><button type="button" class="theme" id="theme" aria-label="Toggle color theme" hidden>Toggle theme</button></div></header>
 <main class="lab-intro">{body}</main>
 <footer class="case-footer"><div id="analytics-settings" class="analytics-footer"><a href="/privacy/">Privacy notice</a></div></footer>
-<script src="/lab.js?v=1" defer></script><script src="/analytics.js?v=20261228-2" defer></script></body></html>
+<script src="/lab.js?v={1 if article else 2}" defer></script><script src="/analytics.js?v=20261228-2" defer></script></body></html>
 '''
 def list_items(content):return '<ul>'+''.join('<li>'+h(x)+'</li>' for x in content)+'</ul>'
-def cards(data):
+def cards(data,preview=False):
+    icons=json.loads((ROOT/'case-icons.json').read_text())
+    marks={'Databricks':icons['databricks']['data'],'Fabric':icons['fabric']['data'],'Snowflake':'/assets/snowflake.svg'}
+    featured_flows={
+      'databricks-adf-batch-foundation':['Data Factory','Databricks','Delta Lake'],
+      'fabric-retail-foot-traffic-lakehouse-warehouse':['Lakehouse','Warehouse','Power BI'],
+      'snowflake-batch-warehouse-autosuspend':['Object stage','XS warehouse','Curated tables']}
     items=[]
     for a in data:
-        items.append(f'<article class="lab-card" data-platform="{h(a["platform"])}" data-level="{h(a["level"])}"><span class="lab-chip">{h(a["platform"])}</span><span class="lab-chip">{h(a["level"])}</span><h2><a href="/{route(a)}">{h(a["title"])}</a></h2><p>{h(a["summary"])}</p><a href="/{route(a)}" aria-label="{h("Explore "+a["title"])}">Explore design →</a></article>')
+        stages=a['architecture'];sample=[stages[0][0]['name'],stages[len(stages)//2][0]['name'],stages[-1][0]['name']]
+        bits=featured_flows.get(a['slug'],sample)
+        flow='<div class="lab-card-flow" aria-label="Architecture snapshot: '+h(' to '.join(bits))+'">'+''.join(('<span class="lab-card-arrow" aria-hidden="true">→</span>' if i else '')+f'<span class="lab-card-node" title="{h(label)}"><span class="lab-card-node-dot" aria-hidden="true"></span><span>{h(label)}</span></span>' for i,label in enumerate(bits))+'</div>'
+        header=f'<div class="lab-card-top"><div class="lab-card-brand"><img src="{h(marks[a["platform"]])}" alt="" width="32" height="32"><span class="lab-chip lab-platform">{h(a["platform"])}</span></div><span class="lab-chip lab-level">{h(a["level"])}</span></div>'
+        footer=f'<div class="lab-card-footer"><span>{len(stages)} stages · Compute model</span><a href="/{route(a)}" aria-label="{h("Explore "+a["title"])}">Read design <span aria-hidden="true">→</span></a></div>'
+        heading='h3' if preview else 'h2'
+        items.append(f'<article class="lab-card" data-platform="{h(a["platform"])}" data-level="{h(a["level"])}">{header}<{heading}><a href="/{route(a)}">{h(a["title"])}</a></{heading}><p>{h(a["summary"])}</p><div class="lab-card-diagram"><span class="lab-card-eyebrow">Architecture snapshot</span>{flow}</div>{footer}</article>')
     return ''.join(items)
+def home_preview(data):
+    picks=['databricks-adf-batch-foundation','fabric-retail-foot-traffic-lakehouse-warehouse','snowflake-batch-warehouse-autosuspend']
+    selected=[next(a for a in data if a['slug']==slug) for slug in picks]
+    return f'''<section id="architecture-lab" class="section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Architecture Lab</div>
+      <h2 class="section-title">Architecture Lab</h2>
+      <p class="service-desc">Explore deployment reference designs for Databricks, Microsoft Fabric and Snowflake, with visual architecture, practical tradeoffs and configurable monthly compute estimates.</p>
+      <div class="lab-preview-grid">{cards(selected,preview=True)}</div>
+      <div class="lab-preview-action"><a href="/architecture-lab/" class="lab-entry">Show more · All {len(data)} designs →</a></div>
+    </div>
+  </div>
+</section>'''
+def update_home(data,check=False):
+    p=ROOT/'index.html';original=p.read_text()
+    start=original.index('<section id="architecture-lab"');end=original.index('</section>',start)+len('</section>')
+    updated=original[:start]+home_preview(data)+original[end:]
+    css='<link rel="stylesheet" href="/lab-cards.css?v=1">'
+    if css not in updated:updated=updated.replace('</head>',css+'\n</head>',1)
+    if check:assert original==updated,'Architecture Lab homepage preview drift'
+    else:p.write_text(updated)
 def index(data):
     options=lambda ll:''.join(f'<option value="{h(x)}">{h(x)}</option>' for x in ll)
-    body=f'''<p class="eyebrow">Architecture Lab / Reference designs</p><h1>Architecture Lab</h1><p class="lede">Explore {len(data)} data-platform deployment scenarios across Databricks, Microsoft Fabric and Snowflake. Each design includes a proposed architecture, implementation decisions, tradeoffs and an editable compute model.</p><p class="lab-note">Educational reference designs; not deployed client work. All resource and impact estimates are illustrative and must be validated with representative workload benchmarks.</p><form id="lab-filters" class="lab-filter" hidden><label>Platform<select name="platform"><option value="all">All platforms</option>{options(PLATFORMS)}</select></label><label>Complexity<select name="level"><option value="all">All levels</option>{options(LEVELS)}</select></label><p id="lab-count" aria-live="polite">{len(data)} designs</p></form><div class="lab-grid">{cards(data)}</div>'''
+    body=f'''<p class="eyebrow">Architecture Lab / Reference designs</p><h1>Architecture Lab</h1><p class="lede">Explore {len(data)} data-platform deployment scenarios across Databricks, Microsoft Fabric and Snowflake. Each design includes a proposed architecture, implementation decisions, tradeoffs and an editable compute model.</p><p class="lab-note">Educational reference designs; not deployed client work. All resource and impact estimates are illustrative and must be validated with representative workload benchmarks.</p><form id="lab-filters" class="lab-filter" hidden><label>Platform<select name="platform"><option value="all">All platforms</option>{options(PLATFORMS)}</select></label><label>Complexity<select name="level"><option value="all">All levels</option>{options(LEVELS)}</select></label><p id="lab-count" aria-live="polite">{len(data)} designs</p></form><div class="lab-grid" id="lab-results">{cards(data)}</div><nav class="lab-pagination" id="lab-pagination" aria-label="Architecture Lab pages" hidden><button type="button" id="lab-prev" aria-controls="lab-results">← Previous</button><span id="lab-page" aria-live="polite">Page 1</span><button type="button" id="lab-next" aria-controls="lab-results">Next →</button></nav>'''
     return shell('Architecture Lab','Deployment designs and configurable compute estimates for Databricks, Microsoft Fabric and Snowflake.', 'architecture-lab/',body)
 def diagram(a,icons):
     stages=[]
@@ -168,6 +202,7 @@ def outputs(data):
 if __name__=='__main__':
     data=validate(sources(),complete='--fixture' not in sys.argv)
     files=outputs(data)
+    if '--fixture' not in sys.argv:update_home(data,check='--check' in sys.argv)
     if '--check' in sys.argv:
         assert all(p.exists() and p.read_text()==s for p,s in files.items()),'Architecture Lab static output drift'
         assert set((ROOT/'architecture-lab').glob('*/index.html'))==set(files)-{ROOT/'architecture-lab/index.html',ROOT/'LAB_CONTENT.md'},'Orphan lab article'

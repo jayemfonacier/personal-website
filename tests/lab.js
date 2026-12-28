@@ -53,9 +53,22 @@ for(const a of data){
 console.log(data.length+' resource models, unit-separated estimates, defaults, zero, bounds, target and helper event isolation passed');
 {
  const options={platform:{value:'all'},level:{value:'all'},hidden:true,addEventListener(n,cb){this.cb=cb;}};
- const cards=data.map(a=>({dataset:{platform:a.platform,level:a.level},hidden:false}));const count={textContent:''};let ready;
- const doc={querySelector:s=>s==='#lab-filters'?options:null,querySelectorAll:s=>cards,getElementById:s=>s==='theme'?null:count,addEventListener:(n,cb)=>ready=cb};
+ const cards=data.map(a=>({dataset:{platform:a.platform,level:a.level},hidden:false}));
+ const button=()=>({disabled:false,addEventListener(n,cb){this.cb=cb;}});
+ const controls={'lab-count':{textContent:''},'lab-pagination':{hidden:true},'lab-page':{textContent:''},'lab-prev':button(),'lab-next':button()};let ready;
+ const doc={querySelector:s=>s==='#lab-filters'?options:null,querySelectorAll:s=>cards,getElementById:s=>controls[s]||null,addEventListener:(n,cb)=>ready=cb};
  vm.runInNewContext(js,{document:doc,Intl});ready();
- for(const platform of ['Databricks','Fabric','Snowflake'])for(const level of ['all','Foundation','Intermediate','Advanced']){options.platform.value=platform;options.level.value=level;options.cb();assert.equal(cards.filter(c=>!c.hidden).length,data.filter(a=>a.platform===platform&&(level==='all'||a.level===level)).length);}
- console.log('All platform × level filter event combinations passed');
+ const visible=()=>cards.map((c,i)=>c.hidden?null:i).filter(i=>i!==null);
+ for(const platform of ['all','Databricks','Fabric','Snowflake'])for(const level of ['all','Foundation','Intermediate','Advanced']){
+  options.platform.value=platform;options.level.value=level;options.cb();
+  const expected=data.map((a,i)=>(platform==='all'||a.platform===platform)&&(level==='all'||a.level===level)?i:null).filter(i=>i!==null);
+  const pages=Math.max(1,Math.ceil(expected.length/6));
+  assert.equal(controls['lab-prev'].disabled,true);assert.equal(controls['lab-pagination'].hidden,pages===1);
+  let observed=[];
+  for(let i=0;i<pages;i++){assert.deepEqual(visible(),expected.slice(i*6,(i+1)*6));observed.push(...visible());assert.equal(controls['lab-page'].textContent,'Page '+(i+1)+' of '+pages);assert.equal(controls['lab-next'].disabled,i===pages-1);if(i<pages-1)controls['lab-next'].cb();}
+  assert.deepEqual(observed,expected);
+  if(pages>1){controls['lab-prev'].cb();assert.deepEqual(visible(),expected.slice((pages-2)*6,(pages-1)*6));}
+  options.cb();assert.deepEqual(visible(),expected.slice(0,6));assert(controls['lab-prev'].disabled);
+ }
+ console.log('All 16 platform × level combinations, six-per-page limits, Prev/Next, boundaries, and filter reset passed');
 }

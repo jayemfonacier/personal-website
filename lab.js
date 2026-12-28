@@ -54,7 +54,20 @@ const Lab=(()=>{
       units.closest('details').open=true;units.dispatchEvent(new Event('input',{bubbles:true}));status.textContent='Applied to '+target.options[target.selectedIndex].text+'. Other components were unchanged.';}});
    refresh();
   }
-  const filter=document.querySelector('#lab-filters');if(filter){filter.hidden=false;const cards=[...document.querySelectorAll('.lab-card')];function apply(){let shown=0;for(const a of cards){a.hidden=!(filter.platform.value==='all'||filter.platform.value===a.dataset.platform)||!(filter.level.value==='all'||filter.level.value===a.dataset.level);if(!a.hidden)shown++;}document.getElementById('lab-count').textContent=shown+' of '+cards.length+' designs';}filter.addEventListener('change',apply);apply();}
+  const filter=document.querySelector('#lab-filters');if(filter){
+   const cards=[...document.querySelectorAll('.lab-card')],count=document.getElementById('lab-count'),pagination=document.getElementById('lab-pagination'),previous=document.getElementById('lab-prev'),next=document.getElementById('lab-next'),pageLabel=document.getElementById('lab-page');
+   const pageSize=pagination&&previous&&next&&pageLabel?6:Math.max(cards.length,1);let page=1;
+   function render(){
+    const matching=cards.filter(a=>(filter.platform.value==='all'||filter.platform.value===a.dataset.platform)&&(filter.level.value==='all'||filter.level.value===a.dataset.level));
+    const pages=Math.max(1,Math.ceil(matching.length/pageSize));page=Math.min(pages,Math.max(1,page));const start=(page-1)*pageSize,end=Math.min(start+pageSize,matching.length);
+    const visible=new Set(matching.slice(start,end));for(const card of cards)card.hidden=!visible.has(card);
+    count.textContent=matching.length?'Showing '+(start+1)+'–'+end+' of '+matching.length+' designs':'No matching designs';
+    if(pagination&&previous&&next&&pageLabel){pageLabel.textContent='Page '+page+' of '+pages;previous.disabled=page===1;next.disabled=page>=pages;pagination.hidden=pages===1;}
+   }
+   filter.addEventListener('change',()=>{page=1;render();});
+   if(previous&&next){previous.addEventListener('click',()=>{page--;render();});next.addEventListener('click',()=>{page++;render();});}
+   filter.hidden=false;render();
+  }
   const theme=document.getElementById('theme');if(theme){theme.hidden=false;let stored;try{stored=localStorage.getItem('theme')}catch{}const root=document.documentElement;root.dataset.theme=stored==='dark'||(stored!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';theme.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch{}});}
  }
  if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',start);
