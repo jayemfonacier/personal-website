@@ -1344,16 +1344,13 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
     <div class="activity-card">
       <p id="activity-status" role="status">Loading the latest activity snapshot…</p>
       <div id="activity-loaded" hidden>
-        <div class="activity-stats"><div><strong id="activity-total">—</strong><span>Commits in 90 days</span></div><div><strong id="activity-days">—</strong><span>Active days</span></div><div><strong id="activity-range">—</strong><span>Reporting period</span></div></div>
+        <div class="activity-stats"><div><strong id="activity-total">—</strong><span title="Default-branch commits from selected private personal projects, including agent-assisted work">Personal project commits</span></div><div><strong id="activity-days">—</strong><span>Active days</span></div><div><strong id="activity-range">—</strong><span>Reporting period</span></div></div>
         <div class="activity-heatmap" aria-label="Contribution heatmap">
           <div class="activity-days" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
           <div id="activity-grid" class="activity-grid" role="img"></div>
         </div>
         <div class="activity-legend" aria-hidden="true"><span>0</span><i class="activity-cell level-0"></i><i class="activity-cell level-1"></i><i class="activity-cell level-2"></i><i class="activity-cell level-3"></i><i class="activity-cell level-4"></i><span>75+ per day</span></div>
-        <details class="activity-details"><summary>Weekly totals</summary><ul id="activity-weeks"></ul></details>
-        <p id="activity-refresh" class="activity-refresh"></p>
-      </div>
-      <p class="activity-caption">Selected personal projects only, including AI-assisted work. Counts reflect default-branch commits, not hours worked or individual productivity. Repository identities, code and commit details stay private.</p>
+        </div>
     </div>
 </div>
   </div>
@@ -1985,7 +1982,7 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 </script>
 
-<script src="/analytics.js" defer></script>
-<script src="/activity.js" defer></script>
+<script src="/analytics.js?v=20261228-2" defer></script>
+<script src="/activity.js?v=20261228-2" defer></script>
 </body>
 </html>

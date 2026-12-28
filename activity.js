@@ -18,17 +18,14 @@
     const refreshed = new Date(data.as_of);
     if(!Number.isFinite(+refreshed))throw Error('Invalid refresh timestamp');
     const hours=Math.max(0,(Date.now()-+refreshed)/3600000);
-    el('activity-refresh').textContent='Updated '+new Intl.DateTimeFormat('en',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Manila'}).format(refreshed)+' PHT'+(hours>48?' · Last available snapshot':'');
-    const grid=el('activity-grid'),weekList=el('activity-weeks');
+    if(hours>48)el('activity-range').textContent+=' · Last available snapshot';
+    const grid=el('activity-grid');
     const offset=start.getUTCDay(),weeks=Math.ceil((offset+data.days.length)/7);grid.style.setProperty('--weeks',String(weeks));
-    grid.setAttribute('aria-label',total+' commits on '+active+' active days over the shown 90-day period. Daily details are available below.');
+    grid.setAttribute('aria-label',total+' commits on '+active+' active days over the shown 90-day period, including AI-assisted personal-project work.');
     for(let i=0;i<offset;i++){const blank=document.createElement('span');blank.className='activity-cell blank';grid.append(blank)}
-    const weekly = new Map();
     data.days.forEach((d,i)=>{
-      const t=date(d.date),cell=document.createElement('span');cell.className='activity-cell level-'+level(d.count);cell.title=d.date+': '+d.count+' commits';grid.append(cell);
-      const week=Math.floor((i+offset)/7);if(!weekly.has(week))weekly.set(week,{start:t,end:t,count:0});const row=weekly.get(week);row.end=t;row.count+=d.count;
+      const cell=document.createElement('span');cell.className='activity-cell level-'+level(d.count);cell.title=d.date+': '+d.count+' commits';grid.append(cell);
     });
-    for(const w of weekly.values()){const li=document.createElement('li');li.textContent=fmt.format(w.start)+' – '+fmt.format(w.end)+': '+w.count.toLocaleString('en-US')+' commits';weekList.append(li)}
     el('activity-loaded').hidden=false;el('activity-status').hidden=true;
   }
   fetch('/activity.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Unavailable');return r.json()}).then(render).catch(()=>{el('activity-status').textContent='Activity data is temporarily unavailable.'});
