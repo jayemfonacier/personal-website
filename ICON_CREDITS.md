@@ -61,8 +61,8 @@ The credential rows use provider or product logos for identification only, not e
 - databricks: [official red icon](https://www.databricks.com/sites/default/files/2026-05/Databricks-Logo-Icon.svg) ([verified public mirror](https://github.com/oieduardorabelo/databricks-architecture-icons/blob/main/icons/sources/Databricks-Logo-Icon.svg), original color preserved)
 - fabric: [source](https://github.com/FabricTools/fabric-icons/blob/main/node_modules/@fabric-msft/svg-icons/svg/fabric_48_color.svg)
 - devops: [source](https://en.serview.de/fileadmin/redakteur/bilder/logos_allg/Devops_Logo.png)
-- safe: [source](https://images.credly.com/size/200x200/images/34405e63-6468-4b08-90c3-ccb22c735b13/blob)
-- scrum: [source](https://images.seeklogo.com/logo-png/37/1/scrum-org-logo-png_seeklogo-377081.png)
-- aws: [source](https://business.sure.com/assets/Uploads/blocks/content-card/aws-logo-square.png)
+- safe: plain factual text (SAFe®); [issuer mark restrictions](https://support.scaledagile.com/en/articles/9791354-general-content-usage-faqs-and-the-permission-request-form?language=en_US). No white artwork is recolored.
+- scrum: [official earned PSM I badge](https://scrumorg-website-prod.s3.amazonaws.com/drupal/s3fs-public/styles/cke_media_resize_small/public/2023-12/PSM%20I%20400.png?itok=VimRZyLk), original transparent PNG.
+- aws: [light-background wordmark](https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/aws.png) and [dark-background wordmark](https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/aws-light.png), verified transparent public mirror of original company wordmark, not an active certification badge.
 
-For the SAFe credential, the issuer logo is shown rather than claiming a specific badge version. The Azure mark is used as a user-selected Microsoft visual identifier for SC-900, PL-300 and PL-900; the actual certification names remain unchanged. Logo containers are transparent. Original issuer artwork with a built-in solid background is preserved rather than recolored or modified.
+For the SAFe credential, the issuer name is shown as text rather than altering an opaque mark or claiming a specific badge version. The Azure mark is used as a user-selected Microsoft visual identifier for SC-900, PL-300 and PL-900; the actual certification names remain unchanged. Logo containers are transparent. All displayed image backgrounds are transparent; the SAFe issuer is identified by text where no compatible transparent authorized mark was verified.

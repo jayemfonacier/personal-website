@@ -49,6 +49,7 @@ def render(case, i, cases):
     return f'''<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{h(title)}</title>
@@ -82,7 +83,7 @@ def render(case, i, cases):
 </main>
 <script type="application/json" id="case-model">{safe_json(graph)}</script>
 <script src="../../case-study.js" defer></script>
-<div id="analytics-settings"><a href="/privacy/">Privacy notice</a></div>
+<footer class="case-footer"><div id="analytics-settings" class="analytics-footer"><a href="/privacy/">Privacy notice</a></div></footer>
 <script src="/analytics.js" defer></script>
 </body></html>
 '''
@@ -93,6 +94,7 @@ def legacy(cases):
     return f'''<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work Log Case Studies | {h(SITE_NAME)}</title>

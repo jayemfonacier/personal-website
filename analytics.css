@@ -5,5 +5,5 @@
 .analytics-actions button,.analytics-settings{font:inherit;cursor:pointer;padding:7px 10px;border:1px solid var(--border,#aaa);border-radius:8px;background:var(--surface,#fff);color:var(--body,#20201f)}
 .analytics-actions button:focus-visible,.analytics-settings:focus-visible{outline:2px solid var(--accent,#2455b8);outline-offset:3px}
 .analytics-actions a{font-size:13px;color:var(--accent,#2455b8)}
-.analytics-settings{font-size:12px;margin:8px 0}
-#analytics-settings{text-align:center;padding:8px 16px}
+.analytics-settings{font-size:inherit;margin:0;padding:0;background:none;border:0;color:var(--secondary,#555);text-decoration:underline;text-underline-offset:3px}.analytics-settings:hover{color:var(--accent,#2455b8)}
+#analytics-settings{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 16px 0;margin-top:4px;font:12px/1.4 system-ui,sans-serif;color:var(--secondary,#555)}#analytics-settings a{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px}#analytics-settings a:hover{color:var(--accent,#2455b8)}#analytics-settings .analytics-settings::before{content:"·";display:inline-block;margin-right:10px;color:var(--secondary,#555);text-decoration:none}

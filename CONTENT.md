@@ -643,6 +643,19 @@ Connected-device and mobile functionality automates attendance recording, provid
 Search description: Connected-device and Android attendance automation that captures attendance events digitally rather than relying on manual logging.
 Logo references: android
 
+## AI Delivery Workflow
+- 01 · InputHuman directionGoals, scope & constraints
+- 02 · CoordinateAI orchestratorPrioritize, plan & assign
+- Research & designRequirements, architecture
+- ImplementationIsolated branches, code
+- Review & testingEdge cases, evidence
+- 04 · ShareGitHub handoffsPRs, checkpoints, evidence
+- 05 · ValidateIndependent QAFunctional, security & performance gates
+- 06 · ReleaseHuman approvalMerge, deploy & verify
+
+↺ Failed gates return to correction; verified results inform the next backlog.
+Scheduled and on-demand AI workflows use a shared repository for context, evidence and checkpoints. I set priorities and approval boundaries; independent checks guard quality before release.
+
 ## Skills and tools
 
 ### Data Engineering
