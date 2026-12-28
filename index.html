@@ -920,12 +920,13 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
 @media(max-width:560px){.activity-card{padding:12px}.activity-heatmap{grid-template-columns:24px minmax(0,1fr);gap:3px}.activity-grid{gap:2px}.activity-days{gap:2px;font-size:.57rem}.activity-stats{grid-template-columns:1fr 1fr}.activity-stats>div:last-child{grid-column:1/-1}.activity-details ul{grid-template-columns:1fr}.activity-cell{border-radius:2px}}
 </style>
 <link rel="stylesheet" href="/lab-cards.css?v=1">
+<link rel="stylesheet" href="/header-nav.css?v=1">
 </head>
 
 <body>
 
 <!-- ─── NAV ─── -->
-<nav>
+<nav id="portfolio-nav" aria-label="Primary navigation">
   <div class="nav-inner">
     <a href="#hero" class="nav-logo">JM Fonacier</a>
     <ul class="nav-links" id="navLinks">
@@ -933,14 +934,16 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
       <li><a href="#ai-workflow">AI Workflow</a></li>
       <li><a href="#projects">Work Log</a></li>
       <li><a href="#services">Focus</a></li>
+      <li class="nav-lab-item"><a href="#architecture-lab" class="nav-lab-link" aria-label="Architecture Lab">Lab</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#certifications">Certs</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-right">
+      <a href="#architecture-lab" class="nav-lab-mobile" aria-label="Architecture Lab">Lab</a>
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark/light mode"></button>
-      <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+      <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">☰</button>
     </div>
   </div>
 </nav>
@@ -1926,19 +1929,6 @@ toggle.addEventListener('click', () => {
   localStorage.setItem('theme', next);
 });
 
-// ─── MOBILE NAV ───
-const mobileToggle = document.getElementById('mobileToggle');
-const navLinks = document.getElementById('navLinks');
-mobileToggle.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
-  mobileToggle.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
-});
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    mobileToggle.textContent = '☰';
-  });
-});
 // Certification issuer logos, served locally.
 fetch('cert-icons.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(assets=>{
  document.querySelectorAll('[data-cert-icon]').forEach(row=>{
@@ -1999,6 +1989,7 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 </script>
 
+<script src="/header-nav.js?v=1" defer></script>
 <script src="/analytics.js?v=20261228-2" defer></script>
 <script src="/activity.js?v=20261228-2" defer></script>
 </body>
