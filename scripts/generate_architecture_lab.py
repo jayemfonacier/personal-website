@@ -93,7 +93,10 @@ def home_preview(data):
     <div class="reveal">
       <div class="section-label">Architecture Lab</div>
       <h2 class="section-title">Architecture Lab</h2>
-      <p class="service-desc">Explore deployment reference designs for Databricks, Microsoft Fabric and Snowflake, with visual architecture, practical tradeoffs and configurable monthly compute estimates.</p>
+      <div class="feature-panel feature-panel-lab">
+        <div class="feature-panel-intro"><span class="feature-panel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M7 15h10"/><circle cx="10" cy="17.5" r=".7"/><circle cx="15" cy="18.5" r=".7"/></svg></span><div><strong>Explore reference architectures</strong><p>Deployment diagrams, practical tradeoffs and interactive compute estimates.</p></div></div>
+        <div class="feature-panel-metrics"><div><strong>{len(data)}</strong><span>Reference designs</span></div><div><strong>{len(PLATFORMS)}</strong><span>Data platforms</span></div><div><strong>Compute</strong><span>Interactive sizing</span></div></div>
+      </div>
       <div class="lab-preview-grid">{cards(selected,preview=True)}</div>
       <div class="lab-preview-action"><a href="/architecture-lab/" class="lab-entry">Show more · All {len(data)} designs →</a></div>
     </div>
