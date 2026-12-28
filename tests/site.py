@@ -12,8 +12,8 @@ from threading import Thread
 def check_compact_static():
     html = Path(__file__).resolve().parent.parent.joinpath('index.html').read_text()
     for section, kind, noun, counts in [
-        ('skills', 'skill', 'skills', [8, 7, 5, 11, 6, 6, 14]),
-        ('certifications', 'cert', 'certifications', [10, 11, 5]),
+        ('skills', 'skill', 'skills', [8, 7, 5, 14, 10, 6, 6, 16]),
+        ('certifications', 'cert', 'certifications', [10, 11, 6]),
     ]:
         fragment = html.split(f'<section id="{section}"', 1)[1].split('</section>', 1)[0]
         groups = fragment.split(f'<div class="{kind}-group">')[1:]
@@ -30,7 +30,7 @@ def check_compact_static():
 
 check_compact_static()
 if '--static-only' in sys.argv:
-    print('Static disclosure markup passed: 57 skills, 26 certifications, 10 groups.')
+    print('Static disclosure markup passed: 72 skills, 27 certifications, 11 groups.')
     raise SystemExit(0)
 
 from playwright.sync_api import sync_playwright
@@ -93,8 +93,8 @@ def check(page):
     ]:
         card = page.locator('.project-card').filter(has_text=title)
         assert detail in card.locator('.project-desc').text_content()
-    assert len(skills) == len(set(skills)) == 57
-    assert {'PowerShell', 'Calendar Automation', 'Micro-batch Processing',
+    assert len(skills) == len(set(skills)) == 72
+    assert {'Dot', 'Duet', 'Copilot', 'WorkGuru', 'Zoho CRM', 'Multi-Agent Orchestration', 'GitHub-based Agent Handoffs', 'Independent QA & Quality Gates', 'PowerShell', 'Calendar Automation', 'Micro-batch Processing',
             'Pipeline Unit Testing', 'SharePoint', 'SQL', 'Codex', 'Claude (including Cowork)', 'ChatGPT'} <= set(skills)
     for selector in ['.project-card:visible', '.skill-item:visible', '.cert-item:visible']:
         assert page.locator(selector).evaluate_all(
@@ -105,8 +105,8 @@ def check(page):
 
 
 def check_compact(page):
-    for section, kind, counts in [('#skills', 'skill', [8, 7, 5, 11, 6, 6, 14]),
-                                  ('#certifications', 'cert', [10, 11, 5])]:
+    for section, kind, counts in [('#skills', 'skill', [8, 7, 5, 14, 10, 6, 6, 16]),
+                                  ('#certifications', 'cert', [10, 11, 6])]:
         groups = page.locator(f'{section} .{kind}-group')
         assert groups.count() == len(counts)
         for group, count in zip(groups.all(), counts):
@@ -127,8 +127,10 @@ def check_compact(page):
             summary.press('Space')
             assert details.get_attribute('open') is None
             assert group.locator(f'.{kind}-item:visible').count() == 3
-    assert page.locator('#skills .skill-item:visible').count() == 21
+    assert page.locator('#skills .skill-item:visible').count() == 24
     assert page.locator('#certifications .cert-item:visible').count() == 9
+    assert page.locator('#certifications [data-cert-icon]').count() == 27
+    assert page.locator('#certifications').inner_text().find('Certified SAFe® Agilist') != -1
 
 with ThreadingHTTPServer(('127.0.0.1', 0), SimpleHTTPRequestHandler) as server, sync_playwright() as pw:
     Thread(target=server.serve_forever, daemon=True).start()

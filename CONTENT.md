@@ -1,0 +1,696 @@
+# Portfolio content inventory
+
+This is the complete Markdown content contract for the public portfolio. Keep it in sync with the homepage and case-study records before layout or content changes. Project identities are anonymized. Evidence, private client names, internal repository mappings and private configuration do not belong in public files.
+
+## Profile
+John Matthew Fonacier
+
+Data Architecture & AI Orchestration
+
+I design scalable data platforms and orchestrate AI-assisted workflows, turning complex data and processes into reliable, tested systems.
+
+### Current focus
+- Data platforms — Architecture · Fabric · Databricks
+- AI orchestration — Multi-agent workflows · Quality gates
+- Software & automation — Integrations · Reliable delivery
+
+### Background
+
+I lead data engineering delivery and specialize in Microsoft Fabric, Azure and Databricks, building scalable lakehouse architectures, reliable pipelines and data-quality frameworks. My work combines technical architecture with cross-functional delivery and governance. My current focus is AI orchestration and workflow automation, coordinating specialized agents, repository-based handoffs, scheduled execution and independent quality gates to deliver maintainable software and data solutions.
+
+## Focus areas
+
+### Data Architecture & Lakehouse Design
+Medallion architecture design, Microsoft Fabric implementation, Databricks lakehouse buildouts, and data modeling for enterprise platforms.
+
+### Data Pipeline Engineering
+End-to-end ETL/ELT pipeline development using Azure Data Factory, Databricks, Microsoft Fabric Pipelines, and Apache Airflow across multi-cloud environments.
+
+### AI & Workflow Automation
+I automate workflows with n8n, Zapier and Power Automate. I use Codex, Claude (including Cowork) and ChatGPT to plan, build and review software.
+
+### Data Quality & Observability
+Configurable data quality frameworks covering accuracy, completeness, consistency, freshness, validity, and uniqueness — with alerting and dashboards.
+
+### Analytics & Reporting
+Power BI dashboard development, semantic model design, and self-serve analytics infrastructure for operational and executive reporting.
+
+### Cloud & DevOps Consulting
+Infrastructure-as-code with Terraform, CI/CD pipeline setup, cloud cost monitoring, and cloud migration support across Azure and AWS.
+
+## Experience
+
+### Data Engineering & AI Automation
+IT Consulting | Oct 2024 – Present
+
+### Data Engineering Manager → Senior Data Engineer
+Procter & Gamble | Sep 2020 – Oct 2024
+
+#### Senior Data Engineer
+Jan 2023 – Oct 2024
+- Automated master data generation in Databricks with user approval workflows, improving data freshness and completeness to <1 day lag.
+- Automated merchandiser allocation across product and store hierarchies in Databricks, with Salesforce integration for mobile visibility.
+- Developed a configurable API Integrations tool in Databricks connecting to external partner APIs.
+
+#### Technical Project Manager & Data Engineer
+Oct 2021 – Dec 2022
+- Implemented Scrum across development teams, increasing velocity by up to 30% and reducing duplicate work.
+- Led development of a configurable Data Quality Tool in Databricks and Power BI, scaled to support over 200 data sources with email alerting via Logic Apps.
+- Built a documentation-as-code API Wrapper for Azure DevOps Wiki and Alation Data Catalog.
+
+#### Data Engineer
+Sep 2020 – Sep 2021
+- Led data pipeline development for APAC, Middle East, and Africa across Retail Executions and Supply Chain domains.
+- Automated file transfers (JSON, Excel, CSV) from SFTP and APIs to SharePoint and ADLSv2 via Power Automate, with quality checks and archiving.
+- Implemented Alation Data Catalog across Databricks workspaces, SQL Servers, and storage accounts — accelerating use case delivery and knowledge documentation.
+
+### Cloud Engineer
+Stratpoint Technologies | Dec 2019 – Aug 2020
+- Part of the Cloud Center of Excellence (CCoE); onboarded teams to DevOps processes and supported cloud operations across internal and external partners.
+- Developed backend of an AWS Cloud Cost Monitoring tool using AWS SDK for JavaScript; deployed high-availability environment using EKS.
+- Implemented centralized logging using CloudWatch, CloudWatch Agent, and Papertrail; built CI/CD pipeline using GitLab.
+
+### Cyber Security Analyst
+SGV & Co. | Jun 2019 – Sep 2019
+- Conducted passive reconnaissance and penetration testing on static and dynamic web applications.
+- Set up a local SFTP server for penetration test extracts; automated data processing (flattening, joining, cleaning) using pandas.
+
+### Software Developer & System Administrator
+Integrated Open Source Solutions | Jan 2019 – Apr 2019
+- Supported day-to-day infrastructure operations; provisioned dev environments and monitored system performance.
+- Built automated scheduling and invoicing workflows integrating Calendly, Power Automate, Outlook, and Twilio for SMS notifications.
+
+## Work Log and case studies
+
+### AI-Assisted Project Operations Dashboard
+Dec 2026–Present
+Built an offline dashboard to see which AI-assisted projects need a decision. I can check who owns a blocked task, record approvals and save checkpoints locally to trace what changed between reviews.
+
+Technologies: JavaScript, Local Storage
+
+Case-study route: `case-study.html?work=ai-assisted-project-operations-dashboard`
+
+**Problem statement**
+Managing several AI-assisted workstreams made it difficult to see what was blocked, who owned the next step, and what changed since the previous review.
+
+**Solution**
+Built an offline dashboard for task ownership, review decisions, and checkpoint history. A browser preview uses local storage; a separate local Python service persists revision snapshots in SQLite, validates inputs and rejects stale writes. JSON import and export support manual review continuity.
+
+**Architecture**
+1. Owner / reviewer (Record decisions and ownership)
+2. JavaScript dashboard (Attention queue, projects and checkpoints)
+3. Browser storage (Offline preview); Local Python API (Validate and reject stale saves)
+4. JSON import/export (Manual transfer); SQLite (Append revision history)
+
+Flow: The local-storage preview and local API are alternative storage modes. The dashboard can import/export JSON; the API writes revision snapshots to SQLite. No automatic approval or live provider ingestion.
+Scope: Repository-backed local prototype; no claim of a hosted production service.
+Logo references: javascript, python, sqlite
+
+### Schedule Automation
+Dec 2026–Present
+Set up twice-daily development runs with extra checks every 30 minutes. Each run skips active sessions, picks the highest-priority unblocked task and tests one change. I review milestones and make the creative decisions.
+
+Technologies: AI-assisted Engineering, Automation
+
+Case-study route: `case-study.html?work=schedule-automation`
+
+**Problem statement**
+Long-running engineering projects can stall between sessions, duplicate work, or introduce changes before they are tested.
+
+**Solution**
+Established scheduled AI-assisted development and review runs that inspect repository state, avoid conflicting active work and choose the highest-priority unblocked task. Scoped changes are tested and documented before independent review or an owner decision.
+
+**Architecture**
+1. Scheduled trigger (Review or development cadence)
+2. Preflight (Inspect current work and conflicts)
+3. GitHub backlog (Choose permitted next task)
+4. Scoped change (Isolated AI-assisted work)
+5. Quality gates (Functional and performance checks)
+6. Review / checkpoint (Record decision and evidence)
+
+Flow: An occupied or blocked lane defers. A failed check returns to correction; review outcomes inform the next scheduled run.
+Scope: Implemented workflow; scheduling cadence can vary and successful releases are not automatic.
+Logo references: github
+
+### Game Prototyping
+Dec 2026–Present
+Built a playable top-down RPG where nature meets technology. Distinct attack animations and enemy cues help players time combos and dodges in real time. Players can mix equipment and take on side quests. I tested versioned saves to protect progress across updates.
+
+Technologies: Godot, Game Development
+
+Case-study route: `case-study.html?work=game-prototyping`
+
+**Problem statement**
+A flexible real-time RPG needs gameplay, world presentation and save compatibility to evolve together without sacrificing playability or responsiveness.
+
+**Solution**
+Built a playable top-down single-player prototype in Godot, with exploration, weapon-specific combat, enemy reactions, flexible equipment and optional quests. Modular gameplay state, versioned saves and regression and performance checks help protect progress through updates.
+
+**Architecture**
+1. Player input (Movement, targeting, controls)
+2. Godot world (Terrain, encounters and interaction)
+3. Combat & progression (Skills, equipment, quests)
+4. Presentation (Animation, effects and HUD); Character state (Inventory, progress, quests)
+5. Versioned save (Local persistence and migration)
+
+Flow: World interactions update gameplay state and presentation. Character state loads and saves local progress; changes are tested in isolated builds.
+Scope: Playable development prototype; no finished-game, multiplayer or native GPU-performance claim.
+Logo references: godot
+
+### Health Record Dashboard
+Dec 2026–Present
+Built a dashboard that brings upcoming screenings and next doses into one view. It uses saved records to work out when a screening is due, so I can see what needs attention without opening each record.
+
+Technologies: Rust, Data Modelling
+
+Case-study route: `case-study.html?work=health-record-dashboard`
+
+**Problem statement**
+Screening dates and vaccination reminders are difficult to track when the supporting schedules and completed records are separate.
+
+**Solution**
+Implemented a private local overview that derives screening due dates from owner-configured intervals and saved completion records, including linked history and laboratory records. The overview combines due dates with recorded next-dose dates and recalculates when records change.
+
+**Architecture**
+1. Owner-entered records (Schedules, completion and dose dates)
+2. Form validation (Validate inputs and links)
+3. PostgreSQL (Schedules and record history)
+4. Rust calculation (Derive next due dates); Recorded next doses (Read recorded dates)
+5. Overview dashboard (Overdue and upcoming items)
+
+Flow: The calculation reads stored schedule and history; recorded next-dose dates feed the overview independently.
+Scope: Repository-backed local development; informational reminders only, not clinical recommendations or diagnosis.
+Logo references: postgresql, rust
+
+### Travel Track Import & Export
+Dec 2026–Present
+Built a tool to bring GPS tracks in and out of a travel journal. It recognises repeat GPX uploads to avoid duplicate tracks and lets me export a single route without sharing the rest of the journal.
+
+Technologies: Rust, GPX
+
+Case-study route: `case-study.html?work=travel-track-import-export`
+
+**Problem statement**
+Repeat GPS uploads can duplicate a journal, while exporting the whole journal risks sharing more location information than intended.
+
+**Solution**
+Built GPX import and selective route export in a private local application. Import validates coordinates and timestamps, hashes content to detect duplicates, and applies privacy-zone rules before saving observations. Export rechecks access and redacts restricted points from a selected route.
+
+**Architecture**
+1. GPX upload (Track segments and timestamps)
+2. Rust parser (Validate coordinates and times)
+3. Content hash (Detect repeat uploads)
+4. Privacy filter (Suppress restricted locations)
+5. PostgreSQL spatial data (Store observations and route gaps)
+6. Single-track export (Recheck access and redact GPX)
+
+Flow: Duplicate uploads return the existing result without storing another track. Export reads only the selected track and applies export privacy rules.
+Scope: Repository-backed local import/export; no live deployment or automatic background GPS claim.
+Logo references: rust, postgresql
+
+### Marketing Automation & CRM Integration
+2025–Dec 2026
+Automated file handling and connected a data platform to a CRM for reporting and record updates.
+
+Technologies: Microsoft Fabric, Power Automate, CRM Integration
+
+Case-study route: `case-study.html?work=marketing-automation-crm-integration`
+
+**Problem statement**
+Manual file handling and disconnected CRM records created repeated operational work and fragmented reporting.
+
+**Solution**
+Automated file-handling workflows and connected CRM information to a Microsoft Fabric reporting layer. Power Automate supports routine file-handling steps, and CRM integration supports reporting and record updates.
+
+**Architecture**
+1. Incoming files (Source documents); CRM (Records and activity)
+2. Power Automate (Automated file handling); CRM integration (Exchange record data)
+3. Fabric data platform (Ingest and organize)
+4. Reporting dataset (Analysis-ready view); Record updates (Apply workflow changes)
+
+Flow: Files and CRM information feed the Fabric platform. Reporting uses the resulting data, and supported record updates flow back to the CRM.
+Scope: Simplified logical architecture; exact source interfaces and data direction are not asserted.
+Logo references: powerautomate, fabric
+
+### Business Hours Scheduling
+2025
+Adding one day to a deferred event can land it on a holiday. I built an n8n workflow that checks business hours and holidays, then moves the event to the next valid business day at its original time.
+
+Technologies: n8n, Scheduling
+
+Case-study route: `case-study.html?work=business-hours-scheduling`
+
+**Problem statement**
+Adding one day to a deferred event can put it on a weekend or holiday, or lose the event's intended time.
+
+**Solution**
+Built an n8n workflow that evaluates candidate dates against business-hours and holiday rules. It advances to a valid business day while retaining the original time of day.
+
+**Architecture**
+1. Deferred event (Original date and time)
+2. n8n workflow (Calculate next candidate); Business calendar (Business days and holidays)
+3. Valid business day? (Evaluate candidate)
+4. Yes: reschedule (Retain original time); No: advance (Try the next day)
+
+Flow: The no branch loops back to evaluate the next date; the yes branch returns the valid rescheduled event.
+Scope: Logical decision flow; specific calendar source and timezone implementation are omitted.
+Logo references: n8n
+
+### Calendar Automation
+2025
+Resolved missed invitations by automating calendar updates from a shared inbox.
+
+Technologies: Power Automate, Microsoft 365
+
+Case-study route: `case-study.html?work=calendar-automation`
+
+**Problem statement**
+Invitations arriving in a shared inbox were easy to overlook, leaving calendars incomplete.
+
+**Solution**
+Automated calendar updates with Power Automate and Microsoft 365 so shared-inbox invitations are processed instead of manually copied to a calendar.
+
+**Architecture**
+1. Shared inbox (Incoming invitations)
+2. Power Automate (Process the invitation)
+3. Event details (Prepare scheduling information)
+4. Microsoft 365 calendar (Apply update)
+5. Calendar visibility (Updated appointments)
+
+Flow: The shared inbox is the input; the calendar is the updated output.
+Scope: High-level functional view; exact triggers and matching rules are omitted.
+Logo references: powerautomate
+
+### Data Platform Architecture
+2024–Present
+Designed lakehouse platforms and automated data lineage documentation for engineering teams.
+
+Technologies: Microsoft Fabric, Data Governance
+
+Case-study route: `case-study.html?work=data-platform-architecture`
+
+**Problem statement**
+Fragmented datasets and unclear data dependencies made it harder for engineering teams to maintain reliable analytics.
+
+**Solution**
+Designed Microsoft Fabric lakehouse platforms and automated lineage documentation. The architecture separates raw ingestion, preparation and curated consumption so teams can understand data dependencies and use consistent datasets.
+
+**Architecture**
+1. Source systems (Files and applications)
+2. Fabric ingestion (Load source data)
+3. Raw layer (Retain source records)
+4. Prepared layer (Clean and standardize)
+5. Curated data (Consumption-ready datasets); Lineage documentation (Record dependencies)
+6. Analytics (Use curated data)
+
+Flow: Lineage describes data movement and transformation dependencies across the layers, rather than being an additional data-processing hop.
+Scope: High-level medallion pattern; exact client topology and schemas are not asserted.
+Logo references: fabric
+
+### Pipeline Quality Checks
+2024–Present
+Built reusable tests for micro-batch pipelines to catch missing or inconsistent data before reporting.
+
+Technologies: Microsoft Fabric, Unit Testing
+
+Case-study route: `case-study.html?work=pipeline-quality-checks`
+
+**Problem statement**
+A pipeline can complete while carrying missing or inconsistent data into downstream reporting.
+
+**Solution**
+Built reusable unit checks for Microsoft Fabric micro-batches to validate expected data behaviour. Checks help identify quality failures before reporting and give engineers a basis for investigation.
+
+**Architecture**
+1. Incoming micro-batch (Data and batch context)
+2. Fabric transformation (Candidate output)
+3. Reusable unit checks (Completeness and consistency)
+4. Quality result (Pass or fail)
+5. Pass: reporting (Validated output); Fail: review (Investigate inconsistency)
+
+Flow: Failed checks return to investigation and correction. No automated quarantine or specific retry policy is assumed.
+Scope: Conceptual quality-gate view; exact individual checks and thresholds are omitted.
+Logo references: fabric
+
+### API Data Integration
+2024–Present
+Combined data from several applications in a single lakehouse for analysis.
+
+Technologies: Microsoft Fabric, REST APIs
+
+Case-study route: `case-study.html?work=api-data-integration`
+
+**Problem statement**
+Data spread across application APIs made cross-system analysis difficult and repetitive.
+
+**Solution**
+Connected REST API sources to a common Microsoft Fabric lakehouse, consolidating application records for analysis. Source-specific ingestion and consistent data preparation reduce repeated downstream work.
+
+**Architecture**
+1. Application APIs (Multiple sources)
+2. REST extraction (Retrieve source records)
+3. Fabric ingestion (Load records)
+4. Fabric Lakehouse (Shared destination)
+5. Standardized datasets (Prepare related data)
+6. Analytics (Cross-system view)
+
+Flow: Multiple application feeds converge on a shared lakehouse and are prepared for analysis.
+Scope: High-level architecture; no source-specific orchestration, credentials or exact schemas.
+Logo references: fabric, fabriclakehouse
+
+### CRM Activity Reporting
+2024–Present
+Built a reporting dataset that brings together record changes and activity history.
+
+Technologies: Python, pandas, CRM Automation
+
+Case-study route: `case-study.html?work=crm-activity-reporting`
+
+**Problem statement**
+Record changes and activity histories were spread across CRM data, making it difficult to assemble a consistent view of past activity.
+
+**Solution**
+Combined record-change and activity information into a reporting dataset using Python and pandas so the two types of information can be analysed together.
+
+**Architecture**
+1. Record changes (Change history); Activity history (Interactions and events)
+2. Python / pandas (Align related records)
+3. Reporting dataset (Unified history)
+4. Analysis (Combined activity view)
+
+Flow: Both data streams contribute to a consolidated reporting dataset.
+Scope: Simplified logical view; CRM provider, joins, refresh cadence and destination are not specified.
+Logo references: python, pandas
+
+### Operations Automation
+2024
+Replaced manual paperwork with a digital workflow for scheduling and invoicing.
+
+Technologies: Power Automate, Process Automation
+
+Case-study route: `case-study.html?work=operations-automation`
+
+**Problem statement**
+Scheduling and invoicing depended on manual paperwork and repeated administrative steps.
+
+**Solution**
+Moved scheduling and invoicing into a digital workflow using Power Automate, connecting the administrative inputs and outputs to reduce manual handling.
+
+**Architecture**
+1. Administrative input (Scheduling and invoice information)
+2. Power Automate (Coordinate digital workflow)
+3. Scheduling output (Digital schedule step); Invoicing output (Digital invoice step)
+
+Flow: A common digital workflow supports both scheduling and invoicing.
+Scope: Simplified logical view; exact applications, triggers and approvals are omitted.
+Logo references: powerautomate
+
+### AI-assisted Data Entry
+2024
+Automated the extraction of key details from enquiries to populate CRM records.
+
+Technologies: NLP, AI Automation
+
+Case-study route: `case-study.html?work=ai-assisted-data-entry`
+
+**Problem statement**
+Enquiry details had to be read and entered into a CRM manually.
+
+**Solution**
+Automated extraction of key details from enquiries using NLP and AI-assisted automation, then used the resulting structured information to populate CRM records.
+
+**Architecture**
+1. Enquiry text (Unstructured input)
+2. NLP extraction (Identify key details)
+3. Structured fields (Prepare record information)
+4. CRM record (Populate captured details)
+
+Flow: Unstructured text becomes a structured CRM record; the specific extraction model and review mechanisms are not assumed.
+Scope: Simplified logical view; model, provider, validation and confidence thresholds are omitted.
+
+### Enterprise Data Pipelines
+2020–2024
+Built and maintained pipelines that combine files and API data in a lakehouse.
+
+Technologies: Azure Data Factory, Databricks
+
+Case-study route: `case-study.html?work=enterprise-data-pipelines`
+
+**Problem statement**
+Files and APIs arrived in different forms and needed to be combined reliably for analytics.
+
+**Solution**
+Built and maintained data pipelines using Azure Data Factory and Databricks, combining file and API data in a lakehouse. Pipeline workflows supported preparation and quality checking before downstream use.
+
+**Architecture**
+1. Files (Structured and semi-structured data); APIs (Application source data)
+2. Azure Data Factory (Coordinate data movement)
+3. Databricks (Transform and prepare)
+4. Lakehouse (Integrated datasets)
+5. Analytics (Downstream consumption)
+
+Flow: Multiple source types flow through pipeline coordination and processing to a common lakehouse.
+Scope: Simplified logical view; exact deployment topology, transport and schedules are not asserted.
+Logo references: azuredatafactory, databricks
+
+### Text Classification
+2019–2020
+Built a pipeline that classifies short messages using machine learning.
+
+Technologies: Python, scikit-learn
+
+Case-study route: `case-study.html?work=text-classification`
+
+**Problem statement**
+Short messages needed categorisation without repeatedly reviewing each message by hand.
+
+**Solution**
+Built a Python machine-learning pipeline using scikit-learn to turn text input into predicted categories.
+
+**Architecture**
+1. Short messages (Text input)
+2. Text preparation (Model-ready representation)
+3. scikit-learn classifier (Predict category)
+4. Categorised records (Classification output)
+
+Flow: The pipeline transforms text into model input and returns predicted categories.
+Scope: Simplified logical view; model algorithm, features, training corpus and accuracy are unverified.
+Logo references: sklearn, python
+
+### Equipment Automation
+2018–2019
+Connected schedules to equipment controls through a mobile interface.
+
+Technologies: IoT, REST API
+
+Case-study route: `case-study.html?work=equipment-automation`
+
+**Problem statement**
+Equipment controls needed to follow schedules from a mobile interface rather than relying only on manual actions.
+
+**Solution**
+Connected scheduling and equipment control through REST APIs and IoT integration so mobile-specified actions could drive equipment controls.
+
+**Architecture**
+1. Mobile interface (Configure or schedule)
+2. Scheduling / control logic (Determine requested action)
+3. REST API (Communicate control request)
+4. Connected equipment (Execute control)
+
+Flow: A mobile request flows through scheduling and the API to equipment control.
+Scope: Simplified logical view; controller, low-level protocol, feedback and persistence are omitted.
+
+### Sensor Data Analysis
+2017–2018
+Built a mobile tool that turns sensor readings into recommendations.
+
+Technologies: Arduino, Android
+
+Case-study route: `case-study.html?work=sensor-data-analysis`
+
+**Problem statement**
+Raw sensor readings alone were not actionable in the intended mobile use case.
+
+**Solution**
+Developed a mobile tool using Arduino and Android that turns captured sensor readings into recommendations.
+
+**Architecture**
+1. Sensor readings (Measurements)
+2. Arduino (Capture input)
+3. Data interpretation (Derive recommendations)
+4. Android app (Show results)
+
+Flow: Measurements become recommendations; the diagram does not specify which device executes the interpretation logic.
+Scope: Simplified logical view; sensor types, rules and connectivity are omitted.
+Logo references: arduino, android
+
+### Attendance Automation
+2016–2017
+Automated attendance logging with connected devices and a mobile app.
+
+Technologies: IoT, Android
+
+Case-study route: `case-study.html?work=attendance-automation`
+
+**Problem statement**
+Manual attendance recording required repetitive logging and made attendance information harder to manage.
+
+**Solution**
+Built connected-device and Android functionality to automate attendance capture and recording.
+
+**Architecture**
+1. Connected device (Attendance input)
+2. Attendance processing (Record event)
+3. Attendance log (Captured events)
+4. Android app (Access attendance workflow)
+
+Flow: Connected-device input is represented as an attendance event available through the mobile workflow; exact read/write direction is not asserted.
+Scope: Simplified logical view; capture method, communication and storage details are omitted.
+Logo references: android
+
+## Skills and tools
+
+### Data Engineering
+- ETL / ELT Pipeline Design
+- PySpark
+- Micro-batch Processing
+- Pipeline Unit Testing
+- Data Modelling
+- Data Warehousing
+- Medallion Architecture
+- Apache Airflow
+
+### Microsoft Fabric & Azure
+- Microsoft Fabric (Notebooks, Pipelines, DWH, Lakehouse, SQL DB, Dataflow Gen2)
+- Azure Data Factory
+- Azure Synapse
+- Azure Data Lake Storage
+- Azure SQL Database
+- Azure Logic Apps
+- Event Grid
+
+### Databricks & Analytics
+- Databricks (Workflows, Delta Lake, Unity Catalog)
+- Power BI
+- Alation Data Catalog
+- Data Quality Frameworks
+- Data Observability
+
+### AI Engineering & Agent Orchestration
+- AI-assisted Engineering
+- Multi-Agent Orchestration
+- AI Workflow Design
+- Agent Delegation & Task Ownership
+- Prompt & Context Design
+- Scheduled Agent Workflows
+- GitHub-based Agent Handoffs
+- Independent QA & Quality Gates
+- Performance Benchmarking & Regression Testing
+- Human Approval & Merge Gates
+- Checkpointing & Local Evidence
+- Resource-Aware Agent Scheduling
+- NLP / Text Classification
+- Generative AI Integration
+
+### AI Tools & Automation
+- Codex
+- Claude (including Cowork)
+- ChatGPT
+- Dot
+- Duet
+- Copilot
+- n8n
+- Zapier
+- Power Automate
+- Calendar Automation
+
+### Cloud & DevOps
+- Azure
+- AWS (EKS, CloudWatch, SDK)
+- GCP
+- Terraform (IaC)
+- CI/CD (GitHub, Azure DevOps)
+- Docker / Kubernetes
+
+### Languages & Frameworks
+- Python
+- SQL
+- JavaScript / Node.js
+- Bash / Shell
+- PowerShell
+- REST API Design
+
+### API Integrations
+- Salesforce
+- HubSpot
+- SharePoint
+- Xero
+- WorkGuru
+- Zoho CRM
+- ShiftCare
+- Splose
+- Employment Hero
+- Gensolve
+- Profisee
+- FluentCRM
+- ConnectSecure
+- Halo
+- SentinelOne
+- NCentral
+
+### Integration reference (anonymized)
+WorkGuru, Zoho CRM, Employment Hero and Xero are supported by prior integration work notes; do not identify the client in public presentation. Do not assert completion or specific production topology beyond verified evidence.
+
+## Certifications
+
+### Microsoft
+- Fabric Data Engineer Associate (DP-700) | Issued Nov 2025 | Issuer/product mark: fabric
+- Azure AI Engineer Associate (AI-102) | Issued Nov 2024 | Issuer/product mark: azure
+- Security, Compliance, and Identity Fundamentals (SC-900) | Issued Oct 2024
+- Fabric Analytics Engineer Associate (DP-600) | Issued Jul 2024 | Issuer/product mark: fabric
+- Power BI Data Analyst Associate (PL-300) | Issued Jul 2024
+- Azure Data Engineer Associate (DP-203) | Issued Jul 2024 | Issuer/product mark: azure
+- Power Platform Fundamentals (PL-900) | Issued Mar 2021
+- Azure AI Fundamentals (AI-900) | Issued Oct 2020 | Issuer/product mark: azure
+- Azure Data Fundamentals (DP-900) | Issued Oct 2020 | Issuer/product mark: azure
+- Azure Fundamentals (AZ-900) | Issued Apr 2020 | Issuer/product mark: azure
+
+### Databricks
+- Certified Generative AI Engineer Associate | Issued Oct 2025 | Issuer/product mark: databricks
+- Certified Data Engineer Professional | Issued Jun 2024 | Issuer/product mark: databricks
+- Certified Data Engineer Associate | Issued Jun 2024 | Issuer/product mark: databricks
+- Certified Associate Developer | Issued Jun 2024 | Issuer/product mark: databricks
+- Azure Platform Architect | Issued Jun 2024 | Issuer/product mark: databricks
+- AWS Platform Architect | Issued Jun 2024 | Issuer/product mark: databricks
+- GCP Platform Architect | Issued Jun 2024 | Issuer/product mark: databricks
+- Generative AI Fundamentals | Issued Sep 2023 | Issuer/product mark: databricks
+- Lakehouse Platform Fundamentals | Issued Sep 2023 | Issuer/product mark: databricks
+- Platform Administrator | Issued Sep 2023 | Issuer/product mark: databricks
+- SQL Analyst Associate | Issued Apr 2022 | Issuer/product mark: databricks
+
+### Others
+- Certified SAFe® Agilist — SAFe by Scaled Agile, Inc. | Issued Aug 2026 · Expires Aug 2027 | Issuer/product mark: safe
+- Site Reliability Engineering Foundation — DevOps Institute | Issued Mar 2022 | Issuer/product mark: devops
+- DevOps Foundations Certification — DevOps Institute | Issued Mar 2022 | Issuer/product mark: devops
+- Professional Scrum Master 1 (PSM1) — Scrum.org | Issued Jul 2021 | Issuer/product mark: scrum
+- Terraform Associate (HCTA0-002) — HashiCorp | Issued Aug 2020 | Issuer/product mark: terraform
+- AWS Certified Cloud Practitioner (CLF-C01) | Issued Jan 2020 | Issuer/product mark: aws
+
+## Education
+- National University — Asia Pacific College (NU-APC)
+- Bachelor of Science, Computer Science
+- 2016 – 2019
+- Cum Laude · 3.41 GPA · Best Project Award
+
+## Public contact information
+
+Feel free to reach out — whether it's about a project, a question, or just to connect.
+- jayemfonacier@gmail.com (mailto:jayemfonacier@gmail.com)
+- linkedin.com/in/jayemfonacier (https://linkedin.com/in/jayemfonacier)
+
+## Presentation rules
+- Work Log: six entries per page; every entry has a unique case study with Problem, Solution and Architecture.
+- Skills and credentials: three representative entries per group, expand to read every remaining entry.
+- Use verified brand assets for confirmed technologies and credential providers; use neutral symbols for unverified/generic components. Preserve sources in ICON_CREDITS.md and icon JSON files.
+- Keep the hero and background concise; prioritize actual current data engineering, AI orchestration and delivery experience.
+- No private client association or unverified metrics. Preserve verified dates and issue/expiry details.

@@ -45,3 +45,7 @@ GitHub Pages serves the site. Treat changes to main as a deployment.
 ## Compact skills and credentials
 
 Keep a maximum of three representative entries visible per skill or credential group by default. Use native accessible disclosures for the full lists; never silently delete skills, credentials, or issuance dates. Update group counts in the static test when entries change. Technology logos are local, sourced from verified public brand assets, and used only for confirmed components with nearby text labels. See ICON_CREDITS.md.
+
+## Content contract
+
+CONTENT.md is the full public content inventory for the portfolio: profile, focus, experience, every Work Log case study, skills, credentials, education, and public contact. Keep the site's rendered data and Markdown synchronized when changing content or timelines. Run python scripts/content_inventory.py --write only after an intentional verified change; python scripts/content_inventory.py fails if the inventory drifts. Before redesigns, preserve all existing entries and dates, and review changes against the complete inventory. Client association and private references stay outside the public repository.
