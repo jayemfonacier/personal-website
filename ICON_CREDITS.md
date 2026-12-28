@@ -51,3 +51,18 @@ COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
+
+## Credential issuer marks
+
+The credential rows use provider or product logos for identification only, not endorsement or a claim of an individually verified badge. Public source graphics are kept undistorted; the site displays the exact credential names and known dates separately.
+
+- azure: [source](https://github.com/devicons/devicon/blob/master/icons/azure/azure-original.svg)
+- terraform: [source](https://github.com/devicons/devicon/blob/master/icons/terraform/terraform-original.svg)
+- databricks: [source](https://github.com/simple-icons/simple-icons/blob/develop/icons/databricks.svg)
+- fabric: [source](https://github.com/FabricTools/fabric-icons/blob/main/node_modules/@fabric-msft/svg-icons/svg/fabric_48_color.svg)
+- devops: [source](https://en.serview.de/fileadmin/redakteur/bilder/logos_allg/Devops_Logo.png)
+- safe: [source](https://images.credly.com/size/200x200/images/34405e63-6468-4b08-90c3-ccb22c735b13/blob)
+- scrum: [source](https://images.seeklogo.com/logo-png/37/1/scrum-org-logo-png_seeklogo-377081.png)
+- aws: [source](https://business.sure.com/assets/Uploads/blocks/content-card/aws-logo-square.png)
+
+For the SAFe credential, the issuer logo is shown rather than claiming a specific badge version. Generic credential marks are used where a reliable issuer logo is unavailable.
