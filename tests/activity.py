@@ -13,6 +13,9 @@ for i,day in enumerate(d['days']):
  assert type(day['count']) is int and day['count']>=0
 html=(root/'index.html').read_text();assert 'id="github-activity"' in html and 'src="/activity.js?v=20261228-3"' in html
 assert 'Last 30 days' in html and '30-day contribution calendar' in html and 'gap:12px' in html
+assert '#activity-loaded:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px)' in html
+assert '@media(max-width:760px){#activity-loaded:not([hidden]){grid-template-columns:minmax(0,1fr);' in html
+assert '<div class="activity-calendar">' in html and 'border-left:1px solid var(--border)' in html
 assert 'Personal project commits' in html and 'activity-weeks' not in html and 'activity-refresh' not in html.split('id="github-activity"',1)[1].split('</section>',1)[0]
 js=(root/'activity.js').read_text();assert "fetch('/activity.json'" in js and 'github.com' not in js and 'githubusercontent.com' not in js
 assert 'DISPLAY_DAYS = 30' in js and 'days=data.days.slice(-DISPLAY_DAYS)' in js
