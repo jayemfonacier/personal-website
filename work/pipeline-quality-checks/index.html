@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline Quality Checks | John Matthew Fonacier</title>
+<meta name="description" content="Reusable micro-batch pipeline validation checks that surface missing or inconsistent data before downstream reporting.">
+<link rel="canonical" href="https://jmfonacier.dev/work/pipeline-quality-checks/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="John Matthew Fonacier">
+<meta property="og:title" content="Pipeline Quality Checks | John Matthew Fonacier">
+<meta property="og:description" content="Reusable micro-batch pipeline validation checks that surface missing or inconsistent data before downstream reporting.">
+<meta property="og:url" content="https://jmfonacier.dev/work/pipeline-quality-checks/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../case-study.css">
+</head>
+<body>
+<header><div class="top"><a class="back" id="back" href="../../index.html?workPage=2#projects">← Back to Work Log</a><button type="button" class="theme" id="theme" aria-label="Toggle color theme" hidden>Toggle theme</button></div></header>
+<main>
+<p class="eyebrow">Work Log / Case Study</p>
+<h1 id="title">Pipeline Quality Checks</h1>
+<p id="intro" class="lede">Project 10 of 19</p>
+<div id="content">
+<section class="case-section" aria-labelledby="problem-title"><h2 id="problem-title"><span class="section-id">01</span>Problem statement</h2><p id="problem">A pipeline can complete while carrying missing or inconsistent data into downstream reporting.</p></section>
+<section class="case-section" aria-labelledby="solution-title"><h2 id="solution-title"><span class="section-id">02</span>Solution</h2><p id="solution">Built reusable unit checks for Microsoft Fabric micro-batches to validate expected data behaviour. Checks help identify quality failures before reporting and give engineers a basis for investigation.</p></section>
+<section class="case-section" aria-labelledby="architecture-title"><h2 id="architecture-title"><span class="section-id">03</span>Architecture diagram</h2>
+<figure><svg id="diagram" class="diagram" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="mobile-flow" class="mobile-flow" aria-label="Architecture stages">
+<div class="mobile-stage"><div class="fallback-stage"><strong>Incoming micro-batch</strong><span>Data and batch context</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Fabric transformation</strong><span>Candidate output</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Reusable unit checks</strong><span>Completeness and consistency</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Quality result</strong><span>Pass or fail</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Pass: reporting</strong><span>Validated output</span></div><div class="fallback-stage"><strong>Fail: review</strong><span>Investigate inconsistency</span></div></div>
+</div><figcaption id="flow">Failed checks return to investigation and correction. No automated quarantine or specific retry policy is assumed.</figcaption><p class="icon-legend">Technology logos identify confirmed products or tools; neutral icons show logical components.</p></figure><p id="scope" class="scope">Conceptual quality-gate view; exact individual checks and thresholds are omitted.</p></section>
+<section class="case-section" aria-labelledby="impact-title"><h2 id="impact-title"><span class="section-id">04</span>Results / Impact</h2><span class="impact-label" id="impact-label">Qualitative outcome</span><p id="impact">Reusable checks expose missing or inconsistent data before downstream reporting and provide an identifiable point for engineering investigation when a micro-batch fails validation.</p></section>
+<nav class="more" aria-label="Other case studies"><a id="previous" href="../data-platform-architecture/">← Data Platform Architecture</a><a id="next" href="../api-data-integration/">API Data Integration →</a></nav>
+</div>
+</main>
+<script type="application/json" id="case-model">{"title":"Pipeline Quality Checks","flow":"Failed checks return to investigation and correction. No automated quarantine or specific retry policy is assumed.","stages":[[["Incoming micro-batch","Data and batch context"]],[["Fabric transformation","Candidate output"]],[["Reusable unit checks","Completeness and consistency"]],[["Quality result","Pass or fail"]],[["Pass: reporting","Validated output"],["Fail: review","Investigate inconsistency"]]],"edges":[["0:0","1:0"],["1:0","2:0"],["2:0","3:0"],["3:0","4:0"],["3:0","4:1"],["4:1","1:0"]],"icons":{"1:0":["fabric"]}}</script>
+<script src="../../case-study.js" defer></script>
+<div id="analytics-settings"><a href="/privacy/">Privacy notice</a></div>
+<script src="/analytics.js" defer></script>
+</body></html>

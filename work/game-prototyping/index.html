@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Prototyping | John Matthew Fonacier</title>
+<meta name="description" content="Playable Godot RPG prototype with exploration, combat, flexible equipment, optional quests and versioned character saves.">
+<link rel="canonical" href="https://jmfonacier.dev/work/game-prototyping/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="John Matthew Fonacier">
+<meta property="og:title" content="Game Prototyping | John Matthew Fonacier">
+<meta property="og:description" content="Playable Godot RPG prototype with exploration, combat, flexible equipment, optional quests and versioned character saves.">
+<meta property="og:url" content="https://jmfonacier.dev/work/game-prototyping/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../case-study.css">
+</head>
+<body>
+<header><div class="top"><a class="back" id="back" href="../../index.html?workPage=1#projects">← Back to Work Log</a><button type="button" class="theme" id="theme" aria-label="Toggle color theme" hidden>Toggle theme</button></div></header>
+<main>
+<p class="eyebrow">Work Log / Case Study</p>
+<h1 id="title">Game Prototyping</h1>
+<p id="intro" class="lede">Project 3 of 19</p>
+<div id="content">
+<section class="case-section" aria-labelledby="problem-title"><h2 id="problem-title"><span class="section-id">01</span>Problem statement</h2><p id="problem">A flexible real-time RPG needs gameplay, world presentation and save compatibility to evolve together without sacrificing playability or responsiveness.</p></section>
+<section class="case-section" aria-labelledby="solution-title"><h2 id="solution-title"><span class="section-id">02</span>Solution</h2><p id="solution">Built a playable top-down single-player prototype in Godot, with exploration, weapon-specific combat, enemy reactions, flexible equipment and optional quests. Modular gameplay state, versioned saves and regression and performance checks help protect progress through updates.</p></section>
+<section class="case-section" aria-labelledby="architecture-title"><h2 id="architecture-title"><span class="section-id">03</span>Architecture diagram</h2>
+<figure><svg id="diagram" class="diagram" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="mobile-flow" class="mobile-flow" aria-label="Architecture stages">
+<div class="mobile-stage"><div class="fallback-stage"><strong>Player input</strong><span>Movement, targeting, controls</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Godot world</strong><span>Terrain, encounters and interaction</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Combat &amp; progression</strong><span>Skills, equipment, quests</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Presentation</strong><span>Animation, effects and HUD</span></div><div class="fallback-stage"><strong>Character state</strong><span>Inventory, progress, quests</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Versioned save</strong><span>Local persistence and migration</span></div></div>
+</div><figcaption id="flow">World interactions update gameplay state and presentation. Character state loads and saves local progress; changes are tested in isolated builds.</figcaption><p class="icon-legend">Technology logos identify confirmed products or tools; neutral icons show logical components.</p></figure><p id="scope" class="scope">Playable development prototype; no finished-game, multiplayer or native GPU-performance claim.</p></section>
+<section class="case-section" aria-labelledby="impact-title"><h2 id="impact-title"><span class="section-id">04</span>Results / Impact</h2><span class="impact-label" id="impact-label">Demonstrated capability</span><p id="impact">The development build supports playable exploration, real-time combat, equipment choices and optional quests. Versioned saves and regression checks support incremental updates without treating unverified performance or platform readiness as a release result.</p></section>
+<nav class="more" aria-label="Other case studies"><a id="previous" href="../schedule-automation/">← Schedule Automation</a><a id="next" href="../health-record-dashboard/">Health Record Dashboard →</a></nav>
+</div>
+</main>
+<script type="application/json" id="case-model">{"title":"Game Prototyping","flow":"World interactions update gameplay state and presentation. Character state loads and saves local progress; changes are tested in isolated builds.","stages":[[["Player input","Movement, targeting, controls"]],[["Godot world","Terrain, encounters and interaction"]],[["Combat \u0026 progression","Skills, equipment, quests"]],[["Presentation","Animation, effects and HUD"],["Character state","Inventory, progress, quests"]],[["Versioned save","Local persistence and migration"]]],"edges":[["0:0","1:0"],["1:0","2:0"],["2:0","3:0"],["2:0","3:1"],["3:1","4:0"]],"icons":{"1:0":["godot"]}}</script>
+<script src="../../case-study.js" defer></script>
+<div id="analytics-settings"><a href="/privacy/">Privacy notice</a></div>
+<script src="/analytics.js" defer></script>
+</body></html>

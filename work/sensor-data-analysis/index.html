@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensor Data Analysis | John Matthew Fonacier</title>
+<meta name="description" content="Arduino and Android sensor data analysis workflow that converts captured measurements into mobile recommendations.">
+<link rel="canonical" href="https://jmfonacier.dev/work/sensor-data-analysis/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="John Matthew Fonacier">
+<meta property="og:title" content="Sensor Data Analysis | John Matthew Fonacier">
+<meta property="og:description" content="Arduino and Android sensor data analysis workflow that converts captured measurements into mobile recommendations.">
+<meta property="og:url" content="https://jmfonacier.dev/work/sensor-data-analysis/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../case-study.css">
+</head>
+<body>
+<header><div class="top"><a class="back" id="back" href="../../index.html?workPage=3#projects">← Back to Work Log</a><button type="button" class="theme" id="theme" aria-label="Toggle color theme" hidden>Toggle theme</button></div></header>
+<main>
+<p class="eyebrow">Work Log / Case Study</p>
+<h1 id="title">Sensor Data Analysis</h1>
+<p id="intro" class="lede">Project 18 of 19</p>
+<div id="content">
+<section class="case-section" aria-labelledby="problem-title"><h2 id="problem-title"><span class="section-id">01</span>Problem statement</h2><p id="problem">Raw sensor readings alone were not actionable in the intended mobile use case.</p></section>
+<section class="case-section" aria-labelledby="solution-title"><h2 id="solution-title"><span class="section-id">02</span>Solution</h2><p id="solution">Developed a mobile tool using Arduino and Android that turns captured sensor readings into recommendations.</p></section>
+<section class="case-section" aria-labelledby="architecture-title"><h2 id="architecture-title"><span class="section-id">03</span>Architecture diagram</h2>
+<figure><svg id="diagram" class="diagram" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="mobile-flow" class="mobile-flow" aria-label="Architecture stages">
+<div class="mobile-stage"><div class="fallback-stage"><strong>Sensor readings</strong><span>Measurements</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Arduino</strong><span>Capture input</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Data interpretation</strong><span>Derive recommendations</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Android app</strong><span>Show results</span></div></div>
+</div><figcaption id="flow">Measurements become recommendations; the diagram does not specify which device executes the interpretation logic.</figcaption><p class="icon-legend">Technology logos identify confirmed products or tools; neutral icons show logical components.</p></figure><p id="scope" class="scope">Simplified logical view; sensor types, rules and connectivity are omitted.</p></section>
+<section class="case-section" aria-labelledby="impact-title"><h2 id="impact-title"><span class="section-id">04</span>Results / Impact</h2><span class="impact-label" id="impact-label">Qualitative outcome</span><p id="impact">Captured sensor readings are converted into recommendations presented through the mobile tool, making the measurements usable in the intended workflow.</p></section>
+<nav class="more" aria-label="Other case studies"><a id="previous" href="../equipment-automation/">← Equipment Automation</a><a id="next" href="../attendance-automation/">Attendance Automation →</a></nav>
+</div>
+</main>
+<script type="application/json" id="case-model">{"title":"Sensor Data Analysis","flow":"Measurements become recommendations; the diagram does not specify which device executes the interpretation logic.","stages":[[["Sensor readings","Measurements"]],[["Arduino","Capture input"]],[["Data interpretation","Derive recommendations"]],[["Android app","Show results"]]],"icons":{"1:0":["arduino"],"3:0":["android"]}}</script>
+<script src="../../case-study.js" defer></script>
+<div id="analytics-settings"><a href="/privacy/">Privacy notice</a></div>
+<script src="/analytics.js" defer></script>
+</body></html>

@@ -72,7 +72,10 @@
       "3:1": [
         "sqlite"
       ]
-    }
+    },
+    "impact_label": "Demonstrated capability",
+    "impact": "The local dashboard makes blocked tasks, owners, approvals and checkpoint history visible together. JSON import/export and SQLite revision snapshots let reviews resume with a traceable record of changes; stale updates are rejected by the local service.",
+    "description": "Offline AI-assisted project operations dashboard with task ownership, review checkpoints, local storage and SQLite revision history."
   },
   {
     "slug": "schedule-automation",
@@ -153,7 +156,10 @@
       "2:0": [
         "github"
       ]
-    }
+    },
+    "impact_label": "Demonstrated capability",
+    "impact": "Scheduled development and review runs sustain work between sessions while avoiding overlapping active tasks. Changes are tested and documented before independent review; failed checks return to correction rather than being released automatically.",
+    "description": "Scheduled AI-assisted engineering and review workflow with backlog selection, isolated changes, quality gates and independent review."
   },
   {
     "slug": "game-prototyping",
@@ -224,7 +230,10 @@
       "1:0": [
         "godot"
       ]
-    }
+    },
+    "impact_label": "Demonstrated capability",
+    "impact": "The development build supports playable exploration, real-time combat, equipment choices and optional quests. Versioned saves and regression checks support incremental updates without treating unverified performance or platform readiness as a release result.",
+    "description": "Playable Godot RPG prototype with exploration, combat, flexible equipment, optional quests and versioned character saves."
   },
   {
     "slug": "health-record-dashboard",
@@ -302,7 +311,10 @@
       "3:0": [
         "rust"
       ]
-    }
+    },
+    "impact_label": "Demonstrated capability",
+    "impact": "Screening due dates and recorded next-dose dates appear together and recalculate from saved history as records change. The overview makes it easier to identify upcoming reminders without searching each underlying record.",
+    "description": "Private health dashboard that derives screening due dates from stored history and displays recorded next-dose reminders."
   },
   {
     "slug": "travel-track-import-export",
@@ -356,7 +368,10 @@
       "4:0": [
         "postgresql"
       ]
-    }
+    },
+    "impact_label": "Demonstrated capability",
+    "impact": "Repeat GPX imports are detected without creating another stored track. Selected-route export with access and privacy checks avoids requiring the owner to share the entire journal.",
+    "description": "Private GPX track import and export with duplicate detection, spatial records, privacy filters and selected-route access checks."
   },
   {
     "slug": "marketing-automation-crm-integration",
@@ -440,7 +455,10 @@
       "2:0": [
         "fabric"
       ]
-    }
+    },
+    "impact_label": "Qualitative outcome",
+    "impact": "Routine file handling moved into an automated workflow, and CRM information became available for reporting and supported record updates through the connected data platform.",
+    "description": "Marketing automation and CRM integration connecting file handling, Microsoft Fabric reporting and supported record updates."
   },
   {
     "slug": "business-hours-scheduling",
@@ -513,7 +531,10 @@
       "1:0": [
         "n8n"
       ]
-    }
+    },
+    "impact_label": "Qualitative outcome",
+    "impact": "Deferred events can be moved to a valid business day without losing their original time of day, avoiding invalid weekend or holiday scheduling.",
+    "description": "n8n business-hours scheduling that finds the next valid business day while preserving the event's original time."
   },
   {
     "slug": "calendar-automation",
@@ -558,7 +579,10 @@
       "1:0": [
         "powerautomate"
       ]
-    }
+    },
+    "impact_label": "Qualitative outcome",
+    "impact": "Shared-inbox invitations are processed into calendar updates rather than requiring someone to copy each invitation manually, addressing the missed-invitation problem.",
+    "description": "Microsoft 365 and Power Automate workflow that processes shared-inbox invitations into calendar updates."
   },
   {
     "slug": "data-platform-architecture",
@@ -643,7 +667,10 @@
       "1:0": [
         "fabric"
       ]
-    }
+    },
+    "impact_label": "Qualitative outcome",
+    "impact": "The lakehouse architecture separates source ingestion, prepared data and consumption. Automated lineage documentation gives engineering teams a clearer view of data dependencies and how datasets are produced.",
+    "description": "Microsoft Fabric lakehouse architecture separating ingestion, prepared data and analytical consumption, with automated data lineage."
   },
   {
     "slug": "pipeline-quality-checks",
@@ -718,7 +745,10 @@
       "1:0": [
         "fabric"
       ]
-    }
+    },
+    "impact_label": "Qualitative outcome",
+    "impact": "Reusable checks expose missing or inconsistent data before downstream reporting and provide an identifiable point for engineering investigation when a micro-batch fails validation.",
+    "description": "Reusable micro-batch pipeline validation checks that surface missing or inconsistent data before downstream reporting."
   },
   {
     "slug": "api-data-integration",
@@ -772,7 +802,10 @@
       "3:0": [
         "fabriclakehouse"
       ]
-    }
+    },
+    "impact_label": "Qualitative outcome",
+    "impact": "Application data is consolidated into a common lakehouse, allowing cross-system analysis from prepared datasets rather than repeated separate source retrieval.",
+    "description": "REST API data integration consolidating application data into a Microsoft Fabric lakehouse for cross-system analysis."
   },
   {
     "slug": "crm-activity-reporting",
@@ -816,7 +849,10 @@
         "python",
         "pandas"
       ]
-    }
+    },
+    "impact_label": "Qualitative outcome",
+    "impact": "Record-change information and activity history are available for analysis in a consolidated reporting dataset, giving reporting users a combined view instead of separate history streams.",
+    "description": "Python-powered CRM activity reporting that combines record changes and activity history into one analytical dataset."
   },
   {
     "slug": "operations-automation",
@@ -853,7 +889,10 @@
       "1:0": [
         "powerautomate"
       ]
-    }
+    },
+    "impact_label": "Qualitative outcome",
+    "impact": "Scheduling and invoicing steps moved from manual paperwork into a digital workflow, reducing the dependence on repeatedly handling the same administrative inputs by hand.",
+    "description": "Power Automate digital workflow supporting scheduling and invoicing without repeated manual paperwork."
   },
   {
     "slug": "ai-assisted-data-entry",
@@ -888,7 +927,10 @@
     ],
     "flow": "Unstructured text becomes a structured CRM record; the specific extraction model and review mechanisms are not assumed.",
     "scope": "Simplified logical view; model, provider, validation and confidence thresholds are omitted.",
-    "icons": {}
+    "icons": {},
+    "impact_label": "Qualitative outcome",
+    "impact": "Key details are extracted from enquiries and supplied as structured CRM fields, replacing the manual extraction and re-entry step covered by the workflow.",
+    "description": "AI-assisted data entry using natural language processing to extract enquiry details into structured CRM fields."
   },
   {
     "slug": "enterprise-data-pipelines",
@@ -940,7 +982,10 @@
       "2:0": [
         "databricks"
       ]
-    }
+    },
+    "impact_label": "Qualitative outcome",
+    "impact": "Files and API data are brought into a common lakehouse through maintained pipelines, with preparation and quality checks supporting downstream analytical use.",
+    "description": "Enterprise data pipelines using Azure Data Factory and Databricks to consolidate files and API data in a lakehouse."
   },
   {
     "slug": "text-classification",
@@ -980,7 +1025,10 @@
         "sklearn",
         "python"
       ]
-    }
+    },
+    "impact_label": "Qualitative outcome",
+    "impact": "Short messages can be processed into predicted categories by a machine-learning pipeline, providing an automated alternative to manually assigning each category.",
+    "description": "Machine-learning text classification pipeline using Python and scikit-learn to categorize short messages."
   },
   {
     "slug": "equipment-automation",
@@ -1015,7 +1063,10 @@
     ],
     "flow": "A mobile request flows through scheduling and the API to equipment control.",
     "scope": "Simplified logical view; controller, low-level protocol, feedback and persistence are omitted.",
-    "icons": {}
+    "icons": {},
+    "impact_label": "Qualitative outcome",
+    "impact": "Equipment control can follow scheduled actions configured through the mobile interface, connecting the scheduling workflow to the control mechanism.",
+    "description": "Scheduled equipment automation using a mobile interface, REST API and connected control mechanisms."
   },
   {
     "slug": "sensor-data-analysis",
@@ -1057,7 +1108,10 @@
       "3:0": [
         "android"
       ]
-    }
+    },
+    "impact_label": "Qualitative outcome",
+    "impact": "Captured sensor readings are converted into recommendations presented through the mobile tool, making the measurements usable in the intended workflow.",
+    "description": "Arduino and Android sensor data analysis workflow that converts captured measurements into mobile recommendations."
   },
   {
     "slug": "attendance-automation",
@@ -1096,6 +1150,9 @@
       "3:0": [
         "android"
       ]
-    }
+    },
+    "impact_label": "Qualitative outcome",
+    "impact": "Connected-device and mobile functionality automates attendance recording, providing captured attendance events without relying exclusively on manual logging.",
+    "description": "Connected-device and Android attendance automation that captures attendance events digitally rather than relying on manual logging."
   }
 ]

@@ -1,13 +1,13 @@
 # Personal website
 
-The site uses static HTML, CSS and JavaScript. No build is required.
+The site uses static HTML, CSS and JavaScript. No build is required for serving committed files.
 Run `python -m http.server 8000 --bind 127.0.0.1` and open http://127.0.0.1:8000/.
 Use Work Log and Skills in the navigation. Review the narrow menu and both themes.
 
 Keep Work Log cards in display order. Use generic capabilities, confirmed periods
 and non-sensitive outcomes. Review tags, icons, comments and attributes as well as
 visible copy. Leave out identifying combinations of details and private links.
-Each Work Log card links to a separate deep-linked case study (case-study.html?work=generic-slug). Case study content lives in case-data.json; retain matching titles/order/slugs and label simplified logical architectures when exact implementation is unverified. Diagrams are local SVG with a mobile-friendly equivalent. Never include private client or repository identifiers or config. The grid shows six cards per page. After replacing the list, call
+Each Work Log card links to a separate static case study (work/generic-slug/). The previous case-study.html?work=generic-slug URL redirects to its corresponding static route. Case study content, Results / Impact and search descriptions live in case-data.json; retain matching titles/order/slugs and label simplified logical architectures when exact implementation is unverified. Diagrams use local SVG with a mobile-friendly equivalent and text fallback when JavaScript is disabled. Never include private client or repository identifiers or config. The grid shows six cards per page. After replacing the list, call
 `showWorkPage()` to return to the first page.
 
 ## Work Log timelines
@@ -49,3 +49,29 @@ Keep a maximum of three representative entries visible per skill or credential g
 ## Content contract
 
 CONTENT.md is the full public content inventory for the portfolio: profile, focus, experience, every Work Log case study, skills, credentials, education, and public contact. Keep the site's rendered data and Markdown synchronized when changing content or timelines. Run python scripts/content_inventory.py --write only after an intentional verified change; python scripts/content_inventory.py fails if the inventory drifts. Before redesigns, preserve all existing entries and dates, and review changes against the complete inventory. Client association and private references stay outside the public repository.
+
+## Static SEO and case studies
+
+Run `python scripts/generate_case_studies.py` after intentional case-data.json
+changes. Generated HTML is committed, so no online build is required. The
+generator adds unique document titles, descriptions, Open Graph metadata and
+canonical links; sitemap.xml lists all 19 case-study routes and the homepage.
+robots.txt advertises the sitemap. The compatibility page is noindex/follow
+to avoid indexing old query-string copies. Shared CSS and the existing diagram
+renderer live in case-study.css and case-study.js. Text and architecture stages
+are in the static HTML; scripts only enhance the diagram and theme.
+
+Run `python scripts/generate_case_studies.py --check`,
+`python scripts/content_inventory.py`, `python tests/case_data.py`,
+`node tests/case_render.js` and `python tests/site.py` before proposing changes.
+Use verified outcomes rather than numeric claims: the case-study Results / Impact
+section distinguishes a demonstrated prototype capability from a qualitative
+professional outcome. Never invent impact metrics or publish private evidence.
+
+## Deployment verification
+
+After each approved merge, wait for GitHub Pages deployment success, then refresh the public HTTPS site and verify the exact changed visible content, navigation and case-study routes. Do not report a merge as live before this check. Test phone widths of 320px and 390px and desktop 1440px when a real browser is available; report any missing visual verification.
+
+## Optional analytics
+
+GA4 Standard uses the portfolio-owned measurement ID. No external analytics script is requested until a visitor opts in; decline and revocation disable tracking, and Global Privacy Control is respected. No ads or enhanced measurement. Canonical paths and sanitized referrers are sent; query strings are not sent. Keep analytics and privacy notices synchronized. Verify that consent acceptance sends a page view and that an opt-out causes zero Analytics requests. Do not activate any paid services or public analytics dashboard.

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Platform Architecture | John Matthew Fonacier</title>
+<meta name="description" content="Microsoft Fabric lakehouse architecture separating ingestion, prepared data and analytical consumption, with automated data lineage.">
+<link rel="canonical" href="https://jmfonacier.dev/work/data-platform-architecture/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="John Matthew Fonacier">
+<meta property="og:title" content="Data Platform Architecture | John Matthew Fonacier">
+<meta property="og:description" content="Microsoft Fabric lakehouse architecture separating ingestion, prepared data and analytical consumption, with automated data lineage.">
+<meta property="og:url" content="https://jmfonacier.dev/work/data-platform-architecture/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../case-study.css">
+</head>
+<body>
+<header><div class="top"><a class="back" id="back" href="../../index.html?workPage=2#projects">← Back to Work Log</a><button type="button" class="theme" id="theme" aria-label="Toggle color theme" hidden>Toggle theme</button></div></header>
+<main>
+<p class="eyebrow">Work Log / Case Study</p>
+<h1 id="title">Data Platform Architecture</h1>
+<p id="intro" class="lede">Project 9 of 19</p>
+<div id="content">
+<section class="case-section" aria-labelledby="problem-title"><h2 id="problem-title"><span class="section-id">01</span>Problem statement</h2><p id="problem">Fragmented datasets and unclear data dependencies made it harder for engineering teams to maintain reliable analytics.</p></section>
+<section class="case-section" aria-labelledby="solution-title"><h2 id="solution-title"><span class="section-id">02</span>Solution</h2><p id="solution">Designed Microsoft Fabric lakehouse platforms and automated lineage documentation. The architecture separates raw ingestion, preparation and curated consumption so teams can understand data dependencies and use consistent datasets.</p></section>
+<section class="case-section" aria-labelledby="architecture-title"><h2 id="architecture-title"><span class="section-id">03</span>Architecture diagram</h2>
+<figure><svg id="diagram" class="diagram" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="mobile-flow" class="mobile-flow" aria-label="Architecture stages">
+<div class="mobile-stage"><div class="fallback-stage"><strong>Source systems</strong><span>Files and applications</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Fabric ingestion</strong><span>Load source data</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Raw layer</strong><span>Retain source records</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Prepared layer</strong><span>Clean and standardize</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Curated data</strong><span>Consumption-ready datasets</span></div><div class="fallback-stage"><strong>Lineage documentation</strong><span>Record dependencies</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Analytics</strong><span>Use curated data</span></div></div>
+</div><figcaption id="flow">Lineage describes data movement and transformation dependencies across the layers, rather than being an additional data-processing hop.</figcaption><p class="icon-legend">Technology logos identify confirmed products or tools; neutral icons show logical components.</p></figure><p id="scope" class="scope">High-level medallion pattern; exact client topology and schemas are not asserted.</p></section>
+<section class="case-section" aria-labelledby="impact-title"><h2 id="impact-title"><span class="section-id">04</span>Results / Impact</h2><span class="impact-label" id="impact-label">Qualitative outcome</span><p id="impact">The lakehouse architecture separates source ingestion, prepared data and consumption. Automated lineage documentation gives engineering teams a clearer view of data dependencies and how datasets are produced.</p></section>
+<nav class="more" aria-label="Other case studies"><a id="previous" href="../calendar-automation/">← Calendar Automation</a><a id="next" href="../pipeline-quality-checks/">Pipeline Quality Checks →</a></nav>
+</div>
+</main>
+<script type="application/json" id="case-model">{"title":"Data Platform Architecture","flow":"Lineage describes data movement and transformation dependencies across the layers, rather than being an additional data-processing hop.","stages":[[["Source systems","Files and applications"]],[["Fabric ingestion","Load source data"]],[["Raw layer","Retain source records"]],[["Prepared layer","Clean and standardize"]],[["Curated data","Consumption-ready datasets"],["Lineage documentation","Record dependencies"]],[["Analytics","Use curated data"]]],"edges":[["0:0","1:0"],["1:0","2:0"],["2:0","3:0"],["2:0","4:1"],["3:0","4:0"],["3:0","4:1"],["4:0","5:0"]],"icons":{"1:0":["fabric"]}}</script>
+<script src="../../case-study.js" defer></script>
+<div id="analytics-settings"><a href="/privacy/">Privacy notice</a></div>
+<script src="/analytics.js" defer></script>
+</body></html>
