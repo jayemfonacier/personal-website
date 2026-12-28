@@ -1,6 +1,6 @@
 # Portfolio content inventory
 
-This is the complete Markdown content contract for the public portfolio. Keep it in sync with the homepage and case-study records before layout or content changes. Project identities are anonymized. Evidence, private client names, internal repository mappings and private configuration do not belong in public files.
+This is the complete Markdown content contract for the public portfolio. Keep it in sync with the homepage and case-study records before layout or content changes. Professional and earlier work remains anonymized. Verified personal product names may be public; private repository identifiers, code, personal records, actual travel/schedules, credentials and deployment configuration must never appear in public files.
 
 ## Profile
 John Matthew Fonacier
@@ -85,158 +85,9 @@ Integrated Open Source Solutions | Jan 2019 – Apr 2019
 
 ## Work Log and case studies
 
-### AI-Assisted Project Operations Dashboard
-Dec 2026–Present
-Built an offline dashboard to see which AI-assisted projects need a decision. I can check who owns a blocked task, record approvals and save checkpoints locally to trace what changed between reviews.
+### Professional and earlier work
 
-Technologies: JavaScript, Local Storage
-
-Case-study route: `work/ai-assisted-project-operations-dashboard/`
-
-**Problem statement**
-Managing several AI-assisted workstreams made it difficult to see what was blocked, who owned the next step, and what changed since the previous review.
-
-**Solution**
-Built an offline dashboard for task ownership, review decisions, and checkpoint history. A browser preview uses local storage; a separate local Python service persists revision snapshots in SQLite, validates inputs and rejects stale writes. JSON import and export support manual review continuity.
-
-**Architecture**
-1. Owner / reviewer (Record decisions and ownership)
-2. JavaScript dashboard (Attention queue, projects and checkpoints)
-3. Browser storage (Offline preview); Local Python API (Validate and reject stale saves)
-4. JSON import/export (Manual transfer); SQLite (Append revision history)
-
-Flow: The local-storage preview and local API are alternative storage modes. The dashboard can import/export JSON; the API writes revision snapshots to SQLite. No automatic approval or live provider ingestion.
-Scope: Repository-backed local prototype; no claim of a hosted production service.
-
-**Results / Impact (Demonstrated capability)**
-The local dashboard makes blocked tasks, owners, approvals and checkpoint history visible together. JSON import/export and SQLite revision snapshots let reviews resume with a traceable record of changes; stale updates are rejected by the local service.
-
-Search description: Offline AI-assisted project operations dashboard with task ownership, review checkpoints, local storage and SQLite revision history.
-Logo references: javascript, python, sqlite
-
-### Schedule Automation
-Dec 2026–Present
-Set up twice-daily development runs with extra checks every 30 minutes. Each run skips active sessions, picks the highest-priority unblocked task and tests one change. I review milestones and make the creative decisions.
-
-Technologies: AI-assisted Engineering, Automation
-
-Case-study route: `work/schedule-automation/`
-
-**Problem statement**
-Long-running engineering projects can stall between sessions, duplicate work, or introduce changes before they are tested.
-
-**Solution**
-Established scheduled AI-assisted development and review runs that inspect repository state, avoid conflicting active work and choose the highest-priority unblocked task. Scoped changes are tested and documented before independent review or an owner decision.
-
-**Architecture**
-1. Scheduled trigger (Review or development cadence)
-2. Preflight (Inspect current work and conflicts)
-3. GitHub backlog (Choose permitted next task)
-4. Scoped change (Isolated AI-assisted work)
-5. Quality gates (Functional and performance checks)
-6. Review / checkpoint (Record decision and evidence)
-
-Flow: An occupied or blocked lane defers. A failed check returns to correction; review outcomes inform the next scheduled run.
-Scope: Implemented workflow; scheduling cadence can vary and successful releases are not automatic.
-
-**Results / Impact (Demonstrated capability)**
-Scheduled development and review runs sustain work between sessions while avoiding overlapping active tasks. Changes are tested and documented before independent review; failed checks return to correction rather than being released automatically.
-
-Search description: Scheduled AI-assisted engineering and review workflow with backlog selection, isolated changes, quality gates and independent review.
-Logo references: github
-
-### Game Prototyping
-Dec 2026–Present
-Built a playable top-down RPG where nature meets technology. Distinct attack animations and enemy cues help players time combos and dodges in real time. Players can mix equipment and take on side quests. I tested versioned saves to protect progress across updates.
-
-Technologies: Godot, Game Development
-
-Case-study route: `work/game-prototyping/`
-
-**Problem statement**
-A flexible real-time RPG needs gameplay, world presentation and save compatibility to evolve together without sacrificing playability or responsiveness.
-
-**Solution**
-Built a playable top-down single-player prototype in Godot, with exploration, weapon-specific combat, enemy reactions, flexible equipment and optional quests. Modular gameplay state, versioned saves and regression and performance checks help protect progress through updates.
-
-**Architecture**
-1. Player input (Movement, targeting, controls)
-2. Godot world (Terrain, encounters and interaction)
-3. Combat & progression (Skills, equipment, quests)
-4. Presentation (Animation, effects and HUD); Character state (Inventory, progress, quests)
-5. Versioned save (Local persistence and migration)
-
-Flow: World interactions update gameplay state and presentation. Character state loads and saves local progress; changes are tested in isolated builds.
-Scope: Playable development prototype; no finished-game, multiplayer or native GPU-performance claim.
-
-**Results / Impact (Demonstrated capability)**
-The development build supports playable exploration, real-time combat, equipment choices and optional quests. Versioned saves and regression checks support incremental updates without treating unverified performance or platform readiness as a release result.
-
-Search description: Playable Godot RPG prototype with exploration, combat, flexible equipment, optional quests and versioned character saves.
-Logo references: godot
-
-### Health Record Dashboard
-Dec 2026–Present
-Built a dashboard that brings upcoming screenings and next doses into one view. It uses saved records to work out when a screening is due, so I can see what needs attention without opening each record.
-
-Technologies: Rust, Data Modelling
-
-Case-study route: `work/health-record-dashboard/`
-
-**Problem statement**
-Screening dates and vaccination reminders are difficult to track when the supporting schedules and completed records are separate.
-
-**Solution**
-Implemented a private local overview that derives screening due dates from owner-configured intervals and saved completion records, including linked history and laboratory records. The overview combines due dates with recorded next-dose dates and recalculates when records change.
-
-**Architecture**
-1. Owner-entered records (Schedules, completion and dose dates)
-2. Form validation (Validate inputs and links)
-3. PostgreSQL (Schedules and record history)
-4. Rust calculation (Derive next due dates); Recorded next doses (Read recorded dates)
-5. Overview dashboard (Overdue and upcoming items)
-
-Flow: The calculation reads stored schedule and history; recorded next-dose dates feed the overview independently.
-Scope: Repository-backed local development; informational reminders only, not clinical recommendations or diagnosis.
-
-**Results / Impact (Demonstrated capability)**
-Screening due dates and recorded next-dose dates appear together and recalculate from saved history as records change. The overview makes it easier to identify upcoming reminders without searching each underlying record.
-
-Search description: Private health dashboard that derives screening due dates from stored history and displays recorded next-dose reminders.
-Logo references: postgresql, rust
-
-### Travel Track Import & Export
-Dec 2026–Present
-Built a tool to bring GPS tracks in and out of a travel journal. It recognises repeat GPX uploads to avoid duplicate tracks and lets me export a single route without sharing the rest of the journal.
-
-Technologies: Rust, GPX
-
-Case-study route: `work/travel-track-import-export/`
-
-**Problem statement**
-Repeat GPS uploads can duplicate a journal, while exporting the whole journal risks sharing more location information than intended.
-
-**Solution**
-Built GPX import and selective route export in a private local application. Import validates coordinates and timestamps, hashes content to detect duplicates, and applies privacy-zone rules before saving observations. Export rechecks access and redacts restricted points from a selected route.
-
-**Architecture**
-1. GPX upload (Track segments and timestamps)
-2. Rust parser (Validate coordinates and times)
-3. Content hash (Detect repeat uploads)
-4. Privacy filter (Suppress restricted locations)
-5. PostgreSQL spatial data (Store observations and route gaps)
-6. Single-track export (Recheck access and redact GPX)
-
-Flow: Duplicate uploads return the existing result without storing another track. Export reads only the selected track and applies export privacy rules.
-Scope: Repository-backed local import/export; no live deployment or automatic background GPS claim.
-
-**Results / Impact (Demonstrated capability)**
-Repeat GPX imports are detected without creating another stored track. Selected-route export with access and privacy checks avoids requiring the owner to share the entire journal.
-
-Search description: Private GPX track import and export with duplicate detection, spatial records, privacy filters and selected-route access checks.
-Logo references: rust, postgresql
-
-### Marketing Automation & CRM Integration
+#### Marketing Automation & CRM Integration
 2025–Dec 2026
 Automated file handling and connected a data platform to a CRM for reporting and record updates.
 
@@ -265,7 +116,7 @@ Routine file handling moved into an automated workflow, and CRM information beca
 Search description: Marketing automation and CRM integration connecting file handling, Microsoft Fabric reporting and supported record updates.
 Logo references: powerautomate, fabric
 
-### Business Hours Scheduling
+#### Business Hours Scheduling
 2025
 Adding one day to a deferred event can land it on a holiday. I built an n8n workflow that checks business hours and holidays, then moves the event to the next valid business day at its original time.
 
@@ -294,7 +145,7 @@ Deferred events can be moved to a valid business day without losing their origin
 Search description: n8n business-hours scheduling that finds the next valid business day while preserving the event's original time.
 Logo references: n8n
 
-### Calendar Automation
+#### Calendar Automation
 2025
 Resolved missed invitations by automating calendar updates from a shared inbox.
 
@@ -324,7 +175,7 @@ Shared-inbox invitations are processed into calendar updates rather than requiri
 Search description: Microsoft 365 and Power Automate workflow that processes shared-inbox invitations into calendar updates.
 Logo references: powerautomate
 
-### Data Platform Architecture
+#### Data Platform Architecture
 2024–Present
 Designed lakehouse platforms and automated data lineage documentation for engineering teams.
 
@@ -355,7 +206,7 @@ The lakehouse architecture separates source ingestion, prepared data and consump
 Search description: Microsoft Fabric lakehouse architecture separating ingestion, prepared data and analytical consumption, with automated data lineage.
 Logo references: fabric
 
-### Pipeline Quality Checks
+#### Pipeline Quality Checks
 2024–Present
 Built reusable tests for micro-batch pipelines to catch missing or inconsistent data before reporting.
 
@@ -385,7 +236,7 @@ Reusable checks expose missing or inconsistent data before downstream reporting 
 Search description: Reusable micro-batch pipeline validation checks that surface missing or inconsistent data before downstream reporting.
 Logo references: fabric
 
-### API Data Integration
+#### API Data Integration
 2024–Present
 Combined data from several applications in a single lakehouse for analysis.
 
@@ -416,7 +267,7 @@ Application data is consolidated into a common lakehouse, allowing cross-system 
 Search description: REST API data integration consolidating application data into a Microsoft Fabric lakehouse for cross-system analysis.
 Logo references: fabric, fabriclakehouse
 
-### CRM Activity Reporting
+#### CRM Activity Reporting
 2024–Present
 Built a reporting dataset that brings together record changes and activity history.
 
@@ -445,7 +296,7 @@ Record-change information and activity history are available for analysis in a c
 Search description: Python-powered CRM activity reporting that combines record changes and activity history into one analytical dataset.
 Logo references: python, pandas
 
-### Operations Automation
+#### Operations Automation
 2024
 Replaced manual paperwork with a digital workflow for scheduling and invoicing.
 
@@ -473,7 +324,7 @@ Scheduling and invoicing steps moved from manual paperwork into a digital workfl
 Search description: Power Automate digital workflow supporting scheduling and invoicing without repeated manual paperwork.
 Logo references: powerautomate
 
-### AI-assisted Data Entry
+#### AI-assisted Data Entry
 2024
 Automated the extraction of key details from enquiries to populate CRM records.
 
@@ -501,7 +352,7 @@ Key details are extracted from enquiries and supplied as structured CRM fields, 
 
 Search description: AI-assisted data entry using natural language processing to extract enquiry details into structured CRM fields.
 
-### Enterprise Data Pipelines
+#### Enterprise Data Pipelines
 2020–2024
 Built and maintained pipelines that combine files and API data in a lakehouse.
 
@@ -531,7 +382,7 @@ Files and API data are brought into a common lakehouse through maintained pipeli
 Search description: Enterprise data pipelines using Azure Data Factory and Databricks to consolidate files and API data in a lakehouse.
 Logo references: azuredatafactory, databricks
 
-### Text Classification
+#### Text Classification
 2019–2020
 Built a pipeline that classifies short messages using machine learning.
 
@@ -560,7 +411,7 @@ Short messages can be processed into predicted categories by a machine-learning 
 Search description: Machine-learning text classification pipeline using Python and scikit-learn to categorize short messages.
 Logo references: sklearn, python
 
-### Equipment Automation
+#### Equipment Automation
 2018–2019
 Connected schedules to equipment controls through a mobile interface.
 
@@ -588,7 +439,7 @@ Equipment control can follow scheduled actions configured through the mobile int
 
 Search description: Scheduled equipment automation using a mobile interface, REST API and connected control mechanisms.
 
-### Sensor Data Analysis
+#### Sensor Data Analysis
 2017–2018
 Built a mobile tool that turns sensor readings into recommendations.
 
@@ -617,7 +468,7 @@ Captured sensor readings are converted into recommendations presented through th
 Search description: Arduino and Android sensor data analysis workflow that converts captured measurements into mobile recommendations.
 Logo references: arduino, android
 
-### Attendance Automation
+#### Attendance Automation
 2016–2017
 Automated attendance logging with connected devices and a mobile app.
 
@@ -645,6 +496,188 @@ Connected-device and mobile functionality automates attendance recording, provid
 
 Search description: Connected-device and Android attendance automation that captures attendance events digitally rather than relying on manual logging.
 Logo references: android
+
+### Personal Projects
+
+#### AI Workflow & Project Operations Hub
+Dec 2026–Present
+Built a local-first project dashboard using JavaScript, browser storage and a local SQLite service. Track task ownership, review decisions and checkpoints; test with fictional data.
+
+Technologies: JavaScript, Local Storage
+
+Case-study route: `work/ai-assisted-project-operations-dashboard/`
+
+**Problem statement**
+Managing several AI-assisted workstreams made it difficult to see what was blocked, who owned the next step, and what changed since the previous review.
+
+**Solution**
+Built an offline dashboard for task ownership, review decisions, and checkpoint history. A browser preview uses local storage; a separate local Python service persists revision snapshots in SQLite, validates inputs and rejects stale writes. JSON import and export support manual review continuity.
+
+**Architecture**
+1. Owner / reviewer (Record decisions and ownership)
+2. JavaScript dashboard (Attention queue, projects and checkpoints)
+3. Browser storage (Offline preview); Local Python API (Validate and reject stale saves)
+4. JSON import/export (Manual transfer); SQLite (Append revision history)
+
+Flow: The local-storage preview and local API are alternative storage modes. The dashboard can import/export JSON; the API writes revision snapshots to SQLite. No automatic approval or live provider ingestion.
+Scope: Personal local prototype with synthetic demonstration data; no hosted service, active provider ingestion or automated approval claim.
+
+**Results / Impact (Demonstrated capability)**
+The local dashboard makes blocked tasks, owners, approvals and checkpoint history visible together. JSON import/export and SQLite revision snapshots let reviews resume with a traceable record of changes; stale updates are rejected by the local service.
+
+Search description: AI Workflow & Project Operations Hub: local-first project ownership, review decisions, SQLite history and synthetic-data prototype.
+Logo references: javascript, python, sqlite
+
+#### AI Development Automation
+Dec 2026–Present
+Designed scheduled and on-demand engineering workflows that inspect project state, avoid overlapping work, test scoped changes and route release decisions to the owner.
+
+Technologies: AI-assisted Engineering, Automation
+
+Case-study route: `work/schedule-automation/`
+
+**Problem statement**
+Long-running engineering projects can stall between sessions, duplicate work, or introduce changes before they are tested.
+
+**Solution**
+Established scheduled AI-assisted development and review runs that inspect repository state, avoid conflicting active work and choose the highest-priority unblocked task. Scoped changes are tested and documented before independent review or an owner decision.
+
+**Architecture**
+1. Scheduled trigger (Review or development cadence)
+2. Preflight (Inspect current work and conflicts)
+3. GitHub backlog (Choose permitted next task)
+4. Scoped change (Isolated AI-assisted work)
+5. Quality gates (Functional and performance checks)
+6. Review / checkpoint (Record decision and evidence)
+
+Flow: An occupied or blocked lane defers. A failed check returns to correction; review outcomes inform the next scheduled run.
+Scope: Personal engineering workflow used for the owner’s projects. Cadence and configuration are omitted; successful releases are not automatic.
+
+**Results / Impact (Demonstrated capability)**
+Scheduled development and review runs sustain work between sessions while avoiding overlapping active tasks. Changes are tested and documented before independent review; failed checks return to correction rather than being released automatically.
+
+Search description: Personal AI development automation for scoped repository work, non-overlapping assignments, independent tests and approval checkpoints.
+Logo references: github
+
+#### Hachenverse — Action RPG
+Dec 2026–Present
+An original eco-futurist, top-down single-player RPG prototype in Godot. Playable exploration, weapon-specific combat, equipment, companions, optional quests and versioned saves.
+
+Technologies: Godot, Game Development
+
+Case-study route: `work/game-prototyping/`
+
+**Problem statement**
+A flexible real-time RPG needs gameplay, world presentation and save compatibility to evolve together without sacrificing playability or responsiveness.
+
+**Solution**
+Built a playable top-down single-player prototype in Godot, with exploration, weapon-specific combat, enemy reactions, flexible equipment and optional quests. Modular gameplay state, versioned saves and regression and performance checks help protect progress through updates.
+
+**Architecture**
+1. Player input (Movement, targeting, controls)
+2. Godot world (Terrain, encounters and interaction)
+3. Combat & progression (Skills, equipment, quests)
+4. Presentation (Animation, effects and HUD); Character state (Inventory, progress, quests)
+5. Versioned save (Local persistence and migration)
+
+Flow: World interactions update gameplay state and presentation. Character state loads and saves local progress; changes are tested in isolated builds.
+Scope: Personal playable developer preview, not a finished game; multiplayer and native GPU performance are not verified.
+
+**Results / Impact (Demonstrated capability)**
+The development build supports playable exploration, real-time combat, equipment choices and optional quests. Versioned saves and regression checks support incremental updates without treating unverified performance or platform readiness as a release result.
+
+Search description: Hachenverse original eco-futurist single-player action RPG prototype in Godot, with playable exploration, combat, gear and versioned saves.
+Logo references: godot
+
+#### Vitala — Personal Health OS
+Dec 2026–Present
+A local-first health information prototype with a dashboard for upcoming screenings and next-dose dates, built and tested using synthetic records only.
+
+Technologies: Rust, Data Modelling
+
+Case-study route: `work/health-record-dashboard/`
+
+**Problem statement**
+Screening dates and vaccination reminders are difficult to track when the supporting schedules and completed records are separate.
+
+**Solution**
+Implemented a private local overview that derives screening due dates from owner-configured intervals and saved completion records, including linked history and laboratory records. The overview combines due dates with recorded next-dose dates and recalculates when records change.
+
+**Architecture**
+1. Owner-entered records (Schedules, completion and dose dates)
+2. Form validation (Validate inputs and links)
+3. PostgreSQL (Schedules and record history)
+4. Rust calculation (Derive next due dates); Recorded next doses (Read recorded dates)
+5. Overview dashboard (Overdue and upcoming items)
+
+Flow: The calculation reads stored schedule and history; recorded next-dose dates feed the overview independently.
+Scope: Personal local prototype using synthetic health records only. No real health information, diagnosis, medical recommendations or hosted service claim.
+
+**Results / Impact (Demonstrated capability)**
+Screening due dates and recorded next-dose dates appear together and recalculate from saved history as records change. The overview makes it easier to identify upcoming reminders without searching each underlying record.
+
+Search description: Vitala personal health information prototype with synthetic screening and next-dose reminder records, local data modelling and dashboard.
+Logo references: postgresql, rust
+
+#### Horizon — Personal Travel OS
+Dec 2026–Present
+A private, local-first travel planning and journaling prototype. GPX import detects duplicate tracks and selective export protects unrelated journal entries.
+
+Technologies: Rust, GPX
+
+Case-study route: `work/travel-track-import-export/`
+
+**Problem statement**
+Repeat GPS uploads can duplicate a journal, while exporting the whole journal risks sharing more location information than intended.
+
+**Solution**
+Built GPX import and selective route export in a private local application. Import validates coordinates and timestamps, hashes content to detect duplicates, and applies privacy-zone rules before saving observations. Export rechecks access and redacts restricted points from a selected route.
+
+**Architecture**
+1. GPX upload (Track segments and timestamps)
+2. Rust parser (Validate coordinates and times)
+3. Content hash (Detect repeat uploads)
+4. Privacy filter (Suppress restricted locations)
+5. PostgreSQL spatial data (Store observations and route gaps)
+6. Single-track export (Recheck access and redact GPX)
+
+Flow: Duplicate uploads return the existing result without storing another track. Export reads only the selected track and applies export privacy rules.
+Scope: Personal local prototype; illustrative route processing with no real destinations, travel history, account details or hosted-service claim.
+
+**Results / Impact (Demonstrated capability)**
+Repeat GPX imports are detected without creating another stored track. Selected-route export with access and privacy checks avoids requiring the owner to share the entire journal.
+
+Search description: Horizon personal travel OS prototype with local GPX import, duplicate detection and selected-route export without exposing travel history.
+Logo references: rust, postgresql
+
+#### My Schedule — Personal Timebox
+Dec 2026–Present
+A local browser planner built from reusable daily templates, with calendar reminders and a data-driven timeline. Public examples omit real schedules and account identifiers.
+
+Technologies: JavaScript, Calendar Automation
+
+Case-study route: `work/my-schedule/`
+
+**Problem statement**
+Maintaining a consistent daily routine across computers can create duplicated calendars and repetitive edits to a day’s plan.
+
+**Solution**
+Built a data-driven, local browser schedule with reusable weekday templates and individual day views. A shared rendering layer keeps display logic separate from schedule data, while calendar reminders support the planning workflow.
+
+**Architecture**
+1. Routine template (Reusable time-block structure)
+2. Daily planner (Create a specific day view)
+3. JavaScript rendering (Browser-based timeline)
+4. Calendar reminders (Complement the schedule)
+
+Flow: A reusable template produces daily planning views; the browser presents the selected day. Calendar reminders complement the planner.
+Scope: Personal productivity project with generic example schedule information; account identities, live calendar identifiers, actual routines, reminder times and access configuration are not published.
+
+**Results / Impact (Demonstrated capability)**
+Separating reusable schedule data from the day view simplifies routine changes and avoids rebuilding the rendering logic for each day. The calendar supplies reminders without exposing the owner’s actual schedule in this public case study.
+
+Search description: My Schedule local personal timebox planner with reusable daily templates, browser timeline and calendar reminders; privacy-safe reference.
+Logo references: javascript
 
 ## AI Delivery Workflow
 - 01 · InputHuman directionGoals, scope & constraints
@@ -808,7 +841,7 @@ Feel free to reach out — whether it's about a project, a question, or just to 
 - Interactive resource estimates model compute and storage units, not measured client consumption or monetary charges.
 
 ## Presentation rules
-- Work Log: six entries per page; every entry has a unique case study with Problem, Solution, Architecture and Results / Impact.
+- Work Log: separate Professional Work and Personal Projects views with six entries per page; professional work is default. Personal product names are acknowledged, private repository details are not. Every entry has a unique case study with Problem, Solution, Architecture and Results / Impact.
 - Skills and credentials: three representative entries per group, expand to read every remaining entry.
 - Use verified brand assets for confirmed technologies and credential providers; use neutral symbols for unverified/generic components. Preserve sources in ICON_CREDITS.md and icon JSON files.
 - Keep the hero and background concise; prioritize actual current data engineering, AI orchestration and delivery experience.

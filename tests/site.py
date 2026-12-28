@@ -1,5 +1,6 @@
 """Exercise the static homepage through a loopback server."""
 import os
+import json
 import re
 import sys
 from pathlib import Path
@@ -57,6 +58,7 @@ if '--static-only' in sys.argv:
 
 from playwright.sync_api import sync_playwright
 
+CASES=json.loads(Path(__file__).resolve().parent.parent.joinpath("case-data.json").read_text())
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
@@ -87,9 +89,9 @@ def check(page):
     titles = page.locator('#projects .project-title').all_text_contents()
     periods = page.locator('#projects .project-period').all_text_contents()
     assert periods == (
-        ['Dec 2026–Present'] * 5 + ['2025–Dec 2026', '2025', '2025']
+        ['2025–Dec 2026', '2025', '2025']
         + ['2024–Present'] * 4 + ['2024', '2024', '2020–2024', '2019–2020',
-                                  '2018–2019', '2017–2018', '2016–2017']
+                                  '2018–2019', '2017–2018', '2016–2017'] + ['Dec 2026–Present'] * 6
     )
     assert page.locator('.project-card:visible').evaluate_all("""cards => cards.every(card => {
         const date = card.querySelector('.project-period').getBoundingClientRect()
@@ -99,18 +101,19 @@ def check(page):
             date.right <= box.right && (date.top >= title.bottom || date.left >= title.right)
     })""")
     links = page.locator('#projects .project-detail')
-    assert links.count() == 19
-    assert len(set(links.evaluate_all("els => els.map(e => e.getAttribute('href'))"))) == 19
+    assert links.count() == len(CASES)==20
+    assert len(set(links.evaluate_all("els => els.map(e => e.getAttribute('href'))"))) == len(CASES)
     assert not page.locator('#projects a:not(.project-detail), #projects [src]').count()
     skills = page.locator('#skills .skill-item').all_text_contents()
-    assert titles[:3] == ['AI-Assisted Project Operations Dashboard', 'Schedule Automation', 'Game Prototyping']
-    assert len(titles) == len(set(titles)) == 19
+    assert titles==[a['title'] for a in CASES]
+    assert len(titles) == len(set(titles)) == 20
     for title, detail in [
-        ('AI-Assisted Project Operations Dashboard', 'save checkpoints locally'),
-        ('Schedule Automation', '30 minutes'),
-        ('Game Prototyping', 'versioned saves'),
-        ('Health Record Dashboard', 'upcoming screenings'),
-        ('Travel Track Import & Export', 'repeat GPX uploads'),
+        ('AI Workflow & Project Operations Hub', 'fictional data'),
+        ('AI Development Automation', 'overlapping work'),
+        ('Hachenverse — Action RPG', 'versioned saves'),
+        ('Vitala — Personal Health OS', 'synthetic records'),
+        ('Horizon — Personal Travel OS', 'GPX import'),
+        ('My Schedule — Personal Timebox', 'calendar reminders'),
         ('Business Hours Scheduling', 'original time'),
     ]:
         card = page.locator('.project-card').filter(has_text=title)
@@ -177,21 +180,27 @@ with ThreadingHTTPServer(('127.0.0.1', 0), SimpleHTTPRequestHandler) as server, 
                         el.getBoundingClientRect().top >= -2 && !el.querySelector('.reveal:not(.visible)')
                 }""", arg=section, timeout=5000)
                 if section == 'projects':
-                    backwards = False
+                    page.locator('[data-work-filter=professional]').click()
                     buttons = page.locator('#work-pages button')
-                    for number in [1, 2, 3, 4, 3, 2, 1]:
+                    professional=page.locator('[data-work-group=professional] .project-title').all_text_contents()
+                    for number in [1, 2, 3]:
                         assert buttons.first.is_disabled() == (number == 1)
-                        assert buttons.last.is_disabled() == (number == 4)
-                        assert page.locator('#work-pages span').inner_text() == f'Page {number} of 4'
-                        visible = page.locator('.project-card:visible .project-title')
-                        assert visible.all_text_contents() == page.locator('.project-title').all_text_contents()[(number-1)*6:number*6]
+                        assert buttons.last.is_disabled() == (number == 3)
+                        assert page.locator('#work-pages span').inner_text() == f'Page {number} of 3'
+                        assert page.locator('.project-card:visible .project-title').all_text_contents()==professional[(number-1)*6:number*6]
                         check(page)
-                        if number == 4:
-                            backwards = True
-                        if number == 1 and backwards:
+                        if number==3:
+                            buttons.first.press('Enter')
+                            assert page.locator('#work-pages span').inner_text()=='Page 2 of 3'
                             break
-                        (buttons.first if backwards else buttons.last).press('Enter')
+                        buttons.last.press('Enter')
                         assert page.locator('#work-title:focus').count()
+                    page.locator('[data-work-filter=personal]').click()
+                    assert page.locator('.project-card:visible').count()==6
+                    assert page.locator('.project-card[data-work-group=personal]:visible').count()==6
+                    assert page.locator('#work-pages').is_hidden()
+                    page.locator('[data-work-filter=professional]').click()
+                    assert page.locator('#work-pages span').inner_text()=='Page 1 of 3'
             check(page)
             check_compact(page)
             if os.getenv("AXE_JS"):
@@ -201,15 +210,6 @@ with ThreadingHTTPServer(('127.0.0.1', 0), SimpleHTTPRequestHandler) as server, 
                 assert not issues, issues
             print(width, theme, 'passed')
             page.locator('#themeToggle').press('Enter')
-        page.evaluate("showWorkPage(4)")
-        for size in [7, 6, 0]:
-            page.evaluate("""size => {
-                grid.replaceChildren(...Array.from(grid.children).slice(0, size))
-                showWorkPage()
-            }""", size)
-            assert page.locator("#work-pages").is_hidden() == (size <= 6)
-            assert page.locator(".project-card:visible").count() == min(size, 6)
-            assert page.locator("#work-pages button").first.is_disabled()
         # Verify each separate case study by its real deep link; diagrams and text must load.
         page.goto(f'http://127.0.0.1:{server.server_port}/')
         hrefs = page.locator('.project-detail').evaluate_all("els => els.map(e=>e.href)")
@@ -228,13 +228,15 @@ with ThreadingHTTPServer(('127.0.0.1', 0), SimpleHTTPRequestHandler) as server, 
             assert page.locator('#diagram image').count() >= page.locator('#diagram .node').count()
             assert page.locator('.mobile-node:visible').count() >= 3 if width <= 600 else page.locator('#diagram').is_visible()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-            assert page.locator('#back').get_attribute('href') == f'../../index.html?workPage={index//6+1}#projects'
+            category=CASES[index]['category']; group_index=sum(x['category']==category for x in CASES[:index])
+            assert page.locator('#back').get_attribute('href') == f'../../index.html?workGroup={category}&workPage={group_index//6+1}#projects'
         page.locator('#back').click()
-        page.wait_for_url('**/index.html?workPage=4#projects')
-        assert page.locator('#work-pages span').inner_text() == 'Page 4 of 4'
+        page.wait_for_url('**/index.html?workGroup=personal&workPage=1#projects')
+        assert page.locator('[data-work-filter=personal]').get_attribute('aria-pressed')=='true'
+        assert page.locator('.project-card[data-work-group=personal]:visible').count()==6
         page.goto(f'http://127.0.0.1:{server.server_port}/case-study.html?work=unknown')
         page.wait_for_function("document.querySelector('h1').textContent === 'Case study not found'")
-        assert page.locator('main ul a').count() == 19
+        assert page.locator('main ul a').count() == 20
         for href in hrefs:
             slug=href.rstrip('/').rsplit('/',1)[-1]
             page.goto(f'http://127.0.0.1:{server.server_port}/case-study.html?work={slug}')
@@ -249,7 +251,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), SimpleHTTPRequestHandler) as server, 
             assert no_js.locator('.fallback-stage:visible').count() >= 3
             assert not no_js.locator('#theme').is_visible()
         no_js.close()
-        print(width, 'all 19 case-study links and back navigation passed')
+        print(width, 'all 20 case-study links and back navigation passed')
         page.close()
     browser.close()
     server.shutdown()

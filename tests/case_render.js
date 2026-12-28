@@ -23,5 +23,5 @@ class Element {
    for(const key of Object.values(item.icons||{}).flat()) assert(svgs.some(e=>e.attrs.href===assets[key].data));
    assert.equal(elements.get('mobile-flow').children.length,item.stages.length*2-1);
  }
- console.log('All 19 shared diagram-rendering paths passed simulated DOM test');
+ console.log('All '+data.length+' shared diagram-rendering paths passed simulated DOM test');
 })().catch(error=>{console.error(error);process.exitCode=1});

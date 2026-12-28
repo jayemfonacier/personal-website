@@ -38,7 +38,7 @@ def compose():
     p=Parser();p.feed((ROOT/'index.html').read_text());doc=p.root
     cases=json.loads((ROOT/'case-data.json').read_text());logos=json.loads((ROOT/'case-icons.json').read_text())
     certlogos=json.loads((ROOT/'cert-icons.json').read_text())
-    lines=['# Portfolio content inventory','','This is the complete Markdown content contract for the public portfolio. Keep it in sync with the homepage and case-study records before layout or content changes. Project identities are anonymized. Evidence, private client names, internal repository mappings and private configuration do not belong in public files.','','## Profile']
+    lines=['# Portfolio content inventory','','This is the complete Markdown content contract for the public portfolio. Keep it in sync with the homepage and case-study records before layout or content changes. Professional and earlier work remains anonymized. Verified personal product names may be public; private repository identifiers, code, personal records, actual travel/schedules, credentials and deployment configuration must never appear in public files.','','## Profile']
     hero=doc.id('hero')
     lines.extend([hero.one('hero-name'),'',hero.one('hero-eyebrow'),'',hero.one('hero-headline'),'','### Current focus'])
     for n in hero.cls('hero-capabilities')[0].children:
@@ -58,10 +58,15 @@ def compose():
         else:lines+=['- '+li.text() for li in n.walk() if li.tag=='li']
     lines+=['','## Work Log and case studies']
     cards=doc.cls('project-card')
-    assert len(cards)==len(cases)==19
+    assert len(cards)==len(cases)>=20
+    last_category=None
     for card,case in zip(cards,cases):
         assert card.one('project-title')==case['title']
-        lines+=['','### '+case['title'],card.one('project-period'),card.one('project-desc'),'','Technologies: '+', '.join(n.text() for n in card.cls('tag')),'','Case-study route: `work/'+case['slug']+'/`','','**Problem statement**',case['problem'],'','**Solution**',case['solution'],'','**Architecture**']
+        assert card.attrs.get('data-work-group')==case['category']
+        if case['category']!=last_category:
+            lines+=['','### '+('Personal Projects' if case['category']=='personal' else 'Professional and earlier work')]
+            last_category=case['category']
+        lines+=['','#### '+case['title'],card.one('project-period'),card.one('project-desc'),'','Technologies: '+', '.join(n.text() for n in card.cls('tag')),'','Case-study route: `work/'+case['slug']+'/`','','**Problem statement**',case['problem'],'','**Solution**',case['solution'],'','**Architecture**']
         for i,stage in enumerate(case['stages'],1):
             lines.append(f'{i}. '+'; '.join(f'{label} ({detail})' for label,detail in stage))
         lines+=['','Flow: '+case['flow'],'Scope: '+case['scope'],'','**Results / Impact ('+case['impact_label']+')**',case['impact'],'','Search description: '+case['description']]
@@ -86,7 +91,7 @@ def compose():
     lines+=['','## Public contact information','',doc.one('contact-intro')]
     for a in doc.cls('contact-btn'):lines.append('- '+a.text()+' ('+a.attrs['href']+')')
     lines+=['','## Architecture Lab','- Educational reference designs for Databricks, Microsoft Fabric and Snowflake. See [LAB_CONTENT.md](LAB_CONTENT.md) and lab-data.json for the complete design inventory.','- Interactive resource estimates model compute and storage units, not measured client consumption or monetary charges.']
-    lines+=['','## Presentation rules','- Work Log: six entries per page; every entry has a unique case study with Problem, Solution, Architecture and Results / Impact.','- Skills and credentials: three representative entries per group, expand to read every remaining entry.','- Use verified brand assets for confirmed technologies and credential providers; use neutral symbols for unverified/generic components. Preserve sources in ICON_CREDITS.md and icon JSON files.','- Keep the hero and background concise; prioritize actual current data engineering, AI orchestration and delivery experience.','- No private client association or unverified metrics. Preserve verified dates and issue/expiry details.']
+    lines+=['','## Presentation rules','- Work Log: separate Professional Work and Personal Projects views with six entries per page; professional work is default. Personal product names are acknowledged, private repository details are not. Every entry has a unique case study with Problem, Solution, Architecture and Results / Impact.','- Skills and credentials: three representative entries per group, expand to read every remaining entry.','- Use verified brand assets for confirmed technologies and credential providers; use neutral symbols for unverified/generic components. Preserve sources in ICON_CREDITS.md and icon JSON files.','- Keep the hero and background concise; prioritize actual current data engineering, AI orchestration and delivery experience.','- No private client association or unverified metrics. Preserve verified dates and issue/expiry details.']
     lines+=['','## Website privacy and analytics','- Optional Google Analytics 4 Standard, disabled by default unless visitors consent.','- No advertising personalization, optional account sharing, or enhanced measurement.','- Private reports, canonical page paths and sanitized referrals.','- One compact Privacy & analytics control; visitor preferences and privacy notice: /privacy/.']
     return '\n'.join(lines)+'\n'
 if __name__=='__main__':

@@ -8,9 +8,10 @@ from xml.etree import ElementTree
 ROOT=Path(__file__).resolve().parents[1]
 class Cards(HTMLParser):
     def __init__(self):
-        super().__init__();self.titles=[];self.links=[];self.pending=False
+        super().__init__();self.titles=[];self.links=[];self.pending=False;self.groups=[]
     def handle_starttag(self,tag,attrs):
         d=dict(attrs)
+        if tag=='div' and d.get('class')=='project-card':self.groups.append(d.get('data-work-group'))
         if tag=='div' and d.get('class')=='project-title':self.pending=True
         if tag=='a' and d.get('class')=='project-detail':self.links.append(d['href'])
     def handle_data(self,data):
@@ -18,7 +19,9 @@ class Cards(HTMLParser):
 p=Cards();p.feed((ROOT/'index.html').read_text())
 d=json.loads((ROOT/'case-data.json').read_text())
 assets=json.loads((ROOT/'case-icons.json').read_text())
-assert len(d)==len(p.links)==len(p.titles)==19
+assert len(d)==len(p.links)==len(p.titles)==20
+assert p.groups==[x['category'] for x in d]
+assert p.groups.count('professional')==14 and p.groups.count('personal')==6
 assert p.titles==[x['title'] for x in d]
 for item,link in zip(d,p.links):
     url=urlparse(link);assert not url.netloc and url.path=='work/'+item['slug']+'/' and not url.query
@@ -34,6 +37,7 @@ for item,link in zip(d,p.links):
     assert 'id="content" hidden' not in html
     assert f'<link rel="canonical" href="https://jmfonacier.dev/{url.path}">' in html
     assert f'<meta property="og:url" content="https://jmfonacier.dev/{url.path}">' in html
+    assert ('workGroup='+item['category']+'&amp;workPage=') in html
     assert all(f'id="{k}"' in html for k in ('problem','solution','flow','scope','impact','impact-label','case-model'))
     from html import escape
     for k in ('problem','solution','flow','scope','impact','impact_label','description'):
@@ -41,8 +45,8 @@ for item,link in zip(d,p.links):
     for stage in item['stages']:
         for title,detail in stage:
             assert escape(title,quote=True) in html and escape(detail,quote=True) in html
-assert len(set(p.links))==len({x['slug'] for x in d})==19
-print('19 navigation targets, titles, diagrams, graph nodes and scope statements verified')
+assert len(set(p.links))==len({x['slug'] for x in d})==20
+print('20 navigation targets, titles, diagrams, graph nodes and scope statements verified')
 
 ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
 locs=[n.text for n in ElementTree.parse(ROOT/'sitemap.xml').findall('s:url/s:loc',ns)]

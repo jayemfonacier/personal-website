@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://jmfonacier.dev/</loc></url>
-  <url><loc>https://jmfonacier.dev/work/ai-assisted-project-operations-dashboard/</loc></url>
-  <url><loc>https://jmfonacier.dev/work/schedule-automation/</loc></url>
-  <url><loc>https://jmfonacier.dev/work/game-prototyping/</loc></url>
-  <url><loc>https://jmfonacier.dev/work/health-record-dashboard/</loc></url>
-  <url><loc>https://jmfonacier.dev/work/travel-track-import-export/</loc></url>
   <url><loc>https://jmfonacier.dev/work/marketing-automation-crm-integration/</loc></url>
   <url><loc>https://jmfonacier.dev/work/business-hours-scheduling/</loc></url>
   <url><loc>https://jmfonacier.dev/work/calendar-automation/</loc></url>
@@ -20,6 +15,12 @@
   <url><loc>https://jmfonacier.dev/work/equipment-automation/</loc></url>
   <url><loc>https://jmfonacier.dev/work/sensor-data-analysis/</loc></url>
   <url><loc>https://jmfonacier.dev/work/attendance-automation/</loc></url>
+  <url><loc>https://jmfonacier.dev/work/ai-assisted-project-operations-dashboard/</loc></url>
+  <url><loc>https://jmfonacier.dev/work/schedule-automation/</loc></url>
+  <url><loc>https://jmfonacier.dev/work/game-prototyping/</loc></url>
+  <url><loc>https://jmfonacier.dev/work/health-record-dashboard/</loc></url>
+  <url><loc>https://jmfonacier.dev/work/travel-track-import-export/</loc></url>
+  <url><loc>https://jmfonacier.dev/work/my-schedule/</loc></url>
   <url><loc>https://jmfonacier.dev/architecture-lab/</loc></url>
   <url><loc>https://jmfonacier.dev/architecture-lab/databricks-adf-batch-foundation/</loc></url>
   <url><loc>https://jmfonacier.dev/architecture-lab/databricks-incremental-watermark/</loc></url>

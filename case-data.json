@@ -1,379 +1,5 @@
 [
   {
-    "slug": "ai-assisted-project-operations-dashboard",
-    "title": "AI-Assisted Project Operations Dashboard",
-    "problem": "Managing several AI-assisted workstreams made it difficult to see what was blocked, who owned the next step, and what changed since the previous review.",
-    "solution": "Built an offline dashboard for task ownership, review decisions, and checkpoint history. A browser preview uses local storage; a separate local Python service persists revision snapshots in SQLite, validates inputs and rejects stale writes. JSON import and export support manual review continuity.",
-    "stages": [
-      [
-        [
-          "Owner / reviewer",
-          "Record decisions and ownership"
-        ]
-      ],
-      [
-        [
-          "JavaScript dashboard",
-          "Attention queue, projects and checkpoints"
-        ]
-      ],
-      [
-        [
-          "Browser storage",
-          "Offline preview"
-        ],
-        [
-          "Local Python API",
-          "Validate and reject stale saves"
-        ]
-      ],
-      [
-        [
-          "JSON import/export",
-          "Manual transfer"
-        ],
-        [
-          "SQLite",
-          "Append revision history"
-        ]
-      ]
-    ],
-    "flow": "The local-storage preview and local API are alternative storage modes. The dashboard can import/export JSON; the API writes revision snapshots to SQLite. No automatic approval or live provider ingestion.",
-    "scope": "Repository-backed local prototype; no claim of a hosted production service.",
-    "edges": [
-      [
-        "0:0",
-        "1:0"
-      ],
-      [
-        "1:0",
-        "2:0"
-      ],
-      [
-        "1:0",
-        "2:1"
-      ],
-      [
-        "1:0",
-        "3:0"
-      ],
-      [
-        "2:1",
-        "3:1"
-      ]
-    ],
-    "icons": {
-      "1:0": [
-        "javascript"
-      ],
-      "2:1": [
-        "python"
-      ],
-      "3:1": [
-        "sqlite"
-      ]
-    },
-    "impact_label": "Demonstrated capability",
-    "impact": "The local dashboard makes blocked tasks, owners, approvals and checkpoint history visible together. JSON import/export and SQLite revision snapshots let reviews resume with a traceable record of changes; stale updates are rejected by the local service.",
-    "description": "Offline AI-assisted project operations dashboard with task ownership, review checkpoints, local storage and SQLite revision history."
-  },
-  {
-    "slug": "schedule-automation",
-    "title": "Schedule Automation",
-    "problem": "Long-running engineering projects can stall between sessions, duplicate work, or introduce changes before they are tested.",
-    "solution": "Established scheduled AI-assisted development and review runs that inspect repository state, avoid conflicting active work and choose the highest-priority unblocked task. Scoped changes are tested and documented before independent review or an owner decision.",
-    "stages": [
-      [
-        [
-          "Scheduled trigger",
-          "Review or development cadence"
-        ]
-      ],
-      [
-        [
-          "Preflight",
-          "Inspect current work and conflicts"
-        ]
-      ],
-      [
-        [
-          "GitHub backlog",
-          "Choose permitted next task"
-        ]
-      ],
-      [
-        [
-          "Scoped change",
-          "Isolated AI-assisted work"
-        ]
-      ],
-      [
-        [
-          "Quality gates",
-          "Functional and performance checks"
-        ]
-      ],
-      [
-        [
-          "Review / checkpoint",
-          "Record decision and evidence"
-        ]
-      ]
-    ],
-    "flow": "An occupied or blocked lane defers. A failed check returns to correction; review outcomes inform the next scheduled run.",
-    "scope": "Implemented workflow; scheduling cadence can vary and successful releases are not automatic.",
-    "edges": [
-      [
-        "0:0",
-        "1:0"
-      ],
-      [
-        "1:0",
-        "2:0"
-      ],
-      [
-        "2:0",
-        "3:0"
-      ],
-      [
-        "3:0",
-        "4:0"
-      ],
-      [
-        "4:0",
-        "5:0"
-      ],
-      [
-        "4:0",
-        "3:0"
-      ],
-      [
-        "5:0",
-        "1:0"
-      ]
-    ],
-    "icons": {
-      "2:0": [
-        "github"
-      ]
-    },
-    "impact_label": "Demonstrated capability",
-    "impact": "Scheduled development and review runs sustain work between sessions while avoiding overlapping active tasks. Changes are tested and documented before independent review; failed checks return to correction rather than being released automatically.",
-    "description": "Scheduled AI-assisted engineering and review workflow with backlog selection, isolated changes, quality gates and independent review."
-  },
-  {
-    "slug": "game-prototyping",
-    "title": "Game Prototyping",
-    "problem": "A flexible real-time RPG needs gameplay, world presentation and save compatibility to evolve together without sacrificing playability or responsiveness.",
-    "solution": "Built a playable top-down single-player prototype in Godot, with exploration, weapon-specific combat, enemy reactions, flexible equipment and optional quests. Modular gameplay state, versioned saves and regression and performance checks help protect progress through updates.",
-    "stages": [
-      [
-        [
-          "Player input",
-          "Movement, targeting, controls"
-        ]
-      ],
-      [
-        [
-          "Godot world",
-          "Terrain, encounters and interaction"
-        ]
-      ],
-      [
-        [
-          "Combat & progression",
-          "Skills, equipment, quests"
-        ]
-      ],
-      [
-        [
-          "Presentation",
-          "Animation, effects and HUD"
-        ],
-        [
-          "Character state",
-          "Inventory, progress, quests"
-        ]
-      ],
-      [
-        [
-          "Versioned save",
-          "Local persistence and migration"
-        ]
-      ]
-    ],
-    "flow": "World interactions update gameplay state and presentation. Character state loads and saves local progress; changes are tested in isolated builds.",
-    "scope": "Playable development prototype; no finished-game, multiplayer or native GPU-performance claim.",
-    "edges": [
-      [
-        "0:0",
-        "1:0"
-      ],
-      [
-        "1:0",
-        "2:0"
-      ],
-      [
-        "2:0",
-        "3:0"
-      ],
-      [
-        "2:0",
-        "3:1"
-      ],
-      [
-        "3:1",
-        "4:0"
-      ]
-    ],
-    "icons": {
-      "1:0": [
-        "godot"
-      ]
-    },
-    "impact_label": "Demonstrated capability",
-    "impact": "The development build supports playable exploration, real-time combat, equipment choices and optional quests. Versioned saves and regression checks support incremental updates without treating unverified performance or platform readiness as a release result.",
-    "description": "Playable Godot RPG prototype with exploration, combat, flexible equipment, optional quests and versioned character saves."
-  },
-  {
-    "slug": "health-record-dashboard",
-    "title": "Health Record Dashboard",
-    "problem": "Screening dates and vaccination reminders are difficult to track when the supporting schedules and completed records are separate.",
-    "solution": "Implemented a private local overview that derives screening due dates from owner-configured intervals and saved completion records, including linked history and laboratory records. The overview combines due dates with recorded next-dose dates and recalculates when records change.",
-    "stages": [
-      [
-        [
-          "Owner-entered records",
-          "Schedules, completion and dose dates"
-        ]
-      ],
-      [
-        [
-          "Form validation",
-          "Validate inputs and links"
-        ]
-      ],
-      [
-        [
-          "PostgreSQL",
-          "Schedules and record history"
-        ]
-      ],
-      [
-        [
-          "Rust calculation",
-          "Derive next due dates"
-        ],
-        [
-          "Recorded next doses",
-          "Read recorded dates"
-        ]
-      ],
-      [
-        [
-          "Overview dashboard",
-          "Overdue and upcoming items"
-        ]
-      ]
-    ],
-    "flow": "The calculation reads stored schedule and history; recorded next-dose dates feed the overview independently.",
-    "scope": "Repository-backed local development; informational reminders only, not clinical recommendations or diagnosis.",
-    "edges": [
-      [
-        "0:0",
-        "1:0"
-      ],
-      [
-        "1:0",
-        "2:0"
-      ],
-      [
-        "2:0",
-        "3:0"
-      ],
-      [
-        "2:0",
-        "3:1"
-      ],
-      [
-        "3:0",
-        "4:0"
-      ],
-      [
-        "3:1",
-        "4:0"
-      ]
-    ],
-    "icons": {
-      "2:0": [
-        "postgresql"
-      ],
-      "3:0": [
-        "rust"
-      ]
-    },
-    "impact_label": "Demonstrated capability",
-    "impact": "Screening due dates and recorded next-dose dates appear together and recalculate from saved history as records change. The overview makes it easier to identify upcoming reminders without searching each underlying record.",
-    "description": "Private health dashboard that derives screening due dates from stored history and displays recorded next-dose reminders."
-  },
-  {
-    "slug": "travel-track-import-export",
-    "title": "Travel Track Import & Export",
-    "problem": "Repeat GPS uploads can duplicate a journal, while exporting the whole journal risks sharing more location information than intended.",
-    "solution": "Built GPX import and selective route export in a private local application. Import validates coordinates and timestamps, hashes content to detect duplicates, and applies privacy-zone rules before saving observations. Export rechecks access and redacts restricted points from a selected route.",
-    "stages": [
-      [
-        [
-          "GPX upload",
-          "Track segments and timestamps"
-        ]
-      ],
-      [
-        [
-          "Rust parser",
-          "Validate coordinates and times"
-        ]
-      ],
-      [
-        [
-          "Content hash",
-          "Detect repeat uploads"
-        ]
-      ],
-      [
-        [
-          "Privacy filter",
-          "Suppress restricted locations"
-        ]
-      ],
-      [
-        [
-          "PostgreSQL spatial data",
-          "Store observations and route gaps"
-        ]
-      ],
-      [
-        [
-          "Single-track export",
-          "Recheck access and redact GPX"
-        ]
-      ]
-    ],
-    "flow": "Duplicate uploads return the existing result without storing another track. Export reads only the selected track and applies export privacy rules.",
-    "scope": "Repository-backed local import/export; no live deployment or automatic background GPS claim.",
-    "icons": {
-      "1:0": [
-        "rust"
-      ],
-      "4:0": [
-        "postgresql"
-      ]
-    },
-    "impact_label": "Demonstrated capability",
-    "impact": "Repeat GPX imports are detected without creating another stored track. Selected-route export with access and privacy checks avoids requiring the owner to share the entire journal.",
-    "description": "Private GPX track import and export with duplicate detection, spatial records, privacy filters and selected-route access checks."
-  },
-  {
     "slug": "marketing-automation-crm-integration",
     "title": "Marketing Automation & CRM Integration",
     "problem": "Manual file handling and disconnected CRM records created repeated operational work and fragmented reporting.",
@@ -458,7 +84,8 @@
     },
     "impact_label": "Qualitative outcome",
     "impact": "Routine file handling moved into an automated workflow, and CRM information became available for reporting and supported record updates through the connected data platform.",
-    "description": "Marketing automation and CRM integration connecting file handling, Microsoft Fabric reporting and supported record updates."
+    "description": "Marketing automation and CRM integration connecting file handling, Microsoft Fabric reporting and supported record updates.",
+    "category": "professional"
   },
   {
     "slug": "business-hours-scheduling",
@@ -534,7 +161,8 @@
     },
     "impact_label": "Qualitative outcome",
     "impact": "Deferred events can be moved to a valid business day without losing their original time of day, avoiding invalid weekend or holiday scheduling.",
-    "description": "n8n business-hours scheduling that finds the next valid business day while preserving the event's original time."
+    "description": "n8n business-hours scheduling that finds the next valid business day while preserving the event's original time.",
+    "category": "professional"
   },
   {
     "slug": "calendar-automation",
@@ -582,7 +210,8 @@
     },
     "impact_label": "Qualitative outcome",
     "impact": "Shared-inbox invitations are processed into calendar updates rather than requiring someone to copy each invitation manually, addressing the missed-invitation problem.",
-    "description": "Microsoft 365 and Power Automate workflow that processes shared-inbox invitations into calendar updates."
+    "description": "Microsoft 365 and Power Automate workflow that processes shared-inbox invitations into calendar updates.",
+    "category": "professional"
   },
   {
     "slug": "data-platform-architecture",
@@ -670,7 +299,8 @@
     },
     "impact_label": "Qualitative outcome",
     "impact": "The lakehouse architecture separates source ingestion, prepared data and consumption. Automated lineage documentation gives engineering teams a clearer view of data dependencies and how datasets are produced.",
-    "description": "Microsoft Fabric lakehouse architecture separating ingestion, prepared data and analytical consumption, with automated data lineage."
+    "description": "Microsoft Fabric lakehouse architecture separating ingestion, prepared data and analytical consumption, with automated data lineage.",
+    "category": "professional"
   },
   {
     "slug": "pipeline-quality-checks",
@@ -748,7 +378,8 @@
     },
     "impact_label": "Qualitative outcome",
     "impact": "Reusable checks expose missing or inconsistent data before downstream reporting and provide an identifiable point for engineering investigation when a micro-batch fails validation.",
-    "description": "Reusable micro-batch pipeline validation checks that surface missing or inconsistent data before downstream reporting."
+    "description": "Reusable micro-batch pipeline validation checks that surface missing or inconsistent data before downstream reporting.",
+    "category": "professional"
   },
   {
     "slug": "api-data-integration",
@@ -805,7 +436,8 @@
     },
     "impact_label": "Qualitative outcome",
     "impact": "Application data is consolidated into a common lakehouse, allowing cross-system analysis from prepared datasets rather than repeated separate source retrieval.",
-    "description": "REST API data integration consolidating application data into a Microsoft Fabric lakehouse for cross-system analysis."
+    "description": "REST API data integration consolidating application data into a Microsoft Fabric lakehouse for cross-system analysis.",
+    "category": "professional"
   },
   {
     "slug": "crm-activity-reporting",
@@ -852,7 +484,8 @@
     },
     "impact_label": "Qualitative outcome",
     "impact": "Record-change information and activity history are available for analysis in a consolidated reporting dataset, giving reporting users a combined view instead of separate history streams.",
-    "description": "Python-powered CRM activity reporting that combines record changes and activity history into one analytical dataset."
+    "description": "Python-powered CRM activity reporting that combines record changes and activity history into one analytical dataset.",
+    "category": "professional"
   },
   {
     "slug": "operations-automation",
@@ -892,7 +525,8 @@
     },
     "impact_label": "Qualitative outcome",
     "impact": "Scheduling and invoicing steps moved from manual paperwork into a digital workflow, reducing the dependence on repeatedly handling the same administrative inputs by hand.",
-    "description": "Power Automate digital workflow supporting scheduling and invoicing without repeated manual paperwork."
+    "description": "Power Automate digital workflow supporting scheduling and invoicing without repeated manual paperwork.",
+    "category": "professional"
   },
   {
     "slug": "ai-assisted-data-entry",
@@ -930,7 +564,8 @@
     "icons": {},
     "impact_label": "Qualitative outcome",
     "impact": "Key details are extracted from enquiries and supplied as structured CRM fields, replacing the manual extraction and re-entry step covered by the workflow.",
-    "description": "AI-assisted data entry using natural language processing to extract enquiry details into structured CRM fields."
+    "description": "AI-assisted data entry using natural language processing to extract enquiry details into structured CRM fields.",
+    "category": "professional"
   },
   {
     "slug": "enterprise-data-pipelines",
@@ -985,7 +620,8 @@
     },
     "impact_label": "Qualitative outcome",
     "impact": "Files and API data are brought into a common lakehouse through maintained pipelines, with preparation and quality checks supporting downstream analytical use.",
-    "description": "Enterprise data pipelines using Azure Data Factory and Databricks to consolidate files and API data in a lakehouse."
+    "description": "Enterprise data pipelines using Azure Data Factory and Databricks to consolidate files and API data in a lakehouse.",
+    "category": "professional"
   },
   {
     "slug": "text-classification",
@@ -1028,7 +664,8 @@
     },
     "impact_label": "Qualitative outcome",
     "impact": "Short messages can be processed into predicted categories by a machine-learning pipeline, providing an automated alternative to manually assigning each category.",
-    "description": "Machine-learning text classification pipeline using Python and scikit-learn to categorize short messages."
+    "description": "Machine-learning text classification pipeline using Python and scikit-learn to categorize short messages.",
+    "category": "professional"
   },
   {
     "slug": "equipment-automation",
@@ -1066,7 +703,8 @@
     "icons": {},
     "impact_label": "Qualitative outcome",
     "impact": "Equipment control can follow scheduled actions configured through the mobile interface, connecting the scheduling workflow to the control mechanism.",
-    "description": "Scheduled equipment automation using a mobile interface, REST API and connected control mechanisms."
+    "description": "Scheduled equipment automation using a mobile interface, REST API and connected control mechanisms.",
+    "category": "professional"
   },
   {
     "slug": "sensor-data-analysis",
@@ -1111,7 +749,8 @@
     },
     "impact_label": "Qualitative outcome",
     "impact": "Captured sensor readings are converted into recommendations presented through the mobile tool, making the measurements usable in the intended workflow.",
-    "description": "Arduino and Android sensor data analysis workflow that converts captured measurements into mobile recommendations."
+    "description": "Arduino and Android sensor data analysis workflow that converts captured measurements into mobile recommendations.",
+    "category": "professional"
   },
   {
     "slug": "attendance-automation",
@@ -1153,6 +792,429 @@
     },
     "impact_label": "Qualitative outcome",
     "impact": "Connected-device and mobile functionality automates attendance recording, providing captured attendance events without relying exclusively on manual logging.",
-    "description": "Connected-device and Android attendance automation that captures attendance events digitally rather than relying on manual logging."
+    "description": "Connected-device and Android attendance automation that captures attendance events digitally rather than relying on manual logging.",
+    "category": "professional"
+  },
+  {
+    "slug": "ai-assisted-project-operations-dashboard",
+    "title": "AI Workflow & Project Operations Hub",
+    "problem": "Managing several AI-assisted workstreams made it difficult to see what was blocked, who owned the next step, and what changed since the previous review.",
+    "solution": "Built an offline dashboard for task ownership, review decisions, and checkpoint history. A browser preview uses local storage; a separate local Python service persists revision snapshots in SQLite, validates inputs and rejects stale writes. JSON import and export support manual review continuity.",
+    "stages": [
+      [
+        [
+          "Owner / reviewer",
+          "Record decisions and ownership"
+        ]
+      ],
+      [
+        [
+          "JavaScript dashboard",
+          "Attention queue, projects and checkpoints"
+        ]
+      ],
+      [
+        [
+          "Browser storage",
+          "Offline preview"
+        ],
+        [
+          "Local Python API",
+          "Validate and reject stale saves"
+        ]
+      ],
+      [
+        [
+          "JSON import/export",
+          "Manual transfer"
+        ],
+        [
+          "SQLite",
+          "Append revision history"
+        ]
+      ]
+    ],
+    "flow": "The local-storage preview and local API are alternative storage modes. The dashboard can import/export JSON; the API writes revision snapshots to SQLite. No automatic approval or live provider ingestion.",
+    "scope": "Personal local prototype with synthetic demonstration data; no hosted service, active provider ingestion or automated approval claim.",
+    "edges": [
+      [
+        "0:0",
+        "1:0"
+      ],
+      [
+        "1:0",
+        "2:0"
+      ],
+      [
+        "1:0",
+        "2:1"
+      ],
+      [
+        "1:0",
+        "3:0"
+      ],
+      [
+        "2:1",
+        "3:1"
+      ]
+    ],
+    "icons": {
+      "1:0": [
+        "javascript"
+      ],
+      "2:1": [
+        "python"
+      ],
+      "3:1": [
+        "sqlite"
+      ]
+    },
+    "impact_label": "Demonstrated capability",
+    "impact": "The local dashboard makes blocked tasks, owners, approvals and checkpoint history visible together. JSON import/export and SQLite revision snapshots let reviews resume with a traceable record of changes; stale updates are rejected by the local service.",
+    "description": "AI Workflow & Project Operations Hub: local-first project ownership, review decisions, SQLite history and synthetic-data prototype.",
+    "category": "personal"
+  },
+  {
+    "slug": "schedule-automation",
+    "title": "AI Development Automation",
+    "problem": "Long-running engineering projects can stall between sessions, duplicate work, or introduce changes before they are tested.",
+    "solution": "Established scheduled AI-assisted development and review runs that inspect repository state, avoid conflicting active work and choose the highest-priority unblocked task. Scoped changes are tested and documented before independent review or an owner decision.",
+    "stages": [
+      [
+        [
+          "Scheduled trigger",
+          "Review or development cadence"
+        ]
+      ],
+      [
+        [
+          "Preflight",
+          "Inspect current work and conflicts"
+        ]
+      ],
+      [
+        [
+          "GitHub backlog",
+          "Choose permitted next task"
+        ]
+      ],
+      [
+        [
+          "Scoped change",
+          "Isolated AI-assisted work"
+        ]
+      ],
+      [
+        [
+          "Quality gates",
+          "Functional and performance checks"
+        ]
+      ],
+      [
+        [
+          "Review / checkpoint",
+          "Record decision and evidence"
+        ]
+      ]
+    ],
+    "flow": "An occupied or blocked lane defers. A failed check returns to correction; review outcomes inform the next scheduled run.",
+    "scope": "Personal engineering workflow used for the owner’s projects. Cadence and configuration are omitted; successful releases are not automatic.",
+    "edges": [
+      [
+        "0:0",
+        "1:0"
+      ],
+      [
+        "1:0",
+        "2:0"
+      ],
+      [
+        "2:0",
+        "3:0"
+      ],
+      [
+        "3:0",
+        "4:0"
+      ],
+      [
+        "4:0",
+        "5:0"
+      ],
+      [
+        "4:0",
+        "3:0"
+      ],
+      [
+        "5:0",
+        "1:0"
+      ]
+    ],
+    "icons": {
+      "2:0": [
+        "github"
+      ]
+    },
+    "impact_label": "Demonstrated capability",
+    "impact": "Scheduled development and review runs sustain work between sessions while avoiding overlapping active tasks. Changes are tested and documented before independent review; failed checks return to correction rather than being released automatically.",
+    "description": "Personal AI development automation for scoped repository work, non-overlapping assignments, independent tests and approval checkpoints.",
+    "category": "personal"
+  },
+  {
+    "slug": "game-prototyping",
+    "title": "Hachenverse — Action RPG",
+    "problem": "A flexible real-time RPG needs gameplay, world presentation and save compatibility to evolve together without sacrificing playability or responsiveness.",
+    "solution": "Built a playable top-down single-player prototype in Godot, with exploration, weapon-specific combat, enemy reactions, flexible equipment and optional quests. Modular gameplay state, versioned saves and regression and performance checks help protect progress through updates.",
+    "stages": [
+      [
+        [
+          "Player input",
+          "Movement, targeting, controls"
+        ]
+      ],
+      [
+        [
+          "Godot world",
+          "Terrain, encounters and interaction"
+        ]
+      ],
+      [
+        [
+          "Combat & progression",
+          "Skills, equipment, quests"
+        ]
+      ],
+      [
+        [
+          "Presentation",
+          "Animation, effects and HUD"
+        ],
+        [
+          "Character state",
+          "Inventory, progress, quests"
+        ]
+      ],
+      [
+        [
+          "Versioned save",
+          "Local persistence and migration"
+        ]
+      ]
+    ],
+    "flow": "World interactions update gameplay state and presentation. Character state loads and saves local progress; changes are tested in isolated builds.",
+    "scope": "Personal playable developer preview, not a finished game; multiplayer and native GPU performance are not verified.",
+    "edges": [
+      [
+        "0:0",
+        "1:0"
+      ],
+      [
+        "1:0",
+        "2:0"
+      ],
+      [
+        "2:0",
+        "3:0"
+      ],
+      [
+        "2:0",
+        "3:1"
+      ],
+      [
+        "3:1",
+        "4:0"
+      ]
+    ],
+    "icons": {
+      "1:0": [
+        "godot"
+      ]
+    },
+    "impact_label": "Demonstrated capability",
+    "impact": "The development build supports playable exploration, real-time combat, equipment choices and optional quests. Versioned saves and regression checks support incremental updates without treating unverified performance or platform readiness as a release result.",
+    "description": "Hachenverse original eco-futurist single-player action RPG prototype in Godot, with playable exploration, combat, gear and versioned saves.",
+    "category": "personal"
+  },
+  {
+    "slug": "health-record-dashboard",
+    "title": "Vitala — Personal Health OS",
+    "problem": "Screening dates and vaccination reminders are difficult to track when the supporting schedules and completed records are separate.",
+    "solution": "Implemented a private local overview that derives screening due dates from owner-configured intervals and saved completion records, including linked history and laboratory records. The overview combines due dates with recorded next-dose dates and recalculates when records change.",
+    "stages": [
+      [
+        [
+          "Owner-entered records",
+          "Schedules, completion and dose dates"
+        ]
+      ],
+      [
+        [
+          "Form validation",
+          "Validate inputs and links"
+        ]
+      ],
+      [
+        [
+          "PostgreSQL",
+          "Schedules and record history"
+        ]
+      ],
+      [
+        [
+          "Rust calculation",
+          "Derive next due dates"
+        ],
+        [
+          "Recorded next doses",
+          "Read recorded dates"
+        ]
+      ],
+      [
+        [
+          "Overview dashboard",
+          "Overdue and upcoming items"
+        ]
+      ]
+    ],
+    "flow": "The calculation reads stored schedule and history; recorded next-dose dates feed the overview independently.",
+    "scope": "Personal local prototype using synthetic health records only. No real health information, diagnosis, medical recommendations or hosted service claim.",
+    "edges": [
+      [
+        "0:0",
+        "1:0"
+      ],
+      [
+        "1:0",
+        "2:0"
+      ],
+      [
+        "2:0",
+        "3:0"
+      ],
+      [
+        "2:0",
+        "3:1"
+      ],
+      [
+        "3:0",
+        "4:0"
+      ],
+      [
+        "3:1",
+        "4:0"
+      ]
+    ],
+    "icons": {
+      "2:0": [
+        "postgresql"
+      ],
+      "3:0": [
+        "rust"
+      ]
+    },
+    "impact_label": "Demonstrated capability",
+    "impact": "Screening due dates and recorded next-dose dates appear together and recalculate from saved history as records change. The overview makes it easier to identify upcoming reminders without searching each underlying record.",
+    "description": "Vitala personal health information prototype with synthetic screening and next-dose reminder records, local data modelling and dashboard.",
+    "category": "personal"
+  },
+  {
+    "slug": "travel-track-import-export",
+    "title": "Horizon — Personal Travel OS",
+    "problem": "Repeat GPS uploads can duplicate a journal, while exporting the whole journal risks sharing more location information than intended.",
+    "solution": "Built GPX import and selective route export in a private local application. Import validates coordinates and timestamps, hashes content to detect duplicates, and applies privacy-zone rules before saving observations. Export rechecks access and redacts restricted points from a selected route.",
+    "stages": [
+      [
+        [
+          "GPX upload",
+          "Track segments and timestamps"
+        ]
+      ],
+      [
+        [
+          "Rust parser",
+          "Validate coordinates and times"
+        ]
+      ],
+      [
+        [
+          "Content hash",
+          "Detect repeat uploads"
+        ]
+      ],
+      [
+        [
+          "Privacy filter",
+          "Suppress restricted locations"
+        ]
+      ],
+      [
+        [
+          "PostgreSQL spatial data",
+          "Store observations and route gaps"
+        ]
+      ],
+      [
+        [
+          "Single-track export",
+          "Recheck access and redact GPX"
+        ]
+      ]
+    ],
+    "flow": "Duplicate uploads return the existing result without storing another track. Export reads only the selected track and applies export privacy rules.",
+    "scope": "Personal local prototype; illustrative route processing with no real destinations, travel history, account details or hosted-service claim.",
+    "icons": {
+      "1:0": [
+        "rust"
+      ],
+      "4:0": [
+        "postgresql"
+      ]
+    },
+    "impact_label": "Demonstrated capability",
+    "impact": "Repeat GPX imports are detected without creating another stored track. Selected-route export with access and privacy checks avoids requiring the owner to share the entire journal.",
+    "description": "Horizon personal travel OS prototype with local GPX import, duplicate detection and selected-route export without exposing travel history.",
+    "category": "personal"
+  },
+  {
+    "slug": "my-schedule",
+    "title": "My Schedule — Personal Timebox",
+    "category": "personal",
+    "problem": "Maintaining a consistent daily routine across computers can create duplicated calendars and repetitive edits to a day’s plan.",
+    "solution": "Built a data-driven, local browser schedule with reusable weekday templates and individual day views. A shared rendering layer keeps display logic separate from schedule data, while calendar reminders support the planning workflow.",
+    "stages": [
+      [
+        [
+          "Routine template",
+          "Reusable time-block structure"
+        ]
+      ],
+      [
+        [
+          "Daily planner",
+          "Create a specific day view"
+        ]
+      ],
+      [
+        [
+          "JavaScript rendering",
+          "Browser-based timeline"
+        ]
+      ],
+      [
+        [
+          "Calendar reminders",
+          "Complement the schedule"
+        ]
+      ]
+    ],
+    "flow": "A reusable template produces daily planning views; the browser presents the selected day. Calendar reminders complement the planner.",
+    "scope": "Personal productivity project with generic example schedule information; account identities, live calendar identifiers, actual routines, reminder times and access configuration are not published.",
+    "icons": {
+      "2:0": [
+        "javascript"
+      ]
+    },
+    "impact_label": "Demonstrated capability",
+    "impact": "Separating reusable schedule data from the day view simplifies routine changes and avoids rebuilding the rendering logic for each day. The calendar supplies reminders without exposing the owner’s actual schedule in this public case study.",
+    "description": "My Schedule local personal timebox planner with reusable daily templates, browser timeline and calendar reminders; privacy-safe reference."
   }
 ]
