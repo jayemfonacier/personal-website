@@ -29,6 +29,13 @@ assert '#architecture-lab .lab-preview-action .lab-entry:focus-visible' in html
 assert '[data-theme="dark"] #architecture-lab .lab-preview-action .lab-entry{background:#83b8ff' in html
 def linear(c): return c/12.92 if c<=.04045 else ((c+.055)/1.055)**2.4
 def luminance(h): return sum(w*linear(int(h[i:i+2],16)/255) for i,w in zip((0,2,4),(.2126,.7152,.0722)))
+assert '--secondary:    #D0CEC9' in html and '--placeholder:  #BCBAB5' in html
+assert '--secondary:#D0CEC9' in (ROOT/'case-study.css').read_text()
+# Dark copy and metadata meet AA on the page, card, and feature surfaces.
+for fg in ('D0CEC9','BCBAB5'):
+    for bg in ('141413','1E1E1C','252523','222330','20232e','1A2340'):
+        l=sorted([luminance(fg),luminance(bg)])
+        assert (l[1]+.05)/(l[0]+.05)>=7.0, (fg,bg)
 for fg,bg in [('ffffff','2854c5'),('ffffff','2047b0'),('101b32','83b8ff'),('101b32','aed1ff')]:
     l=sorted([luminance(fg),luminance(bg)])
     assert (l[1]+.05)/(l[0]+.05)>=4.5, (fg,bg)
@@ -54,6 +61,10 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,direct
             assert page.locator('.hero-focus-icon svg').count()==3
             assert page.locator('.hero-primary').evaluate('(e)=>getComputedStyle(e).backgroundColor') != page.locator('.hero-cta').evaluate('(e)=>getComputedStyle(e).backgroundColor')
             assert page.locator('.hero-primary').bounding_box()['height']>=44 and page.locator('.hero-cta').bounding_box()['height']>=44
+            if theme=='dark':
+                assert page.locator('.about-text').evaluate('(e)=>getComputedStyle(e).color')=='rgb(208, 206, 201)'
+                assert page.locator('.about-text').evaluate('(e)=>getComputedStyle(e).fontWeight')=='400'
+                assert page.locator('.timeline-dates').first.evaluate('(e)=>getComputedStyle(e).color')=='rgb(188, 186, 181)'
             assert page.locator('.hero-actions').evaluate('(e)=>getComputedStyle(e).animationName')=='none'
             buttons=[page.locator(s).bounding_box() for s in ('.hero-primary','.hero-cta')]
             assert abs(buttons[0]['width']-buttons[1]['width'])<=1 and abs(buttons[0]['height']-buttons[1]['height'])<=1
