@@ -42,6 +42,9 @@ Infrastructure-as-code with Terraform, CI/CD pipeline setup, cloud cost monitori
 
 ### Data Engineering & AI Automation
 IT Consulting | Oct 2024 – Present
+- Coordinate specialized AI agents across personal and professional engineering initiatives, translating requirements into scoped tasks, repository handoffs, independent review and controlled releases.
+- Design scheduled and on-demand automation workflows with clear ownership, checkpointing, regression tests, performance gates and human approval boundaries.
+- Apply AI-assisted engineering to data-platform design, API integrations, pipeline troubleshooting, quality checks and technical documentation; prototype local-first software and productivity tools.
 
 ### Data Engineering Manager → Senior Data Engineer
 Procter & Gamble | Sep 2020 – Oct 2024
@@ -656,6 +659,11 @@ Logo references: android
 ↺ Failed gates return to correction; verified results inform the next backlog.
 Scheduled and on-demand AI workflows use a shared repository for context, evidence and checkpoints. I set priorities and approval boundaries; independent checks guard quality before release.
 
+## GitHub Activity
+
+Selected personal projects only, including AI-assisted work. Counts reflect default-branch commits, not hours worked or individual productivity. Repository identities, code and commit details stay private.
+Display: rolling 90-day default-branch commit counts, active days, daily heatmap and weekly totals; refreshed aggregate data only.
+
 ## Skills and tools
 
 ### Data Engineering
@@ -807,4 +815,4 @@ Feel free to reach out — whether it's about a project, a question, or just to 
 - Optional Google Analytics 4 Standard, disabled by default unless visitors consent.
 - No advertising personalization, optional account sharing, or enhanced measurement.
 - Private reports, canonical page paths and sanitized referrals.
-- Visitor analytics preferences and privacy notice: /privacy/.
+- One compact Privacy & analytics control; visitor preferences and privacy notice: /privacy/.

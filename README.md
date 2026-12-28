@@ -75,3 +75,7 @@ After each approved merge, wait for GitHub Pages deployment success, then refres
 ## Optional analytics
 
 GA4 Standard uses the portfolio-owned measurement ID. No external analytics script is requested until a visitor opts in; decline and revocation disable tracking, and Global Privacy Control is respected. No ads or enhanced measurement. Canonical paths and sanitized referrers are sent; query strings are not sent. Keep analytics and privacy notices synchronized. Verify that consent acceptance sends a page view and that an opt-out causes zero Analytics requests. Do not activate any paid services or public analytics dashboard.
+
+## Private-project activity
+
+activity.json contains only a rolling 90-day UTC series of aggregate counts across selected personal projects, including agent-assisted default-branch commits. Never publish repository names, commit SHAs, messages, project mappings, access tokens, or private evidence. The website reads only this public aggregate file. A private daily refresh must pin each default branch HEAD, fully paginate the bounded commit collection, deduplicate commit IDs, and validate all counts/date boundaries. Keep the last successful snapshot on error and display its timestamp; never pretend missing days are zero. This is project activity, not hours worked or a metric of personal productivity.
