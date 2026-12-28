@@ -38,7 +38,7 @@
   }
   const initial=read();
   if(initial==='allow') enable();
-  const css=document.createElement('link');css.rel='stylesheet';css.href='/analytics.css';document.head.append(css);
+  const css=document.createElement('link');css.rel='stylesheet';css.href='/analytics.css?v=20261228-2';document.head.append(css);
   const panel=document.createElement('aside');
   panel.className='analytics-choice';panel.id='analytics-panel';panel.setAttribute('aria-label','Privacy and analytics');panel.hidden=true;
   const message=document.createElement('p');

@@ -661,8 +661,7 @@ Scheduled and on-demand AI workflows use a shared repository for context, eviden
 
 ## GitHub Activity
 
-Selected personal projects only, including AI-assisted work. Counts reflect default-branch commits, not hours worked or individual productivity. Repository identities, code and commit details stay private.
-Display: rolling 90-day default-branch commit counts, active days, daily heatmap and weekly totals; refreshed aggregate data only.
+Display: rolling 90-day selected personal-project default-branch commits (including AI-assisted work), active days and daily heatmap. Aggregate data only; private names and code excluded.
 
 ## Skills and tools
 

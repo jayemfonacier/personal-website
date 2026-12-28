@@ -11,7 +11,7 @@ async function run(input){
 }
 (async()=>{
  const valid=await run(data);assert.equal(valid.get('activity-total').textContent,data.days.reduce((s,d)=>s+d.count,0).toLocaleString('en-US'));assert.equal(valid.get('activity-days').textContent,data.days.filter(d=>d.count).length+' / 90');assert.equal(valid.get('activity-grid').children.filter(x=>x.title).length,90);assert.equal(valid.get('activity-loaded').hidden,false);
- assert.equal(valid.get('activity-weeks').children.length,Math.ceil((new Date(data.start+'T00:00:00Z').getUTCDay()+90)/7));
+ assert(!valid.has('activity-weeks') && !valid.has('activity-refresh'));
  const invalid=await run({...data,days:data.days.slice(1)});assert.equal(invalid.get('activity-status').textContent,'Activity data is temporarily unavailable.');
- console.log('Live-data renderer: all 90 days, totals, weekly rows and fail-closed invalid data passed.');
+ console.log('Live-data renderer: all 90 days, totals, compact grid and fail-closed invalid data passed.');
 })().catch(e=>{console.error(e);process.exit(1)});

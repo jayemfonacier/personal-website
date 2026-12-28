@@ -70,7 +70,7 @@ def compose():
     workflow=doc.id('ai-workflow')
     for node in workflow.cls('workflow-node'):lines.append('- '+node.text())
     lines+=['',workflow.one('workflow-feedback'),workflow.id('workflow-caption').text()]
-    lines+=['','## GitHub Activity','',doc.id('github-activity').one('activity-caption'),'Display: rolling 90-day default-branch commit counts, active days, daily heatmap and weekly totals; refreshed aggregate data only.']
+    lines+=['','## GitHub Activity','','Display: rolling 90-day selected personal-project default-branch commits (including AI-assisted work), active days and daily heatmap. Aggregate data only; private names and code excluded.']
     lines+=['','## Skills and tools']
     for g in doc.cls('skill-group'):
         lines+=['','### '+g.one('skill-group-label')]+['- '+x.text() for x in g.cls('skill-item')]
