@@ -84,7 +84,7 @@ def render(case, i, cases):
 <script type="application/json" id="case-model">{safe_json(graph)}</script>
 <script src="../../case-study.js" defer></script>
 <footer class="case-footer"><div id="analytics-settings" class="analytics-footer"><a href="/privacy/">Privacy notice</a></div></footer>
-<script src="/analytics.js?v=20261228-2" defer></script>
+<script src="/analytics.js?v=20261228-3" defer></script>
 </body></html>
 '''
 

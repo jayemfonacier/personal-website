@@ -19,8 +19,9 @@
     const page = document.querySelector('link[rel="canonical"]')?.href || location.origin + location.pathname;
     let referrer = '';
     try { const r = new URL(document.referrer); referrer = r.origin === location.origin ? r.origin + r.pathname : r.origin + '/'; } catch {}
-    gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false,send_page_view:false,page_location:page,page_referrer:referrer});
-    gtag('event','page_view',{page_location:page,page_referrer:referrer,page_title:document.title});
+    // A static multi-page site needs a single automatic config pageview.
+    // Do not also emit a manual page_view; the controlled live test observed duplicates.
+    gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false,send_page_view:true,page_location:page,page_referrer:referrer,page_title:document.title});
     const script = document.createElement('script');
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
