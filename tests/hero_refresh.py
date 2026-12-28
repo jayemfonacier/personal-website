@@ -17,13 +17,19 @@ assert hero.count('class="hero-focus-row ')==3 and hero.count('class="hero-focus
 assert '#projects{background:linear-gradient(' in html and '#architecture-lab{background:radial-gradient(' in html
 assert '.hero-actions .hero-cta{background:transparent' in html
 assert 'prefers-reduced-motion' in (ROOT/'ambient-hex.css').read_text()
+assert '.hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))' in html
+assert '.hero-cert-logo,.hero-cert-wordmark{width:28px;height:28px' in html
+assert html.count('class="feature-panel feature-panel-work"')==1
+assert html.count('class="feature-panel feature-panel-lab"')==1
+assert '23</strong><span>Reference designs' in html and '3</strong><span>Data platforms' in html
+assert 'id="work-group-controls"' in html.split('class="feature-panel feature-panel-work"',1)[1].split('id="work-items"',1)[0]
 print('Hero credential counts, icons, action styles and both backdrops validated statically')
 if '--static-only' in sys.argv: sys.exit(0)
 from playwright.sync_api import sync_playwright
 with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(ROOT))) as server,sync_playwright() as pw:
     Thread(target=server.serve_forever,daemon=True).start()
     browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--no-sandbox'])
-    for width in (390,1366):
+    for width in (320,390,768,1024,1366):
         for theme in ('light','dark'):
             page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
             page.route('https://**/*',lambda route: route.abort())
@@ -37,6 +43,15 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,direct
             assert page.locator('.hero-focus-icon svg').count()==3
             assert page.locator('.hero-primary').evaluate('(e)=>getComputedStyle(e).backgroundColor') != page.locator('.hero-cta').evaluate('(e)=>getComputedStyle(e).backgroundColor')
             assert page.locator('.hero-primary').bounding_box()['height']>=44 and page.locator('.hero-cta').bounding_box()['height']>=44
+            buttons=[page.locator(s).bounding_box() for s in ('.hero-primary','.hero-cta')]
+            assert abs(buttons[0]['width']-buttons[1]['width'])<=1 and abs(buttons[0]['height']-buttons[1]['height'])<=1
+            badges=page.locator('.hero-cert-item').evaluate_all('(xs)=>xs.map(x=>{const r=x.getBoundingClientRect();return {w:r.width,h:r.height,y:r.y}})')
+            assert max(b['w'] for b in badges)-min(b['w'] for b in badges)<=1
+            assert max(b['h'] for b in badges)-min(b['h'] for b in badges)<=1
+            assert max(b['y'] for b in badges)-min(b['y'] for b in badges)<=1
+            icons=page.locator('.hero-cert-logo,.hero-cert-wordmark').evaluate_all('(xs)=>xs.map(x=>{const r=x.getBoundingClientRect();return {w:r.width,h:r.height}})')
+            assert all(i['w']==28 and i['h']==28 for i in icons)
+            assert page.locator('.feature-panel').count()==2
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             bgs=[page.locator(s).evaluate('(e)=>getComputedStyle(e).backgroundImage') for s in ('#projects','#architecture-lab')]
             assert all('gradient' in b for b in bgs) and bgs[0]!=bgs[1]
