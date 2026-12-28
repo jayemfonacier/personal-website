@@ -7,7 +7,6 @@
   const el = id => document.getElementById(id);
   const date = value => new Date(value+'T00:00:00Z');
   const iso = value => value.toISOString().slice(0,10);
-  const fmt = new Intl.DateTimeFormat('en',{month:'short',day:'numeric',timeZone:'UTC'});
   const level = n => n===0?0:n<10?1:n<30?2:n<75?3:4;
   function validate(data){
     if(!data || !Array.isArray(data.days) || data.days.length!==90 || !/^\d{4}-\d{2}-\d{2}T/.test(data.as_of) || typeof data.scope!=='string')throw Error('Invalid aggregate data');
@@ -19,13 +18,12 @@
     return {start,end,refreshed};
   }
   function render(data,fallback=false){
-    const {end,refreshed}=validate(data);
+    const {refreshed}=validate(data);
     const days=data.days.slice(-DISPLAY_DAYS),start=date(days[0].date);
     const counts=days.map(d=>d.count),total=counts.reduce((a,b)=>a+b,0),active=counts.filter(n=>n>0).length;
     el('activity-total').textContent=total.toLocaleString('en-US');el('activity-days').textContent=active+' / '+DISPLAY_DAYS;
-    el('activity-range').textContent=fmt.format(start)+' – '+fmt.format(end)+' (UTC)';
     const hours=Math.max(0,(Date.now()-+refreshed)/3600000);
-    if(fallback||hours>48)el('activity-range').textContent+=' · Last available snapshot';
+    el('activity-stale').hidden=!(fallback||hours>48);
     const grid=el('activity-grid');grid.replaceChildren();
     const offset=start.getUTCDay();
     grid.setAttribute('aria-label',total+' commits on '+active+' active days over the shown '+DISPLAY_DAYS+'-day period, including AI-assisted personal-project work.');

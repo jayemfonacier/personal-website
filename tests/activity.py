@@ -11,7 +11,8 @@ assert d['scope']=='Selected personal projects; default-branch commits (includin
 for i,day in enumerate(d['days']):
  assert set(day)=={'date','count'} and day['date']==(start+timedelta(days=i)).isoformat()
  assert type(day['count']) is int and day['count']>=0
-html=(root/'index.html').read_text();assert 'id="github-activity"' in html and 'src="/activity.js?v=20261228-3"' in html
+html=(root/'index.html').read_text();assert 'id="github-activity"' in html and 'src="/activity.js?v=20261228-4"' in html
+assert 'activity-range' not in html and 'Reporting period' not in html and 'id="activity-stale"' in html
 assert 'Last 30 days' in html and '30-day contribution calendar' in html and 'gap:12px' in html
 assert '#activity-loaded:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px)' in html
 assert '@media(max-width:760px){#activity-loaded:not([hidden]){grid-template-columns:minmax(0,1fr);' in html
