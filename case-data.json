@@ -1,0 +1,988 @@
+[
+  {
+    "slug": "ai-assisted-project-operations-dashboard",
+    "title": "AI-Assisted Project Operations Dashboard",
+    "problem": "Managing several AI-assisted workstreams made it difficult to see what was blocked, who owned the next step, and what changed since the previous review.",
+    "solution": "Built an offline dashboard for task ownership, review decisions, and checkpoint history. A browser preview uses local storage; a separate local Python service persists revision snapshots in SQLite, validates inputs and rejects stale writes. JSON import and export support manual review continuity.",
+    "stages": [
+      [
+        [
+          "Owner / reviewer",
+          "Record decisions and ownership"
+        ]
+      ],
+      [
+        [
+          "Responsive dashboard",
+          "Attention queue, projects and checkpoints"
+        ]
+      ],
+      [
+        [
+          "Browser storage",
+          "Offline preview"
+        ],
+        [
+          "Local Python API",
+          "Validate and reject stale saves"
+        ]
+      ],
+      [
+        [
+          "JSON import/export",
+          "Manual transfer"
+        ],
+        [
+          "SQLite",
+          "Append revision history"
+        ]
+      ]
+    ],
+    "flow": "The local-storage preview and local API are alternative storage modes. The dashboard can import/export JSON; the API writes revision snapshots to SQLite. No automatic approval or live provider ingestion.",
+    "scope": "Repository-backed local prototype; no claim of a hosted production service.",
+    "edges": [
+      [
+        "0:0",
+        "1:0"
+      ],
+      [
+        "1:0",
+        "2:0"
+      ],
+      [
+        "1:0",
+        "2:1"
+      ],
+      [
+        "1:0",
+        "3:0"
+      ],
+      [
+        "2:1",
+        "3:1"
+      ]
+    ]
+  },
+  {
+    "slug": "schedule-automation",
+    "title": "Schedule Automation",
+    "problem": "Long-running engineering projects can stall between sessions, duplicate work, or introduce changes before they are tested.",
+    "solution": "Established scheduled AI-assisted development and review runs that inspect repository state, avoid conflicting active work and choose the highest-priority unblocked task. Scoped changes are tested and documented before independent review or an owner decision.",
+    "stages": [
+      [
+        [
+          "Scheduled trigger",
+          "Review or development cadence"
+        ]
+      ],
+      [
+        [
+          "Preflight",
+          "Inspect current work and conflicts"
+        ]
+      ],
+      [
+        [
+          "Shared backlog",
+          "Choose permitted next task"
+        ]
+      ],
+      [
+        [
+          "Scoped change",
+          "Isolated AI-assisted work"
+        ]
+      ],
+      [
+        [
+          "Quality gates",
+          "Functional and performance checks"
+        ]
+      ],
+      [
+        [
+          "Review / checkpoint",
+          "Record decision and evidence"
+        ]
+      ]
+    ],
+    "flow": "An occupied or blocked lane defers. A failed check returns to correction; review outcomes inform the next scheduled run.",
+    "scope": "Implemented workflow; scheduling cadence can vary and successful releases are not automatic.",
+    "edges": [
+      [
+        "0:0",
+        "1:0"
+      ],
+      [
+        "1:0",
+        "2:0"
+      ],
+      [
+        "2:0",
+        "3:0"
+      ],
+      [
+        "3:0",
+        "4:0"
+      ],
+      [
+        "4:0",
+        "5:0"
+      ],
+      [
+        "4:0",
+        "3:0"
+      ],
+      [
+        "5:0",
+        "1:0"
+      ]
+    ]
+  },
+  {
+    "slug": "game-prototyping",
+    "title": "Game Prototyping",
+    "problem": "A flexible real-time RPG needs gameplay, world presentation and save compatibility to evolve together without sacrificing playability or responsiveness.",
+    "solution": "Built a playable top-down single-player prototype in Godot, with exploration, weapon-specific combat, enemy reactions, flexible equipment and optional quests. Modular gameplay state, versioned saves and regression and performance checks help protect progress through updates.",
+    "stages": [
+      [
+        [
+          "Player input",
+          "Movement, targeting, controls"
+        ]
+      ],
+      [
+        [
+          "Godot world",
+          "Terrain, encounters and interaction"
+        ]
+      ],
+      [
+        [
+          "Combat & progression",
+          "Skills, equipment, quests"
+        ]
+      ],
+      [
+        [
+          "Presentation",
+          "Animation, effects and HUD"
+        ],
+        [
+          "Character state",
+          "Inventory, progress, quests"
+        ]
+      ],
+      [
+        [
+          "Versioned save",
+          "Local persistence and migration"
+        ]
+      ]
+    ],
+    "flow": "World interactions update gameplay state and presentation. Character state loads and saves local progress; changes are tested in isolated builds.",
+    "scope": "Playable development prototype; no finished-game, multiplayer or native GPU-performance claim.",
+    "edges": [
+      [
+        "0:0",
+        "1:0"
+      ],
+      [
+        "1:0",
+        "2:0"
+      ],
+      [
+        "2:0",
+        "3:0"
+      ],
+      [
+        "2:0",
+        "3:1"
+      ],
+      [
+        "3:1",
+        "4:0"
+      ]
+    ]
+  },
+  {
+    "slug": "health-record-dashboard",
+    "title": "Health Record Dashboard",
+    "problem": "Screening dates and vaccination reminders are difficult to track when the supporting schedules and completed records are separate.",
+    "solution": "Implemented a private local overview that derives screening due dates from owner-configured intervals and saved completion records, including linked history and laboratory records. The overview combines due dates with recorded next-dose dates and recalculates when records change.",
+    "stages": [
+      [
+        [
+          "Owner-entered records",
+          "Schedules, completion and dose dates"
+        ]
+      ],
+      [
+        [
+          "Form validation",
+          "Validate inputs and links"
+        ]
+      ],
+      [
+        [
+          "PostgreSQL",
+          "Schedules and record history"
+        ]
+      ],
+      [
+        [
+          "Rust calculation",
+          "Derive next due dates"
+        ],
+        [
+          "Recorded next doses",
+          "Read recorded dates"
+        ]
+      ],
+      [
+        [
+          "Overview dashboard",
+          "Overdue and upcoming items"
+        ]
+      ]
+    ],
+    "flow": "The calculation reads stored schedule and history; recorded next-dose dates feed the overview independently.",
+    "scope": "Repository-backed local development; informational reminders only, not clinical recommendations or diagnosis.",
+    "edges": [
+      [
+        "0:0",
+        "1:0"
+      ],
+      [
+        "1:0",
+        "2:0"
+      ],
+      [
+        "2:0",
+        "3:0"
+      ],
+      [
+        "2:0",
+        "3:1"
+      ],
+      [
+        "3:0",
+        "4:0"
+      ],
+      [
+        "3:1",
+        "4:0"
+      ]
+    ]
+  },
+  {
+    "slug": "travel-track-import-export",
+    "title": "Travel Track Import & Export",
+    "problem": "Repeat GPS uploads can duplicate a journal, while exporting the whole journal risks sharing more location information than intended.",
+    "solution": "Built GPX import and selective route export in a private local application. Import validates coordinates and timestamps, hashes content to detect duplicates, and applies privacy-zone rules before saving observations. Export rechecks access and redacts restricted points from a selected route.",
+    "stages": [
+      [
+        [
+          "GPX upload",
+          "Track segments and timestamps"
+        ]
+      ],
+      [
+        [
+          "Rust parser",
+          "Validate coordinates and times"
+        ]
+      ],
+      [
+        [
+          "Content hash",
+          "Detect repeat uploads"
+        ]
+      ],
+      [
+        [
+          "Privacy filter",
+          "Suppress restricted locations"
+        ]
+      ],
+      [
+        [
+          "PostgreSQL spatial data",
+          "Store observations and route gaps"
+        ]
+      ],
+      [
+        [
+          "Single-track export",
+          "Recheck access and redact GPX"
+        ]
+      ]
+    ],
+    "flow": "Duplicate uploads return the existing result without storing another track. Export reads only the selected track and applies export privacy rules.",
+    "scope": "Repository-backed local import/export; no live deployment or automatic background GPS claim."
+  },
+  {
+    "slug": "marketing-automation-crm-integration",
+    "title": "Marketing Automation & CRM Integration",
+    "problem": "Manual file handling and disconnected CRM records created repeated operational work and fragmented reporting.",
+    "solution": "Automated file-handling workflows and connected CRM information to a Microsoft Fabric reporting layer. Power Automate supports routine file-handling steps, and CRM integration supports reporting and record updates.",
+    "stages": [
+      [
+        [
+          "Incoming files",
+          "Source documents"
+        ],
+        [
+          "CRM",
+          "Records and activity"
+        ]
+      ],
+      [
+        [
+          "Power Automate",
+          "Automated file handling"
+        ],
+        [
+          "CRM integration",
+          "Exchange record data"
+        ]
+      ],
+      [
+        [
+          "Fabric data platform",
+          "Ingest and organize"
+        ]
+      ],
+      [
+        [
+          "Reporting dataset",
+          "Analysis-ready view"
+        ],
+        [
+          "Record updates",
+          "Apply workflow changes"
+        ]
+      ]
+    ],
+    "flow": "Files and CRM information feed the Fabric platform. Reporting uses the resulting data, and supported record updates flow back to the CRM.",
+    "scope": "Simplified logical architecture; exact source interfaces and data direction are not asserted.",
+    "edges": [
+      [
+        "0:0",
+        "1:0"
+      ],
+      [
+        "0:1",
+        "1:1"
+      ],
+      [
+        "1:0",
+        "2:0"
+      ],
+      [
+        "1:1",
+        "2:0"
+      ],
+      [
+        "2:0",
+        "3:0"
+      ],
+      [
+        "2:0",
+        "3:1"
+      ],
+      [
+        "3:1",
+        "0:1"
+      ]
+    ]
+  },
+  {
+    "slug": "business-hours-scheduling",
+    "title": "Business Hours Scheduling",
+    "problem": "Adding one day to a deferred event can put it on a weekend or holiday, or lose the event's intended time.",
+    "solution": "Built an n8n workflow that evaluates candidate dates against business-hours and holiday rules. It advances to a valid business day while retaining the original time of day.",
+    "stages": [
+      [
+        [
+          "Deferred event",
+          "Original date and time"
+        ]
+      ],
+      [
+        [
+          "n8n workflow",
+          "Calculate next candidate"
+        ],
+        [
+          "Business calendar",
+          "Business days and holidays"
+        ]
+      ],
+      [
+        [
+          "Valid business day?",
+          "Evaluate candidate"
+        ]
+      ],
+      [
+        [
+          "Yes: reschedule",
+          "Retain original time"
+        ],
+        [
+          "No: advance",
+          "Try the next day"
+        ]
+      ]
+    ],
+    "flow": "The no branch loops back to evaluate the next date; the yes branch returns the valid rescheduled event.",
+    "scope": "Logical decision flow; specific calendar source and timezone implementation are omitted.",
+    "edges": [
+      [
+        "0:0",
+        "1:0"
+      ],
+      [
+        "1:0",
+        "2:0"
+      ],
+      [
+        "1:1",
+        "2:0"
+      ],
+      [
+        "2:0",
+        "3:0"
+      ],
+      [
+        "2:0",
+        "3:1"
+      ],
+      [
+        "3:1",
+        "2:0"
+      ]
+    ]
+  },
+  {
+    "slug": "calendar-automation",
+    "title": "Calendar Automation",
+    "problem": "Invitations arriving in a shared inbox were easy to overlook, leaving calendars incomplete.",
+    "solution": "Automated calendar updates with Power Automate and Microsoft 365 so shared-inbox invitations are processed instead of manually copied to a calendar.",
+    "stages": [
+      [
+        [
+          "Shared inbox",
+          "Incoming invitations"
+        ]
+      ],
+      [
+        [
+          "Power Automate",
+          "Process the invitation"
+        ]
+      ],
+      [
+        [
+          "Event details",
+          "Prepare scheduling information"
+        ]
+      ],
+      [
+        [
+          "Microsoft 365 calendar",
+          "Apply update"
+        ]
+      ],
+      [
+        [
+          "Calendar visibility",
+          "Updated appointments"
+        ]
+      ]
+    ],
+    "flow": "The shared inbox is the input; the calendar is the updated output.",
+    "scope": "High-level functional view; exact triggers and matching rules are omitted."
+  },
+  {
+    "slug": "data-platform-architecture",
+    "title": "Data Platform Architecture",
+    "problem": "Fragmented datasets and unclear data dependencies made it harder for engineering teams to maintain reliable analytics.",
+    "solution": "Designed Microsoft Fabric lakehouse platforms and automated lineage documentation. The architecture separates raw ingestion, preparation and curated consumption so teams can understand data dependencies and use consistent datasets.",
+    "stages": [
+      [
+        [
+          "Source systems",
+          "Files and applications"
+        ]
+      ],
+      [
+        [
+          "Fabric ingestion",
+          "Load source data"
+        ]
+      ],
+      [
+        [
+          "Raw layer",
+          "Retain source records"
+        ]
+      ],
+      [
+        [
+          "Prepared layer",
+          "Clean and standardize"
+        ]
+      ],
+      [
+        [
+          "Curated data",
+          "Consumption-ready datasets"
+        ],
+        [
+          "Lineage documentation",
+          "Record dependencies"
+        ]
+      ],
+      [
+        [
+          "Analytics",
+          "Use curated data"
+        ]
+      ]
+    ],
+    "flow": "Lineage describes data movement and transformation dependencies across the layers, rather than being an additional data-processing hop.",
+    "scope": "High-level medallion pattern; exact client topology and schemas are not asserted.",
+    "edges": [
+      [
+        "0:0",
+        "1:0"
+      ],
+      [
+        "1:0",
+        "2:0"
+      ],
+      [
+        "2:0",
+        "3:0"
+      ],
+      [
+        "2:0",
+        "4:1"
+      ],
+      [
+        "3:0",
+        "4:0"
+      ],
+      [
+        "3:0",
+        "4:1"
+      ],
+      [
+        "4:0",
+        "5:0"
+      ]
+    ]
+  },
+  {
+    "slug": "pipeline-quality-checks",
+    "title": "Pipeline Quality Checks",
+    "problem": "A pipeline can complete while carrying missing or inconsistent data into downstream reporting.",
+    "solution": "Built reusable unit checks for Microsoft Fabric micro-batches to validate expected data behaviour. Checks help identify quality failures before reporting and give engineers a basis for investigation.",
+    "stages": [
+      [
+        [
+          "Incoming micro-batch",
+          "Data and batch context"
+        ]
+      ],
+      [
+        [
+          "Fabric transformation",
+          "Candidate output"
+        ]
+      ],
+      [
+        [
+          "Reusable unit checks",
+          "Completeness and consistency"
+        ]
+      ],
+      [
+        [
+          "Quality result",
+          "Pass or fail"
+        ]
+      ],
+      [
+        [
+          "Pass: reporting",
+          "Validated output"
+        ],
+        [
+          "Fail: review",
+          "Investigate inconsistency"
+        ]
+      ]
+    ],
+    "flow": "Failed checks return to investigation and correction. No automated quarantine or specific retry policy is assumed.",
+    "scope": "Conceptual quality-gate view; exact individual checks and thresholds are omitted.",
+    "edges": [
+      [
+        "0:0",
+        "1:0"
+      ],
+      [
+        "1:0",
+        "2:0"
+      ],
+      [
+        "2:0",
+        "3:0"
+      ],
+      [
+        "3:0",
+        "4:0"
+      ],
+      [
+        "3:0",
+        "4:1"
+      ],
+      [
+        "4:1",
+        "1:0"
+      ]
+    ]
+  },
+  {
+    "slug": "api-data-integration",
+    "title": "API Data Integration",
+    "problem": "Data spread across application APIs made cross-system analysis difficult and repetitive.",
+    "solution": "Connected REST API sources to a common Microsoft Fabric lakehouse, consolidating application records for analysis. Source-specific ingestion and consistent data preparation reduce repeated downstream work.",
+    "stages": [
+      [
+        [
+          "Application APIs",
+          "Multiple sources"
+        ]
+      ],
+      [
+        [
+          "REST extraction",
+          "Retrieve source records"
+        ]
+      ],
+      [
+        [
+          "Fabric ingestion",
+          "Load records"
+        ]
+      ],
+      [
+        [
+          "Lakehouse",
+          "Shared destination"
+        ]
+      ],
+      [
+        [
+          "Standardized datasets",
+          "Prepare related data"
+        ]
+      ],
+      [
+        [
+          "Analytics",
+          "Cross-system view"
+        ]
+      ]
+    ],
+    "flow": "Multiple application feeds converge on a shared lakehouse and are prepared for analysis.",
+    "scope": "High-level architecture; no source-specific orchestration, credentials or exact schemas."
+  },
+  {
+    "slug": "crm-activity-reporting",
+    "title": "CRM Activity Reporting",
+    "problem": "Record changes and activity histories were spread across CRM data, making it difficult to assemble a consistent view of past activity.",
+    "solution": "Combined record-change and activity information into a reporting dataset using Python and pandas so the two types of information can be analysed together.",
+    "stages": [
+      [
+        [
+          "Record changes",
+          "Change history"
+        ],
+        [
+          "Activity history",
+          "Interactions and events"
+        ]
+      ],
+      [
+        [
+          "Python / pandas",
+          "Align related records"
+        ]
+      ],
+      [
+        [
+          "Reporting dataset",
+          "Unified history"
+        ]
+      ],
+      [
+        [
+          "Analysis",
+          "Combined activity view"
+        ]
+      ]
+    ],
+    "flow": "Both data streams contribute to a consolidated reporting dataset.",
+    "scope": "Simplified logical view; CRM provider, joins, refresh cadence and destination are not specified."
+  },
+  {
+    "slug": "operations-automation",
+    "title": "Operations Automation",
+    "problem": "Scheduling and invoicing depended on manual paperwork and repeated administrative steps.",
+    "solution": "Moved scheduling and invoicing into a digital workflow using Power Automate, connecting the administrative inputs and outputs to reduce manual handling.",
+    "stages": [
+      [
+        [
+          "Administrative input",
+          "Scheduling and invoice information"
+        ]
+      ],
+      [
+        [
+          "Power Automate",
+          "Coordinate digital workflow"
+        ]
+      ],
+      [
+        [
+          "Scheduling output",
+          "Digital schedule step"
+        ],
+        [
+          "Invoicing output",
+          "Digital invoice step"
+        ]
+      ]
+    ],
+    "flow": "A common digital workflow supports both scheduling and invoicing.",
+    "scope": "Simplified logical view; exact applications, triggers and approvals are omitted."
+  },
+  {
+    "slug": "ai-assisted-data-entry",
+    "title": "AI-assisted Data Entry",
+    "problem": "Enquiry details had to be read and entered into a CRM manually.",
+    "solution": "Automated extraction of key details from enquiries using NLP and AI-assisted automation, then used the resulting structured information to populate CRM records.",
+    "stages": [
+      [
+        [
+          "Enquiry text",
+          "Unstructured input"
+        ]
+      ],
+      [
+        [
+          "NLP extraction",
+          "Identify key details"
+        ]
+      ],
+      [
+        [
+          "Structured fields",
+          "Prepare record information"
+        ]
+      ],
+      [
+        [
+          "CRM record",
+          "Populate captured details"
+        ]
+      ]
+    ],
+    "flow": "Unstructured text becomes a structured CRM record; the specific extraction model and review mechanisms are not assumed.",
+    "scope": "Simplified logical view; model, provider, validation and confidence thresholds are omitted."
+  },
+  {
+    "slug": "enterprise-data-pipelines",
+    "title": "Enterprise Data Pipelines",
+    "problem": "Files and APIs arrived in different forms and needed to be combined reliably for analytics.",
+    "solution": "Built and maintained data pipelines using Azure Data Factory and Databricks, combining file and API data in a lakehouse. Pipeline workflows supported preparation and quality checking before downstream use.",
+    "stages": [
+      [
+        [
+          "Files",
+          "Structured and semi-structured data"
+        ],
+        [
+          "APIs",
+          "Application source data"
+        ]
+      ],
+      [
+        [
+          "Azure Data Factory",
+          "Coordinate data movement"
+        ]
+      ],
+      [
+        [
+          "Databricks",
+          "Transform and prepare"
+        ]
+      ],
+      [
+        [
+          "Lakehouse",
+          "Integrated datasets"
+        ]
+      ],
+      [
+        [
+          "Analytics",
+          "Downstream consumption"
+        ]
+      ]
+    ],
+    "flow": "Multiple source types flow through pipeline coordination and processing to a common lakehouse.",
+    "scope": "Simplified logical view; exact deployment topology, transport and schedules are not asserted."
+  },
+  {
+    "slug": "text-classification",
+    "title": "Text Classification",
+    "problem": "Short messages needed categorisation without repeatedly reviewing each message by hand.",
+    "solution": "Built a Python machine-learning pipeline using scikit-learn to turn text input into predicted categories.",
+    "stages": [
+      [
+        [
+          "Short messages",
+          "Text input"
+        ]
+      ],
+      [
+        [
+          "Text preparation",
+          "Model-ready representation"
+        ]
+      ],
+      [
+        [
+          "scikit-learn classifier",
+          "Predict category"
+        ]
+      ],
+      [
+        [
+          "Categorised records",
+          "Classification output"
+        ]
+      ]
+    ],
+    "flow": "The pipeline transforms text into model input and returns predicted categories.",
+    "scope": "Simplified logical view; model algorithm, features, training corpus and accuracy are unverified."
+  },
+  {
+    "slug": "equipment-automation",
+    "title": "Equipment Automation",
+    "problem": "Equipment controls needed to follow schedules from a mobile interface rather than relying only on manual actions.",
+    "solution": "Connected scheduling and equipment control through REST APIs and IoT integration so mobile-specified actions could drive equipment controls.",
+    "stages": [
+      [
+        [
+          "Mobile interface",
+          "Configure or schedule"
+        ]
+      ],
+      [
+        [
+          "Scheduling / control logic",
+          "Determine requested action"
+        ]
+      ],
+      [
+        [
+          "REST API",
+          "Communicate control request"
+        ]
+      ],
+      [
+        [
+          "Connected equipment",
+          "Execute control"
+        ]
+      ]
+    ],
+    "flow": "A mobile request flows through scheduling and the API to equipment control.",
+    "scope": "Simplified logical view; controller, low-level protocol, feedback and persistence are omitted."
+  },
+  {
+    "slug": "sensor-data-analysis",
+    "title": "Sensor Data Analysis",
+    "problem": "Raw sensor readings alone were not actionable in the intended mobile use case.",
+    "solution": "Developed a mobile tool using Arduino and Android that turns captured sensor readings into recommendations.",
+    "stages": [
+      [
+        [
+          "Sensor readings",
+          "Measurements"
+        ]
+      ],
+      [
+        [
+          "Arduino",
+          "Capture input"
+        ]
+      ],
+      [
+        [
+          "Data interpretation",
+          "Derive recommendations"
+        ]
+      ],
+      [
+        [
+          "Android app",
+          "Show results"
+        ]
+      ]
+    ],
+    "flow": "Measurements become recommendations; the diagram does not specify which device executes the interpretation logic.",
+    "scope": "Simplified logical view; sensor types, rules and connectivity are omitted."
+  },
+  {
+    "slug": "attendance-automation",
+    "title": "Attendance Automation",
+    "problem": "Manual attendance recording required repetitive logging and made attendance information harder to manage.",
+    "solution": "Built connected-device and Android functionality to automate attendance capture and recording.",
+    "stages": [
+      [
+        [
+          "Connected device",
+          "Attendance input"
+        ]
+      ],
+      [
+        [
+          "Attendance processing",
+          "Record event"
+        ]
+      ],
+      [
+        [
+          "Attendance log",
+          "Captured events"
+        ]
+      ],
+      [
+        [
+          "Android app",
+          "Access attendance workflow"
+        ]
+      ]
+    ],
+    "flow": "Connected-device input is represented as an attendance event available through the mobile workflow; exact read/write direction is not asserted.",
+    "scope": "Simplified logical view; capture method, communication and storage details are omitted."
+  }
+]

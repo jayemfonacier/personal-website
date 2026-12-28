@@ -1,13 +1,13 @@
 # Personal website
 
-The site uses static HTML, CSS and JavaScript in index.html. No build is required.
+The site uses static HTML, CSS and JavaScript. No build is required.
 Run `python -m http.server 8000 --bind 127.0.0.1` and open http://127.0.0.1:8000/.
 Use Work Log and Skills in the navigation. Review the narrow menu and both themes.
 
 Keep Work Log cards in display order. Use generic capabilities, confirmed periods
 and non-sensitive outcomes. Review tags, icons, comments and attributes as well as
 visible copy. Leave out identifying combinations of details and private links.
-The grid shows six cards per page. After replacing the list, call
+Each Work Log card links to a separate deep-linked case study (case-study.html?work=generic-slug). Case study content lives in case-data.json; retain matching titles/order/slugs and label simplified logical architectures when exact implementation is unverified. Diagrams are local SVG with a mobile-friendly equivalent. Never include private client or repository identifiers or config. The grid shows six cards per page. After replacing the list, call
 `showWorkPage()` to return to the first page.
 
 ## Work Log timelines

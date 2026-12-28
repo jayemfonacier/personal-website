@@ -47,7 +47,10 @@ def check(page):
         return date.width > 0 && date.height > 0 && date.left >= box.left &&
             date.right <= box.right && (date.top >= title.bottom || date.left >= title.right)
     })""")
-    assert not page.locator('#projects a, #projects [href], #projects [src]').count()
+    links = page.locator('#projects .project-detail')
+    assert links.count() == 19
+    assert len(set(links.evaluate_all("els => els.map(e => e.getAttribute('href'))"))) == 19
+    assert not page.locator('#projects a:not(.project-detail), #projects [src]').count()
     skills = page.locator('#skills .skill-item').all_text_contents()
     assert titles[:3] == ['AI-Assisted Project Operations Dashboard', 'Schedule Automation', 'Game Prototyping']
     assert len(titles) == len(set(titles)) == 19
@@ -126,6 +129,29 @@ with ThreadingHTTPServer(('127.0.0.1', 0), SimpleHTTPRequestHandler) as server, 
             assert page.locator("#work-pages").is_hidden() == (size <= 6)
             assert page.locator(".project-card:visible").count() == min(size, 6)
             assert page.locator("#work-pages button").first.is_disabled()
+        # Verify each separate case study by its real deep link; diagrams and text must load.
+        page.goto(f'http://127.0.0.1:{server.server_port}/')
+        hrefs = page.locator('.project-detail').evaluate_all("els => els.map(e=>e.href)")
+        full_titles = page.locator('.project-title').all_text_contents()
+        for index, href in enumerate(hrefs):
+            page.goto(href)
+            page.wait_for_selector('#content')
+            assert page.locator('h1').inner_text() == full_titles[index]
+            assert page.locator('#problem').inner_text().strip()
+            assert page.locator('#solution').inner_text().strip()
+            assert page.locator('#scope').inner_text().strip()
+            assert page.locator('#diagram .node').count() >= 3
+            assert page.locator('#diagram .link').count() >= 2
+            assert page.locator('.mobile-node:visible').count() >= 3 if width <= 600 else page.locator('#diagram').is_visible()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            assert page.locator('#back').get_attribute('href') == f'index.html?workPage={index//6+1}#projects'
+        page.locator('#back').click()
+        page.wait_for_url('**/index.html?workPage=4#projects')
+        assert page.locator('#work-pages span').inner_text() == 'Page 4 of 4'
+        page.goto(f'http://127.0.0.1:{server.server_port}/case-study.html?work=unknown')
+        page.wait_for_function("document.querySelector('h1').textContent === 'Case study not found'")
+        assert page.locator('#content').is_hidden()
+        print(width, 'all 19 case-study links and back navigation passed')
         page.close()
     browser.close()
     server.shutdown()
