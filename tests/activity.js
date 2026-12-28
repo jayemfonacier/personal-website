@@ -1,17 +1,29 @@
 const assert=require('assert'),fs=require('fs'),vm=require('vm');
 const data=JSON.parse(fs.readFileSync('activity.json','utf8'));
 const source=fs.readFileSync('activity.js','utf8');
-async function run(input){
- const elements=new Map();
- class E{constructor(){this.children=[];this.hidden=true;this.textContent='';this.style={setProperty:(k,v)=>{this[k]=v}}} append(n){this.children.push(n)}setAttribute(k,v){this[k]=v}}
+const invalid={...data,days:data.days.slice(1)};
+async function run(sequence,{cache=null,storageBlocked=false}={}){
+ const elements=new Map(),calls=[];let saved=cache;
+ class E{constructor(){this.children=[];this.hidden=true;this._text='';this.style={setProperty:(k,v)=>{this[k]=v}}}
+ set textContent(v){this._text=v;this.children=[]}get textContent(){return this._text}
+ append(n){this.children.push(n)}replaceChildren(){this.children=[]}setAttribute(k,v){this[k]=v}
+ addEventListener(event,handler){this[event]=handler}}
  const document={getElementById(id){if(!elements.has(id))elements.set(id,new E());return elements.get(id)},createElement(){return new E()}};
- vm.runInNewContext(source,{document,fetch:async()=>({ok:true,json:async()=>input}),Intl,Date,Map,Number,Math,Error});
+ const localStorage={getItem(){if(storageBlocked)throw Error('Blocked');return saved},setItem(k,v){if(storageBlocked)throw Error('Blocked');assert.equal(k,'portfolio-activity-snapshot-v1');saved=v}};
+ const fetch=async(url,opts)=>{calls.push({url,cache:opts.cache});const cur=sequence.shift();if(cur instanceof Error)throw cur;return{ok:cur!==null,json:async()=>cur}};
+ vm.runInNewContext(source,{document,localStorage,fetch,Intl,Date,Map,Number,Math,Error,JSON,AbortController,setTimeout,clearTimeout});
  await new Promise(resolve=>setImmediate(resolve));
- return elements;
+ return {el:elements,calls,get saved(){return saved}};
 }
+const check=(r,expected=data)=>{const e=r.el,days=expected.days.slice(-30);assert.equal(e.get('activity-total').textContent,days.reduce((s,d)=>s+d.count,0).toLocaleString('en-US'));assert.equal(e.get('activity-days').textContent,days.filter(d=>d.count).length+' / 30');const cells=e.get('activity-grid').children.filter(x=>x.title);assert.equal(cells.length,30);assert(cells[0].title.startsWith(days[0].date));assert(cells[29].title.startsWith(days[29].date));assert.equal(cells[0].textContent,String(Number(days[0].date.slice(-2))));assert.equal(e.get('activity-loaded').hidden,false);assert.equal(e.get('activity-status').hidden,true);assert(!e.has('activity-weeks')&&!e.has('activity-refresh'))};
 (async()=>{
- const valid=await run(data);assert.equal(valid.get('activity-total').textContent,data.days.reduce((s,d)=>s+d.count,0).toLocaleString('en-US'));assert.equal(valid.get('activity-days').textContent,data.days.filter(d=>d.count).length+' / 90');assert.equal(valid.get('activity-grid').children.filter(x=>x.title).length,90);assert.equal(valid.get('activity-loaded').hidden,false);
- assert(!valid.has('activity-weeks') && !valid.has('activity-refresh'));
- const invalid=await run({...data,days:data.days.slice(1)});assert.equal(invalid.get('activity-status').textContent,'Activity data is temporarily unavailable.');
- console.log('Live-data renderer: all 90 days, totals, compact grid and fail-closed invalid data passed.');
+ const valid=await run([data]);check(valid);assert.deepEqual(JSON.parse(valid.saved),data);assert.equal(valid.calls.length,1);
+ const older={...data,days:data.days.map((d,i)=>i<60?{...d,count:999}:d)};check(await run([older]),older);
+ const retry=await run([null,data]);check(retry);assert.equal(retry.calls.length,2);assert(retry.calls[1].url.startsWith('/activity.json?retry='));assert.equal(retry.calls[1].cache,'no-store');
+ const bad=await run([invalid,invalid],{cache:JSON.stringify(data)});check(bad);assert(bad.el.get('activity-range').textContent.includes('Last available snapshot'));
+ const offline=await run([new Error('offline'),null,data]);assert(offline.el.get('activity-status').textContent.startsWith('Activity data is temporarily unavailable.'));assert.equal(offline.el.get('activity-status').children[0].textContent,'Try again');await offline.el.get('activity-status').children[0].click();check(offline);assert.equal(offline.calls.length,3);
+ const corrupt=await run([invalid,invalid],{cache:JSON.stringify(invalid)});assert(corrupt.el.get('activity-status').textContent.startsWith('Activity data is temporarily unavailable.'));
+ const blocked=await run([data],{storageBlocked:true});check(blocked);
+ const stale=await run([{...data,as_of:'2026-12-27T12:00:00Z'},data]);check(stale);assert.equal(stale.calls.length,2);
+ console.log('PASS: normal snapshot, cache recovery, retry, manual retry, corrupt cache, unavailable storage, and timestamp validation; rolling 30 cells and totals, excluding older activity.');
 })().catch(e=>{console.error(e);process.exit(1)});
