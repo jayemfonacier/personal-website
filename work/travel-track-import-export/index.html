@@ -4,23 +4,23 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Travel Track Import &amp; Export | John Matthew Fonacier</title>
-<meta name="description" content="Private GPX track import and export with duplicate detection, spatial records, privacy filters and selected-route access checks.">
+<title>Horizon — Personal Travel OS | John Matthew Fonacier</title>
+<meta name="description" content="Horizon personal travel OS prototype with local GPX import, duplicate detection and selected-route export without exposing travel history.">
 <link rel="canonical" href="https://jmfonacier.dev/work/travel-track-import-export/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="John Matthew Fonacier">
-<meta property="og:title" content="Travel Track Import &amp; Export | John Matthew Fonacier">
-<meta property="og:description" content="Private GPX track import and export with duplicate detection, spatial records, privacy filters and selected-route access checks.">
+<meta property="og:title" content="Horizon — Personal Travel OS | John Matthew Fonacier">
+<meta property="og:description" content="Horizon personal travel OS prototype with local GPX import, duplicate detection and selected-route export without exposing travel history.">
 <meta property="og:url" content="https://jmfonacier.dev/work/travel-track-import-export/">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../case-study.css">
 </head>
 <body>
-<header><div class="top"><a class="back" id="back" href="../../index.html?workPage=1#projects">← Back to Work Log</a><button type="button" class="theme" id="theme" aria-label="Toggle color theme" hidden>Toggle theme</button></div></header>
+<header><div class="top"><a class="back" id="back" href="../../index.html?workGroup=personal&amp;workPage=1#projects">← Back to Work Log</a><button type="button" class="theme" id="theme" aria-label="Toggle color theme" hidden>Toggle theme</button></div></header>
 <main>
-<p class="eyebrow">Work Log / Case Study</p>
-<h1 id="title">Travel Track Import &amp; Export</h1>
-<p id="intro" class="lede">Project 5 of 19</p>
+<p class="eyebrow">Work Log / Personal Project</p>
+<h1 id="title">Horizon — Personal Travel OS</h1>
+<p id="intro" class="lede">Personal Project · 5 of 6</p>
 <div id="content">
 <section class="case-section" aria-labelledby="problem-title"><h2 id="problem-title"><span class="section-id">01</span>Problem statement</h2><p id="problem">Repeat GPS uploads can duplicate a journal, while exporting the whole journal risks sharing more location information than intended.</p></section>
 <section class="case-section" aria-labelledby="solution-title"><h2 id="solution-title"><span class="section-id">02</span>Solution</h2><p id="solution">Built GPX import and selective route export in a private local application. Import validates coordinates and timestamps, hashes content to detect duplicates, and applies privacy-zone rules before saving observations. Export rechecks access and redacts restricted points from a selected route.</p></section>
@@ -38,12 +38,12 @@
 <div class="mobile-stage"><div class="fallback-stage"><strong>PostgreSQL spatial data</strong><span>Store observations and route gaps</span></div></div>
 <div class="down" aria-hidden="true">↓</div>
 <div class="mobile-stage"><div class="fallback-stage"><strong>Single-track export</strong><span>Recheck access and redact GPX</span></div></div>
-</div><figcaption id="flow">Duplicate uploads return the existing result without storing another track. Export reads only the selected track and applies export privacy rules.</figcaption><p class="icon-legend">Technology logos identify confirmed products or tools; neutral icons show logical components.</p></figure><p id="scope" class="scope">Repository-backed local import/export; no live deployment or automatic background GPS claim.</p></section>
+</div><figcaption id="flow">Duplicate uploads return the existing result without storing another track. Export reads only the selected track and applies export privacy rules.</figcaption><p class="icon-legend">Technology logos identify confirmed products or tools; neutral icons show logical components.</p></figure><p id="scope" class="scope">Personal local prototype; illustrative route processing with no real destinations, travel history, account details or hosted-service claim.</p></section>
 <section class="case-section" aria-labelledby="impact-title"><h2 id="impact-title"><span class="section-id">04</span>Results / Impact</h2><span class="impact-label" id="impact-label">Demonstrated capability</span><p id="impact">Repeat GPX imports are detected without creating another stored track. Selected-route export with access and privacy checks avoids requiring the owner to share the entire journal.</p></section>
-<nav class="more" aria-label="Other case studies"><a id="previous" href="../health-record-dashboard/">← Health Record Dashboard</a><a id="next" href="../marketing-automation-crm-integration/">Marketing Automation &amp; CRM Integration →</a></nav>
+<nav class="more" aria-label="Other case studies"><a id="previous" href="../health-record-dashboard/">← Vitala — Personal Health OS</a><a id="next" href="../my-schedule/">My Schedule — Personal Timebox →</a></nav>
 </div>
 </main>
-<script type="application/json" id="case-model">{"title":"Travel Track Import \u0026 Export","flow":"Duplicate uploads return the existing result without storing another track. Export reads only the selected track and applies export privacy rules.","stages":[[["GPX upload","Track segments and timestamps"]],[["Rust parser","Validate coordinates and times"]],[["Content hash","Detect repeat uploads"]],[["Privacy filter","Suppress restricted locations"]],[["PostgreSQL spatial data","Store observations and route gaps"]],[["Single-track export","Recheck access and redact GPX"]]],"icons":{"1:0":["rust"],"4:0":["postgresql"]}}</script>
+<script type="application/json" id="case-model">{"title":"Horizon — Personal Travel OS","flow":"Duplicate uploads return the existing result without storing another track. Export reads only the selected track and applies export privacy rules.","stages":[[["GPX upload","Track segments and timestamps"]],[["Rust parser","Validate coordinates and times"]],[["Content hash","Detect repeat uploads"]],[["Privacy filter","Suppress restricted locations"]],[["PostgreSQL spatial data","Store observations and route gaps"]],[["Single-track export","Recheck access and redact GPX"]]],"icons":{"1:0":["rust"],"4:0":["postgresql"]}}</script>
 <script src="../../case-study.js" defer></script>
 <footer class="case-footer"><div id="analytics-settings" class="analytics-footer"><a href="/privacy/">Privacy notice</a></div></footer>
 <script src="/analytics.js?v=20261228-2" defer></script>

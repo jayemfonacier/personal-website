@@ -45,6 +45,7 @@ def render(case, i, cases):
     section = lambda n, label, field: f'<section class="case-section" aria-labelledby="{field}-title"><h2 id="{field}-title"><span class="section-id">{n:02d}</span>{label}</h2><p id="{field}">{h(case[field])}</p></section>'
     previous=navlink(cases[i-1] if i else None,'previous','left')
     next_link=navlink(cases[i+1] if i+1<len(cases) else None,'next','right')
+    category=case['category'];category_label='Personal Project' if category=='personal' else 'Professional Work'
     graph={name:case[name] for name in ('title','flow','stages','edges','icons') if name in case}
     return f'''<!DOCTYPE html>
 <html lang="en" data-theme="light">
@@ -64,11 +65,11 @@ def render(case, i, cases):
 <link rel="stylesheet" href="../../case-study.css">
 </head>
 <body>
-<header><div class="top"><a class="back" id="back" href="../../index.html?workPage={i//6+1}#projects">← Back to Work Log</a><button type="button" class="theme" id="theme" aria-label="Toggle color theme" hidden>Toggle theme</button></div></header>
+<header><div class="top"><a class="back" id="back" href="../../index.html?workGroup={category}&amp;workPage={i//6+1}#projects">← Back to Work Log</a><button type="button" class="theme" id="theme" aria-label="Toggle color theme" hidden>Toggle theme</button></div></header>
 <main>
-<p class="eyebrow">Work Log / Case Study</p>
+<p class="eyebrow">Work Log / {category_label}</p>
 <h1 id="title">{h(case["title"])}</h1>
-<p id="intro" class="lede">Project {i+1} of {len(cases)}</p>
+<p id="intro" class="lede">{category_label} · {i+1} of {len(cases)}</p>
 <div id="content">
 {section(1,'Problem statement','problem')}
 {section(2,'Solution','solution')}
@@ -114,10 +115,14 @@ else if(slug!==null) document.getElementById('title').textContent='Case study no
 
 def outputs():
     cases=json.loads((ROOT/'case-data.json').read_text())
-    assert len(cases)==19 and len({c['slug'] for c in cases})==len(cases)
+    assert len(cases)>=20 and len({c['slug'] for c in cases})==len(cases)
+    assert all(c['category'] in ('personal','professional') for c in cases)
     assert all(SLUG.fullmatch(c['slug']) and 60<=len(c['description'])<=160 and c['impact'].strip() and c['impact_label'] in ('Demonstrated capability','Qualitative outcome') for c in cases)
     assert len({c['description'] for c in cases})==len(cases)
-    files={ROOT/route(c['slug'])/'index.html':render(c,i,cases) for i,c in enumerate(cases)}
+    files={}
+    for category in ('professional','personal'):
+        group=[c for c in cases if c['category']==category]
+        files.update({ROOT/route(c['slug'])/'index.html':render(c,i,group) for i,c in enumerate(group)})
     files[ROOT/'case-study.html']=legacy(cases)
     urls=[BASE+'/']+[BASE+'/'+route(c['slug']) for c in cases]
     lab=json.loads((ROOT/'lab-data.json').read_text())

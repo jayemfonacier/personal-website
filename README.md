@@ -7,7 +7,7 @@ Use Work Log and Skills in the navigation. Review the narrow menu and both theme
 Keep Work Log cards in display order. Use generic capabilities, confirmed periods
 and non-sensitive outcomes. Review tags, icons, comments and attributes as well as
 visible copy. Leave out identifying combinations of details and private links.
-Each Work Log card links to a separate static case study (work/generic-slug/). The previous case-study.html?work=generic-slug URL redirects to its corresponding static route. Case study content, Results / Impact and search descriptions live in case-data.json; retain matching titles/order/slugs and label simplified logical architectures when exact implementation is unverified. Diagrams use local SVG with a mobile-friendly equivalent and text fallback when JavaScript is disabled. Never include private client or repository identifiers or config. The grid shows six cards per page. After replacing the list, call
+Each Work Log card links to a separate static case study (work/generic-slug/). The previous case-study.html?work=generic-slug URL redirects to its corresponding static route. Case study content, Results / Impact and search descriptions live in case-data.json; retain matching titles/order/slugs and label simplified logical architectures when exact implementation is unverified. Diagrams use local SVG with a mobile-friendly equivalent and text fallback when JavaScript is disabled. Never include private client or repository identifiers or config. Confirmed personal project names are public-safe; client work is anonymized. The separate professional/personal grids show six cards per page. After replacing the list, call
 `showWorkPage()` to return to the first page.
 
 ## Work Log timelines
@@ -55,7 +55,7 @@ CONTENT.md is the full public content inventory for the portfolio: profile, focu
 Run `python scripts/generate_case_studies.py` after intentional case-data.json
 changes. Generated HTML is committed, so no online build is required. The
 generator adds unique document titles, descriptions, Open Graph metadata and
-canonical links; sitemap.xml lists all 19 case-study routes and the homepage.
+canonical links; sitemap.xml lists all 20 case-study routes and the homepage.
 robots.txt advertises the sitemap. The compatibility page is noindex/follow
 to avoid indexing old query-string copies. Shared CSS and the existing diagram
 renderer live in case-study.css and case-study.js. Text and architecture stages

@@ -1,0 +1,9 @@
+.work-group-controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.work-group-controls[hidden]{display:none}.work-group-controls button{font:inherit;font-size:.88rem;font-weight:650;border:1px solid var(--border);border-radius:9px;background:var(--surface);padding:10px 14px;min-height:44px;cursor:pointer;color:var(--body)}
+.work-group-controls button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-muted);color:var(--accent)}
+.work-group-controls button span{font-size:.72rem;opacity:.85;margin-left:5px;white-space:nowrap}
+.work-group-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.work-group-caption{color:var(--secondary);font-size:.85rem;margin:0 0 16px}
+.work-category{font-size:.67rem;font-weight:650;letter-spacing:.065em;text-transform:uppercase;color:var(--secondary)}
+[data-work-group="personal"] .work-category{color:#086b48}[data-theme="dark"] [data-work-group="personal"] .work-category{color:#86efac}
+@media(max-width:420px){.work-group-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.work-group-controls button{text-align:left;padding:8px;font-size:.8rem}}
