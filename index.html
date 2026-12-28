@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>John Matthew Fonacier — Data Architecture & Engineering + AI Automation Specialist</title>
+<title>John Matthew Fonacier — Data Architecture & AI Orchestration</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
@@ -848,6 +848,37 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
 #certifications .section-label, .cert-group-header, .cert-date { color: var(--secondary); }
 @media (max-width: 420px) { .skills-grid { grid-template-columns: minmax(0, 1fr); } }
 
+
+/* Portfolio refresh: work-first, concise hero, compact but complete credentials. */
+.container,.nav-inner{max-width:1040px}
+.section{padding:62px 0}
+#hero{padding:62px 0 54px}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:36px;align-items:center}
+.hero-copy{min-width:0}.hero-name{font-size:clamp(2.7rem,5.7vw,4.5rem)}
+.hero-headline{max-width:570px;font-size:1.05rem}
+.hero-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hero-primary{background:var(--accent);color:var(--surface);border-radius:var(--radius-sm);padding:11px 16px;min-height:44px;display:inline-flex;align-items:center;gap:10px;font-size:.88rem;font-weight:600}
+[data-theme="dark"] .hero-primary{color:#111827}
+.hero-primary:hover{color:var(--surface);background:var(--accent-hover)}
+.hero-cta{margin:0}
+.hero-capabilities{min-width:0;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm)}
+.hero-capability-label{display:block;font-size:.72rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.hero-capabilities>div{display:grid;gap:3px;padding:14px 0;border-bottom:1px solid var(--border)}
+.hero-capabilities>div:last-child{border:0;padding-bottom:0}
+.hero-capabilities strong{font-size:.95rem;color:var(--body)}
+.hero-capabilities div span{font-size:.79rem;color:var(--secondary)}
+#projects{background:var(--subtle)}
+.projects-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.project-card{gap:9px;padding:22px}
+.project-detail{margin-top:10px;min-height:44px;display:inline-flex;align-items:center}
+.cert-item{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px}
+.cert-icon-placeholder{width:48px;height:40px;display:flex;align-items:center;justify-content:center;background:white;color:#42516f;border:1px solid var(--border);border-radius:8px;flex-shrink:0;font-weight:700}
+.cert-icon-placeholder img{width:42px;height:34px;object-fit:contain}
+.cert-meta{min-width:0;max-width:100%}
+.cert-date{white-space:normal;text-align:right}
+.cert-name{min-width:0}
+@media(max-width:760px){.hero-layout{grid-template-columns:1fr;gap:20px}.hero-capabilities{padding:16px}.hero-capabilities>div{padding:10px 0}#hero{padding:44px 0 36px}.projects-grid{grid-template-columns:minmax(0,1fr)}.section{padding:42px 0}.hero-actions{gap:8px}.cert-item{grid-template-columns:48px minmax(0,1fr);gap:5px 11px}.cert-meta{grid-column:2}.cert-date{text-align:left}.hero-primary{min-height:44px}}
+
 </style>
 </head>
 
@@ -858,10 +889,10 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
   <div class="nav-inner">
     <a href="#hero" class="nav-logo">JM Fonacier</a>
     <ul class="nav-links" id="navLinks">
+      <li><a href="#projects">Work Log</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#services">Focus</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Work Log</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#certifications">Certs</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -875,180 +906,27 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
 
 <!-- ─── HERO ─── -->
 <section id="hero">
-  <div class="container">
-    <div class="hero-eyebrow">Data Engineer & Automation Specialist</div>
+  <div class="container hero-layout">
+    <div class="hero-copy">
+    <div class="hero-eyebrow">Data Architecture &amp; AI Orchestration</div>
     <h1 class="hero-name">John Matthew<br>Fonacier</h1>
-    <p class="hero-headline">I build data infrastructure and automation: leveraging Azure, Databricks & MS Fabric for scalable data solutions, alongside n8n & Power Automate to streamline workflows using AI Agents.</p>
-    <a href="mailto:jayemfonacier@gmail.com" class="hero-cta">
+    <p class="hero-headline">I design scalable data platforms and orchestrate AI-assisted workflows, turning complex data and processes into reliable, tested systems.</p>
+    <div class="hero-actions"><a href="#projects" class="hero-primary">View work log <span aria-hidden="true">→</span></a><a href="mailto:jayemfonacier@gmail.com" class="hero-cta">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
       Get in touch
-    </a>
+    </a></div>
     <div class="hero-certs">
-      <span class="hero-cert-item">🏅 10× Microsoft Certified</span>
-      <span class="hero-cert-item">🏅 10× Databricks Certified</span>
-      <span class="hero-cert-item">🏅 5× Other Certifications</span>
+      <span class="hero-cert-item">Microsoft credentials</span>
+      <span class="hero-cert-item">Databricks credentials</span>
+      <span class="hero-cert-item">SAFe &amp; professional credentials</span>
     </div>
-  </div>
-</section>
-
-<!-- ─── ABOUT ─── -->
-<section id="about" class="section">
-  <div class="container">
-    <div class="section-label">About</div>
-    <h2 class="section-title">Background</h2>
-    <p class="about-text">
-      Data engineer specializing in building and scaling modern data platforms across <strong>Azure and AWS</strong>. 
-      Core expertise spans end-to-end pipeline development, lakehouse and medallion architecture, and data quality tooling for 
-      large enterprise environments. Experienced leading cross-functional engineering teams in Scrum environments.
-      <br><br>
-      Currently consulting independently, focused on <strong>Microsoft Fabric architecture</strong>, Databricks-based data platforms, 
-      and <strong>AI automation</strong> using tools like n8n, Power Automate, and Zapier.
-    </p>
-  </div>
-</section>
-
-<!-- ─── SERVICES ─── -->
-<section id="services" class="section">
-  <div class="container">
-    <div class="reveal">
-      <div class="section-label">Focus Areas</div>
-      <h2 class="section-title">Focus Areas</h2>
-      <div class="services-grid">
-      <div class="service-card">
-        <span class="service-icon">🏗️</span>
-        <div class="service-title">Data Architecture & Lakehouse Design</div>
-        <p class="service-desc">Medallion architecture design, Microsoft Fabric implementation, Databricks lakehouse buildouts, and data modeling for enterprise platforms.</p>
-      </div>
-      <div class="service-card">
-        <span class="service-icon">⚙️</span>
-        <div class="service-title">Data Pipeline Engineering</div>
-        <p class="service-desc">End-to-end ETL/ELT pipeline development using Azure Data Factory, Databricks, Microsoft Fabric Pipelines, and Apache Airflow across multi-cloud environments.</p>
-      </div>
-      <div class="service-card">
-        <span class="service-icon">🤖</span>
-        <div class="service-title">AI & Workflow Automation</div>
-        <p class="service-desc">I automate workflows with n8n, Zapier and Power Automate. I use Codex, Claude (including Cowork) and ChatGPT to plan, build and review software.</p>
-      </div>
-      <div class="service-card">
-        <span class="service-icon">🔍</span>
-        <div class="service-title">Data Quality & Observability</div>
-        <p class="service-desc">Configurable data quality frameworks covering accuracy, completeness, consistency, freshness, validity, and uniqueness — with alerting and dashboards.</p>
-      </div>
-      <div class="service-card">
-        <span class="service-icon">📊</span>
-        <div class="service-title">Analytics & Reporting</div>
-        <p class="service-desc">Power BI dashboard development, semantic model design, and self-serve analytics infrastructure for operational and executive reporting.</p>
-      </div>
-      <div class="service-card">
-        <span class="service-icon">☁️</span>
-        <div class="service-title">Cloud & DevOps Consulting</div>
-        <p class="service-desc">Infrastructure-as-code with Terraform, CI/CD pipeline setup, cloud cost monitoring, and cloud migration support across Azure and AWS.</p>
-      </div>
-      </div>
     </div>
-  </div>
-</section>
-
-<!-- ─── EXPERIENCE ─── -->
-<section id="experience" class="section">
-  <div class="container">
-    <div class="section-label">Work History</div>
-    <h2 class="section-title">Experience</h2>
-    <div class="timeline">
-
-      <!-- Current: Generic consulting -->
-      <div class="timeline-item">
-        <div class="timeline-dot current"></div>
-        <div class="timeline-meta">
-          <span class="timeline-role">Data Engineering & AI Automation</span>
-          <span class="timeline-company">IT Consulting</span>
-          <span class="timeline-dates">Oct 2024 – Present</span>
-        </div>
-      </div>
-
-      <!-- Procter & Gamble -->
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-meta">
-          <span class="timeline-role">Data Engineering Manager → Senior Data Engineer</span>
-          <span class="timeline-company">Procter & Gamble</span>
-          <span class="timeline-dates">Sep 2020 – Oct 2024</span>
-        </div>
-        <div class="sub-roles">
-          <div class="sub-role">
-            <div class="sub-role-title">Senior Data Engineer</div>
-            <div class="sub-role-dates">Jan 2023 – Oct 2024</div>
-            <ul class="timeline-bullets" style="margin-top:6px">
-              <li>Automated master data generation in Databricks with user approval workflows, improving data freshness and completeness to &lt;1 day lag.</li>
-              <li>Automated merchandiser allocation across product and store hierarchies in Databricks, with Salesforce integration for mobile visibility.</li>
-              <li>Developed a configurable API Integrations tool in Databricks connecting to external partner APIs.</li>
-            </ul>
-          </div>
-          <div class="sub-role" style="margin-top:12px">
-            <div class="sub-role-title">Technical Project Manager & Data Engineer</div>
-            <div class="sub-role-dates">Oct 2021 – Dec 2022</div>
-            <ul class="timeline-bullets" style="margin-top:6px">
-              <li>Implemented Scrum across development teams, increasing velocity by up to 30% and reducing duplicate work.</li>
-              <li>Led development of a configurable Data Quality Tool in Databricks and Power BI, scaled to support over 200 data sources with email alerting via Logic Apps.</li>
-              <li>Built a documentation-as-code API Wrapper for Azure DevOps Wiki and Alation Data Catalog.</li>
-            </ul>
-          </div>
-          <div class="sub-role" style="margin-top:12px">
-            <div class="sub-role-title">Data Engineer</div>
-            <div class="sub-role-dates">Sep 2020 – Sep 2021</div>
-            <ul class="timeline-bullets" style="margin-top:6px">
-              <li>Led data pipeline development for APAC, Middle East, and Africa across Retail Executions and Supply Chain domains.</li>
-              <li>Automated file transfers (JSON, Excel, CSV) from SFTP and APIs to SharePoint and ADLSv2 via Power Automate, with quality checks and archiving.</li>
-              <li>Implemented Alation Data Catalog across Databricks workspaces, SQL Servers, and storage accounts — accelerating use case delivery and knowledge documentation.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- Stratpoint -->
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-meta">
-          <span class="timeline-role">Cloud Engineer</span>
-          <span class="timeline-company">Stratpoint Technologies</span>
-          <span class="timeline-dates">Dec 2019 – Aug 2020</span>
-        </div>
-        <ul class="timeline-bullets">
-          <li>Part of the Cloud Center of Excellence (CCoE); onboarded teams to DevOps processes and supported cloud operations across internal and external partners.</li>
-          <li>Developed backend of an AWS Cloud Cost Monitoring tool using AWS SDK for JavaScript; deployed high-availability environment using EKS.</li>
-          <li>Implemented centralized logging using CloudWatch, CloudWatch Agent, and Papertrail; built CI/CD pipeline using GitLab.</li>
-        </ul>
-      </div>
-
-      <!-- SGV -->
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-meta">
-          <span class="timeline-role">Cyber Security Analyst</span>
-          <span class="timeline-company">SGV & Co.</span>
-          <span class="timeline-dates">Jun 2019 – Sep 2019</span>
-        </div>
-        <ul class="timeline-bullets">
-          <li>Conducted passive reconnaissance and penetration testing on static and dynamic web applications.</li>
-          <li>Set up a local SFTP server for penetration test extracts; automated data processing (flattening, joining, cleaning) using pandas.</li>
-        </ul>
-      </div>
-
-      <!-- Integrated Open Source -->
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-meta">
-          <span class="timeline-role">Software Developer & System Administrator</span>
-          <span class="timeline-company">Integrated Open Source Solutions</span>
-          <span class="timeline-dates">Jan 2019 – Apr 2019</span>
-        </div>
-        <ul class="timeline-bullets">
-          <li>Supported day-to-day infrastructure operations; provisioned dev environments and monitored system performance.</li>
-          <li>Built automated scheduling and invoicing workflows integrating Calendly, Power Automate, Outlook, and Twilio for SMS notifications.</li>
-        </ul>
-      </div>
-
-    </div>
+    <aside class="hero-capabilities" aria-label="Current specializations">
+      <span class="hero-capability-label">Current focus</span>
+      <div><strong>Data platforms</strong><span>Architecture · Fabric · Databricks</span></div>
+      <div><strong>AI orchestration</strong><span>Multi-agent workflows · Quality gates</span></div>
+      <div><strong>Software &amp; automation</strong><span>Integrations · Reliable delivery</span></div>
+    </aside>
   </div>
 </section>
 
@@ -1378,6 +1256,166 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
   </div>
 </section>
 
+<!-- ─── ABOUT ─── -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="section-label">About</div>
+    <h2 class="section-title">Background</h2>
+    <p class="about-text">
+      I lead data engineering delivery and specialize in <strong>Microsoft Fabric, Azure and Databricks</strong>, building scalable lakehouse architectures, reliable pipelines and data-quality frameworks. My work combines technical architecture with cross-functional delivery and governance.
+      <br><br>
+      My current focus is <strong>AI orchestration and workflow automation</strong>, coordinating specialized agents, repository-based handoffs, scheduled execution and independent quality gates to deliver maintainable software and data solutions.
+    </p>
+  </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Focus Areas</div>
+      <h2 class="section-title">Focus Areas</h2>
+      <div class="services-grid">
+      <div class="service-card">
+        <span class="service-icon">🏗️</span>
+        <div class="service-title">Data Architecture & Lakehouse Design</div>
+        <p class="service-desc">Medallion architecture design, Microsoft Fabric implementation, Databricks lakehouse buildouts, and data modeling for enterprise platforms.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">⚙️</span>
+        <div class="service-title">Data Pipeline Engineering</div>
+        <p class="service-desc">End-to-end ETL/ELT pipeline development using Azure Data Factory, Databricks, Microsoft Fabric Pipelines, and Apache Airflow across multi-cloud environments.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🤖</span>
+        <div class="service-title">AI & Workflow Automation</div>
+        <p class="service-desc">I automate workflows with n8n, Zapier and Power Automate. I use Codex, Claude (including Cowork) and ChatGPT to plan, build and review software.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🔍</span>
+        <div class="service-title">Data Quality & Observability</div>
+        <p class="service-desc">Configurable data quality frameworks covering accuracy, completeness, consistency, freshness, validity, and uniqueness — with alerting and dashboards.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">📊</span>
+        <div class="service-title">Analytics & Reporting</div>
+        <p class="service-desc">Power BI dashboard development, semantic model design, and self-serve analytics infrastructure for operational and executive reporting.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">☁️</span>
+        <div class="service-title">Cloud & DevOps Consulting</div>
+        <p class="service-desc">Infrastructure-as-code with Terraform, CI/CD pipeline setup, cloud cost monitoring, and cloud migration support across Azure and AWS.</p>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EXPERIENCE ─── -->
+<section id="experience" class="section">
+  <div class="container">
+    <div class="section-label">Work History</div>
+    <h2 class="section-title">Experience</h2>
+    <div class="timeline">
+
+      <!-- Current: Generic consulting -->
+      <div class="timeline-item">
+        <div class="timeline-dot current"></div>
+        <div class="timeline-meta">
+          <span class="timeline-role">Data Engineering & AI Automation</span>
+          <span class="timeline-company">IT Consulting</span>
+          <span class="timeline-dates">Oct 2024 – Present</span>
+        </div>
+      </div>
+
+      <!-- Procter & Gamble -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-role">Data Engineering Manager → Senior Data Engineer</span>
+          <span class="timeline-company">Procter & Gamble</span>
+          <span class="timeline-dates">Sep 2020 – Oct 2024</span>
+        </div>
+        <div class="sub-roles">
+          <div class="sub-role">
+            <div class="sub-role-title">Senior Data Engineer</div>
+            <div class="sub-role-dates">Jan 2023 – Oct 2024</div>
+            <ul class="timeline-bullets" style="margin-top:6px">
+              <li>Automated master data generation in Databricks with user approval workflows, improving data freshness and completeness to &lt;1 day lag.</li>
+              <li>Automated merchandiser allocation across product and store hierarchies in Databricks, with Salesforce integration for mobile visibility.</li>
+              <li>Developed a configurable API Integrations tool in Databricks connecting to external partner APIs.</li>
+            </ul>
+          </div>
+          <div class="sub-role" style="margin-top:12px">
+            <div class="sub-role-title">Technical Project Manager & Data Engineer</div>
+            <div class="sub-role-dates">Oct 2021 – Dec 2022</div>
+            <ul class="timeline-bullets" style="margin-top:6px">
+              <li>Implemented Scrum across development teams, increasing velocity by up to 30% and reducing duplicate work.</li>
+              <li>Led development of a configurable Data Quality Tool in Databricks and Power BI, scaled to support over 200 data sources with email alerting via Logic Apps.</li>
+              <li>Built a documentation-as-code API Wrapper for Azure DevOps Wiki and Alation Data Catalog.</li>
+            </ul>
+          </div>
+          <div class="sub-role" style="margin-top:12px">
+            <div class="sub-role-title">Data Engineer</div>
+            <div class="sub-role-dates">Sep 2020 – Sep 2021</div>
+            <ul class="timeline-bullets" style="margin-top:6px">
+              <li>Led data pipeline development for APAC, Middle East, and Africa across Retail Executions and Supply Chain domains.</li>
+              <li>Automated file transfers (JSON, Excel, CSV) from SFTP and APIs to SharePoint and ADLSv2 via Power Automate, with quality checks and archiving.</li>
+              <li>Implemented Alation Data Catalog across Databricks workspaces, SQL Servers, and storage accounts — accelerating use case delivery and knowledge documentation.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stratpoint -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-role">Cloud Engineer</span>
+          <span class="timeline-company">Stratpoint Technologies</span>
+          <span class="timeline-dates">Dec 2019 – Aug 2020</span>
+        </div>
+        <ul class="timeline-bullets">
+          <li>Part of the Cloud Center of Excellence (CCoE); onboarded teams to DevOps processes and supported cloud operations across internal and external partners.</li>
+          <li>Developed backend of an AWS Cloud Cost Monitoring tool using AWS SDK for JavaScript; deployed high-availability environment using EKS.</li>
+          <li>Implemented centralized logging using CloudWatch, CloudWatch Agent, and Papertrail; built CI/CD pipeline using GitLab.</li>
+        </ul>
+      </div>
+
+      <!-- SGV -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-role">Cyber Security Analyst</span>
+          <span class="timeline-company">SGV & Co.</span>
+          <span class="timeline-dates">Jun 2019 – Sep 2019</span>
+        </div>
+        <ul class="timeline-bullets">
+          <li>Conducted passive reconnaissance and penetration testing on static and dynamic web applications.</li>
+          <li>Set up a local SFTP server for penetration test extracts; automated data processing (flattening, joining, cleaning) using pandas.</li>
+        </ul>
+      </div>
+
+      <!-- Integrated Open Source -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-role">Software Developer & System Administrator</span>
+          <span class="timeline-company">Integrated Open Source Solutions</span>
+          <span class="timeline-dates">Jan 2019 – Apr 2019</span>
+        </div>
+        <ul class="timeline-bullets">
+          <li>Supported day-to-day infrastructure operations; provisioned dev environments and monitored system performance.</li>
+          <li>Built automated scheduling and invoicing workflows integrating Calendly, Power Automate, Outlook, and Twilio for SMS notifications.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
 <section id="skills" class="section">
   <div class="container">
     <div class="section-label">Technical Proficiencies</div>
@@ -1434,22 +1472,45 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
         </div>
       </div>
       <div class="skill-group">
-        <div class="skill-group-label">AI & Automation</div>
+        <div class="skill-group-label">AI Engineering &amp; Agent Orchestration</div>
         <div class="skill-list">
           <div class="skill-item">AI-assisted Engineering</div>
+          <div class="skill-item">Multi-Agent Orchestration</div>
+          <div class="skill-item">AI Workflow Design</div>
+          <details class="compact-list">
+            <summary><span class="compact-show">Show 11 more skills</span><span class="compact-hide">Hide 11 additional skills</span></summary>
+            <div class="skill-list">
+          <div class="skill-item">Agent Delegation &amp; Task Ownership</div>
+          <div class="skill-item">Prompt &amp; Context Design</div>
+          <div class="skill-item">Scheduled Agent Workflows</div>
+          <div class="skill-item">GitHub-based Agent Handoffs</div>
+          <div class="skill-item">Independent QA &amp; Quality Gates</div>
+          <div class="skill-item">Performance Benchmarking &amp; Regression Testing</div>
+          <div class="skill-item">Human Approval &amp; Merge Gates</div>
+          <div class="skill-item">Checkpointing &amp; Local Evidence</div>
+          <div class="skill-item">Resource-Aware Agent Scheduling</div>
+          <div class="skill-item">NLP / Text Classification</div>
+          <div class="skill-item">Generative AI Integration</div>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">AI Tools &amp; Automation</div>
+        <div class="skill-list">
           <div class="skill-item">Codex</div>
           <div class="skill-item">Claude (including Cowork)</div>
-          <details class="compact-list">
-            <summary><span class="compact-show">Show 8 more skills</span><span class="compact-hide">Hide 8 additional skills</span></summary>
-            <div class="skill-list">
           <div class="skill-item">ChatGPT</div>
+          <details class="compact-list">
+            <summary><span class="compact-show">Show 7 more skills</span><span class="compact-hide">Hide 7 additional skills</span></summary>
+            <div class="skill-list">
+          <div class="skill-item">Dot</div>
+          <div class="skill-item">Duet</div>
+          <div class="skill-item">Copilot</div>
           <div class="skill-item">n8n</div>
           <div class="skill-item">Zapier</div>
           <div class="skill-item">Power Automate</div>
-          <div class="skill-item">AI Workflow Design</div>
           <div class="skill-item">Calendar Automation</div>
-          <div class="skill-item">NLP / Text Classification</div>
-          <div class="skill-item">Generative AI Integration</div>
             </div>
           </details>
         </div>
@@ -1493,9 +1554,11 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
           <div class="skill-item">HubSpot</div>
           <div class="skill-item">SharePoint</div>
           <details class="compact-list">
-            <summary><span class="compact-show">Show 11 more skills</span><span class="compact-hide">Hide 11 additional skills</span></summary>
+            <summary><span class="compact-show">Show 13 more skills</span><span class="compact-hide">Hide 13 additional skills</span></summary>
             <div class="skill-list">
           <div class="skill-item">Xero</div>
+          <div class="skill-item">WorkGuru</div>
+          <div class="skill-item">Zoho CRM</div>
           <div class="skill-item">ShiftCare</div>
           <div class="skill-item">Splose</div>
           <div class="skill-item">Employment Hero</div>
@@ -1522,46 +1585,56 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
     <div class="cert-group">
       <div class="cert-group-header">Microsoft</div>
       <div class="cert-list">
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="fabric">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">Fabric Data Engineer Associate (DP-700)</div>
           <div class="cert-meta"><span class="cert-date">Issued Nov 2025</span></div>
         </div>
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="azure">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">Azure AI Engineer Associate (AI-102)</div>
           <div class="cert-meta"><span class="cert-date">Issued Nov 2024</span></div>
         </div>
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="credential">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">Security, Compliance, and Identity Fundamentals (SC-900)</div>
           <div class="cert-meta"><span class="cert-date">Issued Oct 2024</span></div>
         </div>
           <details class="compact-list">
             <summary><span class="compact-show">Show 7 more certifications</span><span class="compact-hide">Hide 7 additional certifications</span></summary>
             <div class="cert-list">
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="fabric">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">Fabric Analytics Engineer Associate (DP-600)</div>
           <div class="cert-meta"><span class="cert-date">Issued Jul 2024</span></div>
         </div>
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="credential">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">Power BI Data Analyst Associate (PL-300)</div>
           <div class="cert-meta"><span class="cert-date">Issued Jul 2024</span></div>
         </div>
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="azure">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">Azure Data Engineer Associate (DP-203)</div>
           <div class="cert-meta"><span class="cert-date">Issued Jul 2024</span></div>
         </div>
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="credential">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">Power Platform Fundamentals (PL-900)</div>
           <div class="cert-meta"><span class="cert-date">Issued Mar 2021</span></div>
         </div>
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="azure">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">Azure AI Fundamentals (AI-900)</div>
           <div class="cert-meta"><span class="cert-date">Issued Oct 2020</span></div>
         </div>
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="azure">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">Azure Data Fundamentals (DP-900)</div>
           <div class="cert-meta"><span class="cert-date">Issued Oct 2020</span></div>
         </div>
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="azure">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">Azure Fundamentals (AZ-900)</div>
           <div class="cert-meta"><span class="cert-date">Issued Apr 2020</span></div>
         </div>
@@ -1574,50 +1647,61 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
     <div class="cert-group">
       <div class="cert-group-header">Databricks</div>
       <div class="cert-list">
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="databricks">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">Certified Generative AI Engineer Associate</div>
           <div class="cert-meta"><span class="cert-date">Issued Oct 2025</span></div>
         </div>
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="databricks">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">Certified Data Engineer Professional</div>
           <div class="cert-meta"><span class="cert-date">Issued Jun 2024</span></div>
         </div>
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="databricks">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">Certified Data Engineer Associate</div>
           <div class="cert-meta"><span class="cert-date">Issued Jun 2024</span></div>
         </div>
           <details class="compact-list">
             <summary><span class="compact-show">Show 8 more certifications</span><span class="compact-hide">Hide 8 additional certifications</span></summary>
             <div class="cert-list">
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="databricks">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">Certified Associate Developer</div>
           <div class="cert-meta"><span class="cert-date">Issued Jun 2024</span></div>
         </div>
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="databricks">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">Azure Platform Architect</div>
           <div class="cert-meta"><span class="cert-date">Issued Jun 2024</span></div>
         </div>
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="databricks">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">AWS Platform Architect</div>
           <div class="cert-meta"><span class="cert-date">Issued Jun 2024</span></div>
         </div>
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="databricks">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">GCP Platform Architect</div>
           <div class="cert-meta"><span class="cert-date">Issued Jun 2024</span></div>
         </div>
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="databricks">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">Generative AI Fundamentals</div>
           <div class="cert-meta"><span class="cert-date">Issued Sep 2023</span></div>
         </div>
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="databricks">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">Lakehouse Platform Fundamentals</div>
           <div class="cert-meta"><span class="cert-date">Issued Sep 2023</span></div>
         </div>
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="databricks">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">Platform Administrator</div>
           <div class="cert-meta"><span class="cert-date">Issued Sep 2023</span></div>
         </div>
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="databricks">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">SQL Analyst Associate</div>
           <div class="cert-meta"><span class="cert-date">Issued Apr 2022</span></div>
         </div>
@@ -1630,26 +1714,36 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
     <div class="cert-group">
       <div class="cert-group-header">Others</div>
       <div class="cert-list">
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="safe">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
+          <div class="cert-name">Certified SAFe® Agilist — SAFe by Scaled Agile, Inc.</div>
+          <div class="cert-meta"><span class="cert-date">Issued Aug 2026 · Expires Aug 2027</span></div>
+        </div>
+                <div class="cert-item" data-cert-icon="devops">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">Site Reliability Engineering Foundation — DevOps Institute</div>
           <div class="cert-meta"><span class="cert-date">Issued Mar 2022</span></div>
         </div>
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="devops">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">DevOps Foundations Certification — DevOps Institute</div>
           <div class="cert-meta"><span class="cert-date">Issued Mar 2022</span></div>
         </div>
-                <div class="cert-item">
+          <details class="compact-list">
+            <summary><span class="compact-show">Show 3 more certifications</span><span class="compact-hide">Hide 3 additional certifications</span></summary>
+            <div class="cert-list">
+                <div class="cert-item" data-cert-icon="scrum">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">Professional Scrum Master 1 (PSM1) — Scrum.org</div>
           <div class="cert-meta"><span class="cert-date">Issued Jul 2021</span></div>
         </div>
-          <details class="compact-list">
-            <summary><span class="compact-show">Show 2 more certifications</span><span class="compact-hide">Hide 2 additional certifications</span></summary>
-            <div class="cert-list">
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="terraform">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">Terraform Associate (HCTA0-002) — HashiCorp</div>
           <div class="cert-meta"><span class="cert-date">Issued Aug 2020</span></div>
         </div>
-                <div class="cert-item">
+                <div class="cert-item" data-cert-icon="aws">
+          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
           <div class="cert-name">AWS Certified Cloud Practitioner (CLF-C01)</div>
           <div class="cert-meta"><span class="cert-date">Issued Jan 2020</span></div>
         </div>
@@ -1702,7 +1796,7 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
 <!-- ─── FOOTER ─── -->
 <footer>
   <div class="container">
-    <p class="footer-text">John Matthew Fonacier · Data Architecture & Engineering + AI Automation Specialist · Philippines · <a href="https://linkedin.com/in/jayemfonacier" style="color:var(--placeholder)" target="_blank">LinkedIn</a></p>
+    <p class="footer-text">John Matthew Fonacier · Data Architecture &amp; AI Orchestration · Philippines · <a href="https://linkedin.com/in/jayemfonacier" style="color:var(--placeholder)" target="_blank">LinkedIn</a></p>
   </div>
 </footer>
 
@@ -1733,6 +1827,16 @@ navLinks.querySelectorAll('a').forEach(link => {
     mobileToggle.textContent = '☰';
   });
 });
+// Certification issuer logos, served locally.
+fetch('cert-icons.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(assets=>{
+ document.querySelectorAll('[data-cert-icon]').forEach(row=>{
+  const uri=assets[row.dataset.certIcon]?.data;
+  if(typeof uri!=='string'||!/^data:image\/(svg\+xml|png);base64,/.test(uri))return;
+  const mark=row.querySelector('.cert-icon-placeholder');
+  const img=document.createElement('img');img.src=uri;img.alt='';mark.replaceChildren(img);
+ });
+}).catch(()=>{ /* neutral credential mark remains */ });
+
 // Work Log
 const grid = document.getElementById('work-items');
 const pager = document.getElementById('work-pages');
