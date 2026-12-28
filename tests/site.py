@@ -40,6 +40,17 @@ def check_cert_marks():
     assert b'#FF3621' in base64.b64decode(logos['databricks']['data'].split(',')[1])
     assert re.search(r'\.cert-icon-placeholder\{[^}]*background:transparent;', html)
 check_cert_marks()
+def check_workflow():
+    root=Path(__file__).resolve().parent.parent
+    html=root.joinpath('index.html').read_text()
+    assert html.count('id="ai-workflow"')==1
+    workflow=html.split('id="ai-workflow"',1)[1].split('</section>',1)[0]
+    assert workflow.count('class="workflow-node')==8 and 'workflow-feedback' in workflow
+    assert html.index('id="projects"')<html.index('id="ai-workflow"')<html.index('id="services"')
+    assert html.index('id="analytics-settings"')<html.index('</footer>') and html.index('id="analytics-settings"')>html.index('<footer>')
+    pages=[root/'index.html',root/'case-study.html',root/'privacy/index.html',*root.glob('work/*/index.html')]
+    assert all('href="/favicon.svg"' in p.read_text() for p in pages)
+check_workflow()
 if '--static-only' in sys.argv:
     print('Static disclosure markup passed: 72 skills, 27 certifications, 11 groups.')
     raise SystemExit(0)

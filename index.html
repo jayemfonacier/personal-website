@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
-<head>
+<head><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="google-site-verification" content="v_IflqGZ1i35sVpy14xHf2wcyCoj8Xd_3cJE3CDwIl8" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -882,12 +882,31 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
 .project-detail{margin-top:10px;min-height:44px;display:inline-flex;align-items:center}
 .cert-item{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px}
 .cert-icon-placeholder{width:48px;height:40px;display:flex;align-items:center;justify-content:center;background:transparent;color:#42516f;border:0;border-radius:8px;flex-shrink:0;font-weight:700}
-.cert-icon-placeholder img{width:42px;height:34px;object-fit:contain}
+.cert-icon-placeholder img{width:42px;height:34px;object-fit:contain}.cert-name-mark{font:700 13px/1.15 system-ui,sans-serif;color:var(--body)}.cert-dark-mark{display:none}[data-theme="dark"] .cert-light-mark{display:none}[data-theme="dark"] .cert-dark-mark{display:block}
 .cert-meta{min-width:0;max-width:100%}
 .cert-date{white-space:normal;text-align:right}
 .cert-name{min-width:0}
 @media(max-width:760px){.hero-layout{grid-template-columns:1fr;gap:20px}.hero-capabilities{padding:16px}.hero-capabilities>div{padding:10px 0}#hero{padding:44px 0 36px}.projects-grid{grid-template-columns:minmax(0,1fr)}.section{padding:42px 0}.hero-actions{gap:8px}.cert-item{grid-template-columns:48px minmax(0,1fr);gap:5px 11px}.cert-meta{grid-column:2}.cert-date{text-align:left}.hero-primary{min-height:44px}}
 
+/* AI delivery diagram: flow rows on desktop, connected stack on narrow screens. */
+.workflow-figure{margin:24px 0 0;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:20px;}
+.workflow-row{display:grid;align-items:stretch;gap:8px;}
+.workflow-top{grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);}
+.workflow-bottom{grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr);}
+.workflow-node{min-width:0;background:var(--subtle);border:1px solid var(--border);border-radius:10px;padding:12px 14px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:4px;}
+.workflow-node strong{font-size:.95rem;line-height:1.3;color:var(--body);}
+.workflow-node span:not(.workflow-step){font-size:.8rem;line-height:1.35;color:var(--secondary);}
+.workflow-step{color:var(--accent);font-size:.69rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;line-height:1.3;}
+.workflow-accent{border-color:var(--accent);background:var(--accent-muted);}
+.workflow-arrow,.workflow-down{color:var(--accent);font-size:1.15rem;font-weight:600;display:grid;place-items:center;}
+.workflow-down{height:28px;}
+.workflow-lanes{border:1px dashed var(--muted-border);border-radius:10px;padding:11px;text-align:center;}
+.workflow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px;}
+.workflow-feedback{margin-top:14px;padding:10px;background:var(--accent-muted);border-radius:8px;color:var(--body);font-size:.82rem;text-align:center;}
+.workflow-feedback span{font-weight:bold;color:var(--accent);margin-right:4px;}
+.workflow-figure figcaption{margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:.84rem;line-height:1.5;color:var(--secondary);}
+@media(max-width:760px){.nav-links:not(.open){display:none}.nav-mobile-toggle{display:block}.nav-links.open{display:flex;flex-direction:column;position:absolute;top:56px;left:0;right:0;background:var(--bg);padding:16px;gap:12px;border-bottom:1px solid var(--border)}}
+@media(max-width:560px){.workflow-figure{padding:12px}.workflow-top,.workflow-bottom,.workflow-grid{grid-template-columns:minmax(0,1fr)}.workflow-arrow{font-size:0;height:20px}.workflow-arrow::before{content:"↓";font-size:1.1rem}.workflow-grid{gap:7px}.workflow-node{padding:10px}.workflow-down{height:24px}}
 </style>
 </head>
 
@@ -900,6 +919,7 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
     <ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
       <li><a href="#projects">Work Log</a></li>
+      <li><a href="#ai-workflow">AI Workflow</a></li>
       <li><a href="#services">Focus</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -1279,6 +1299,40 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
 </section>
 
 <!-- ─── SERVICES ─── -->
+<!-- ─── AI DELIVERY WORKFLOW ─── -->
+<section id="ai-workflow" class="section">
+  <div class="container">
+    <div class="section-label">How I deliver</div>
+    <h2 class="section-title">AI Delivery Workflow</h2>
+    <figure class="workflow-figure" aria-labelledby="workflow-caption">
+      <div class="workflow-row workflow-top">
+        <div class="workflow-node"><span class="workflow-step">01 · Input</span><strong>Human direction</strong><span>Goals, scope &amp; constraints</span></div>
+        <span class="workflow-arrow" aria-hidden="true">→</span>
+        <div class="workflow-node workflow-accent"><span class="workflow-step">02 · Coordinate</span><strong>AI orchestrator</strong><span>Prioritize, plan &amp; assign</span></div>
+      </div>
+      <div class="workflow-down" aria-hidden="true">↓</div>
+      <div class="workflow-lanes">
+        <div class="workflow-step">03 · Parallel specialist agents</div>
+        <div class="workflow-grid">
+          <div class="workflow-node"><strong>Research &amp; design</strong><span>Requirements, architecture</span></div>
+          <div class="workflow-node"><strong>Implementation</strong><span>Isolated branches, code</span></div>
+          <div class="workflow-node"><strong>Review &amp; testing</strong><span>Edge cases, evidence</span></div>
+        </div>
+      </div>
+      <div class="workflow-down" aria-hidden="true">↓</div>
+      <div class="workflow-row workflow-bottom">
+        <div class="workflow-node"><span class="workflow-step">04 · Share</span><strong>GitHub handoffs</strong><span>PRs, checkpoints, evidence</span></div>
+        <span class="workflow-arrow" aria-hidden="true">→</span>
+        <div class="workflow-node workflow-accent"><span class="workflow-step">05 · Validate</span><strong>Independent QA</strong><span>Functional, security &amp; performance gates</span></div>
+        <span class="workflow-arrow" aria-hidden="true">→</span>
+        <div class="workflow-node"><span class="workflow-step">06 · Release</span><strong>Human approval</strong><span>Merge, deploy &amp; verify</span></div>
+      </div>
+      <div class="workflow-feedback"><span aria-hidden="true">↺</span> Failed gates return to correction; verified results inform the next backlog.</div>
+      <figcaption id="workflow-caption">Scheduled and on-demand AI workflows use a shared repository for context, evidence and checkpoints. I set priorities and approval boundaries; independent checks guard quality before release.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section id="services" class="section">
   <div class="container">
     <div class="reveal">
@@ -1724,7 +1778,7 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
       <div class="cert-group-header">Others</div>
       <div class="cert-list">
                 <div class="cert-item" data-cert-icon="safe">
-          <span class="cert-logo cert-icon-placeholder" aria-hidden="true">✓</span>
+          <span class="cert-logo cert-icon-placeholder cert-name-mark" aria-hidden="true">SAFe®</span>
           <div class="cert-name">Certified SAFe® Agilist — SAFe by Scaled Agile, Inc.</div>
           <div class="cert-meta"><span class="cert-date">Issued Aug 2026 · Expires Aug 2027</span></div>
         </div>
@@ -1807,6 +1861,7 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
   <div class="container">
     <p class="footer-text">John Matthew Fonacier · Data Architecture &amp; AI Orchestration · Philippines · <a href="https://linkedin.com/in/jayemfonacier" style="color:var(--placeholder)" target="_blank">LinkedIn</a></p>
   </div>
+  <div id="analytics-settings" class="analytics-footer"><a href="/privacy/">Privacy notice</a></div>
 </footer>
 
 <script>
@@ -1839,10 +1894,14 @@ navLinks.querySelectorAll('a').forEach(link => {
 // Certification issuer logos, served locally.
 fetch('cert-icons.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(assets=>{
  document.querySelectorAll('[data-cert-icon]').forEach(row=>{
-  const uri=assets[row.dataset.certIcon]?.data;
+  const asset=assets[row.dataset.certIcon], mark=row.querySelector('.cert-icon-placeholder');
+  if(asset?.text==='SAFe®'){mark.textContent=asset.text;mark.classList.add('cert-name-mark');return;}
+  const uri=asset?.data;
   if(typeof uri!=='string'||!/^data:image\/(svg\+xml|png);base64,/.test(uri))return;
-  const mark=row.querySelector('.cert-icon-placeholder');
   const img=document.createElement('img');img.src=uri;img.alt='';mark.replaceChildren(img);
+  if(typeof asset.dark_data==='string'&&/^data:image\/(svg\+xml|png);base64,/.test(asset.dark_data)){
+    const dark=document.createElement('img');dark.src=asset.dark_data;dark.alt='';dark.className='cert-dark-mark';img.className='cert-light-mark';mark.append(dark);
+  }
  });
 }).catch(()=>{ /* neutral credential mark remains */ });
 
@@ -1892,7 +1951,6 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 </script>
 
-<div id="analytics-settings"><a href="/privacy/">Privacy notice</a></div>
 <script src="/analytics.js" defer></script>
 </body>
 </html>

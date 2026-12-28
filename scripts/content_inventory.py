@@ -66,6 +66,10 @@ def compose():
             lines.append(f'{i}. '+'; '.join(f'{label} ({detail})' for label,detail in stage))
         lines+=['','Flow: '+case['flow'],'Scope: '+case['scope'],'','**Results / Impact ('+case['impact_label']+')**',case['impact'],'','Search description: '+case['description']]
         if case.get('icons'):lines.append('Logo references: '+', '.join(dict.fromkeys(k for values in case['icons'].values() for k in values)))
+    lines+=['','## AI Delivery Workflow']
+    workflow=doc.id('ai-workflow')
+    for node in workflow.cls('workflow-node'):lines.append('- '+node.text())
+    lines+=['',workflow.one('workflow-feedback'),workflow.id('workflow-caption').text()]
     lines+=['','## Skills and tools']
     for g in doc.cls('skill-group'):
         lines+=['','### '+g.one('skill-group-label')]+['- '+x.text() for x in g.cls('skill-item')]
