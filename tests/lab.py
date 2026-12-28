@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 from urllib.request import urlopen
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from generate_architecture_lab import validate,sources,route,outputs
+from generate_architecture_lab import validate,sources,route,outputs,mixed_order
 data=validate(sources(),complete='--fixture' not in sys.argv)
 home=(ROOT/'index.html').read_text()
 assert home.count('<section id="architecture-lab"')==1 and home.count('href="/architecture-lab/"')==1
@@ -17,6 +17,14 @@ assert all('/architecture-lab/'+slug+'/' in preview for slug in ('databricks-adf
 assert '/lab-cards.css?v=1' in home and '/assets/snowflake.svg' in preview
 hub=(ROOT/'architecture-lab/index.html').read_text()
 assert hub.count('class="lab-card"')==len(data) and hub.count('class="lab-card-diagram"')==len(data)
+ordered=mixed_order(data)
+assert len(ordered)==len(data) and {a['slug'] for a in ordered}=={a['slug'] for a in data}
+assert ordered==mixed_order(data)
+if len(data)==23:
+    assert all({a['platform'] for a in ordered[i:i+6]}=={'Databricks','Fabric','Snowflake'} for i in range(0,len(ordered),6))
+    assert ordered!=data
+assert [m for m in re.findall(r'<article class="lab-card" data-platform="([^"]+)"',hub)]==[a['platform'] for a in ordered]
+
 assert all(id_ in hub for id_ in ('id="lab-prev"','id="lab-next"','id="lab-page"'))
 def luminance(color):
     vals=[int(color[i:i+2],16)/255 for i in (0,2,4)]
