@@ -46,11 +46,12 @@ print('19 navigation targets, titles, diagrams, graph nodes and scope statements
 
 ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
 locs=[n.text for n in ElementTree.parse(ROOT/'sitemap.xml').findall('s:url/s:loc',ns)]
-assert locs==['https://jmfonacier.dev/']+['https://jmfonacier.dev/'+path for path in p.links]
+lab=json.loads((ROOT/'lab-data.json').read_text())
+assert locs==['https://jmfonacier.dev/']+['https://jmfonacier.dev/'+path for path in p.links]+['https://jmfonacier.dev/architecture-lab/']+['https://jmfonacier.dev/architecture-lab/'+a['slug']+'/' for a in lab]
 assert '<link rel="canonical" href="https://jmfonacier.dev/">' in (ROOT/'index.html').read_text()
 assert 'Sitemap: https://jmfonacier.dev/sitemap.xml' in (ROOT/'robots.txt').read_text()
 legacy=(ROOT/'case-study.html').read_text()
 assert '<meta name="robots" content="noindex,follow">' in legacy
 assert all(f'href="{path}"' in legacy for path in p.links)
 assert len({x['description'] for x in d})==len(d)
-print('20 canonical sitemap URLs and legacy fallbacks; static problem, solution, architecture and impact verified')
+print('Canonical case and Architecture Lab sitemap URLs and legacy fallbacks; static problem, solution, architecture and impact verified')

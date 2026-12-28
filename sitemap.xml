@@ -20,4 +20,28 @@
   <url><loc>https://jmfonacier.dev/work/equipment-automation/</loc></url>
   <url><loc>https://jmfonacier.dev/work/sensor-data-analysis/</loc></url>
   <url><loc>https://jmfonacier.dev/work/attendance-automation/</loc></url>
+  <url><loc>https://jmfonacier.dev/architecture-lab/</loc></url>
+  <url><loc>https://jmfonacier.dev/architecture-lab/databricks-adf-batch-foundation/</loc></url>
+  <url><loc>https://jmfonacier.dev/architecture-lab/databricks-incremental-watermark/</loc></url>
+  <url><loc>https://jmfonacier.dev/architecture-lab/databricks-shared-job-medallion/</loc></url>
+  <url><loc>https://jmfonacier.dev/architecture-lab/databricks-autoloader-small-files/</loc></url>
+  <url><loc>https://jmfonacier.dev/architecture-lab/databricks-rightsize-spot-workers/</loc></url>
+  <url><loc>https://jmfonacier.dev/architecture-lab/databricks-photon-join-economics/</loc></url>
+  <url><loc>https://jmfonacier.dev/architecture-lab/databricks-serverless-vs-classic/</loc></url>
+  <url><loc>https://jmfonacier.dev/architecture-lab/databricks-sql-warehouse-auto-stop/</loc></url>
+  <url><loc>https://jmfonacier.dev/architecture-lab/databricks-raw-retention-tiering/</loc></url>
+  <url><loc>https://jmfonacier.dev/architecture-lab/databricks-finops-cost-allocation/</loc></url>
+  <url><loc>https://jmfonacier.dev/architecture-lab/fabric-retail-foot-traffic-lakehouse-warehouse/</loc></url>
+  <url><loc>https://jmfonacier.dev/architecture-lab/fabric-incremental-ingestion/</loc></url>
+  <url><loc>https://jmfonacier.dev/architecture-lab/fabric-onelake-shortcuts/</loc></url>
+  <url><loc>https://jmfonacier.dev/architecture-lab/fabric-spark-session-consolidation/</loc></url>
+  <url><loc>https://jmfonacier.dev/architecture-lab/fabric-direct-lake-reporting/</loc></url>
+  <url><loc>https://jmfonacier.dev/architecture-lab/fabric-capacity-isolation/</loc></url>
+  <url><loc>https://jmfonacier.dev/architecture-lab/fabric-streaming-tiered-retention/</loc></url>
+  <url><loc>https://jmfonacier.dev/architecture-lab/snowflake-batch-warehouse-autosuspend/</loc></url>
+  <url><loc>https://jmfonacier.dev/architecture-lab/snowflake-snowpipe-burst-ingestion/</loc></url>
+  <url><loc>https://jmfonacier.dev/architecture-lab/snowflake-streams-tasks-incremental-elt/</loc></url>
+  <url><loc>https://jmfonacier.dev/architecture-lab/snowflake-storage-lifecycle-zero-copy/</loc></url>
+  <url><loc>https://jmfonacier.dev/architecture-lab/snowflake-concurrency-autoscale-isolation/</loc></url>
+  <url><loc>https://jmfonacier.dev/architecture-lab/snowflake-secure-sharing-vs-copy/</loc></url>
 </urlset>

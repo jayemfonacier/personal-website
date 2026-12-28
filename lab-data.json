@@ -1,0 +1,3729 @@
+[
+  {
+    "slug": "databricks-adf-batch-foundation",
+    "title": "ADF, ADLS and Databricks: the daily batch foundation",
+    "platform": "Databricks",
+    "level": "Foundation",
+    "summary": "A simple file-to-Delta pipeline that pays for work rather than idle hours.",
+    "scenario": "A fictitious operations team receives 20 CSV exports each morning. A developer keeps an interactive Spark cluster running between refreshes, even when nobody is working.",
+    "objective": "Deliver a reliable daily Delta dataset; separate orchestration, raw storage and compute, and make idle resource allocation visible.",
+    "architecture": [
+      [
+        {
+          "name": "Source exports",
+          "detail": "Daily CSV files",
+          "icon": "file"
+        }
+      ],
+      [
+        {
+          "name": "Azure Data Factory",
+          "detail": "Schedule, copy and notebook invocation",
+          "icon": "adf"
+        }
+      ],
+      [
+        {
+          "name": "Azure Data Lake Storage",
+          "detail": "Immutable raw landing",
+          "icon": "storage"
+        }
+      ],
+      [
+        {
+          "name": "Databricks job compute",
+          "detail": "Parse, clean, validate",
+          "icon": "databricks"
+        }
+      ],
+      [
+        {
+          "name": "Delta table",
+          "detail": "Curated daily dataset",
+          "icon": "delta"
+        }
+      ]
+    ],
+    "solution": [
+      "Create ADLS Gen2 landing and curated paths; use separate read/write permissions and managed identities where supported.",
+      "Use an ADF Copy activity, followed by a parameterized Azure Databricks notebook activity with batch date and landing path.",
+      "Validate schema, input counts and required keys; write Delta output with a repeatable batch identifier so reruns cannot duplicate rows.",
+      "Switch scheduled processing from all-purpose compute to a dedicated job cluster that terminates after completion; retain run logs and reconciliation counts."
+    ],
+    "tradeoffs": [
+      "Job startup is part of the refresh deadline; for very short tasks it may dominate transformation time.",
+      "Retaining raw files simplifies replay but increases storage; choose a retention period based on business and recovery requirements.",
+      "Copy and notebook execution use distinct resources; moving a notebook to jobs compute does not eliminate ADF activity or retained storage."
+    ],
+    "impact": "Compare idle VM node-hours and estimated DBUs on identical landed data; ADF activity count and retained data remain visible separately.",
+    "assumptions": [
+      "Baseline keeps two classic interactive nodes active ten hours/day; proposed uses two classic job nodes only while running. ADF counts activities per batch and logical input GB copied.",
+      "All workload, throughput, resource factors and runtime assumptions are editable planning inputs, not measured benchmarks.",
+      "Classic compute includes driver and workers. Estimated DBUs use an illustrative 1 DBU per node-hour; actual SKU, runtime and VM family determine consumption. VM node-hours are shown separately and must not be added to DBUs.",
+      "Storage is a steady-state retained input-equivalent footprint adjusted by the copy/compression multiplier. External networking, disk overhead, monitoring, replay and maintenance resources are excluded unless explicit."
+    ],
+    "sources": [
+      {
+        "label": "ADF Databricks Notebook activity",
+        "url": "https://learn.microsoft.com/en-us/azure/data-factory/transform-data-databricks-notebook"
+      },
+      {
+        "label": "ADF copy, validation and notebook template",
+        "url": "https://learn.microsoft.com/en-us/azure/data-factory/solution-template-databricks-notebook"
+      },
+      {
+        "label": "Unity Catalog access to ADLS",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/connect/unity-catalog/cloud-storage/external-locations-adls"
+      },
+      {
+        "label": "Configure compute for jobs",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/jobs/compute"
+      }
+    ],
+    "inputs": {
+      "filesPerRun": 20,
+      "fileSizeMB": 100,
+      "runsPerDay": 1,
+      "daysPerMonth": 30,
+      "retentionDays": 30
+    },
+    "baseline": {
+      "label": "Interactive cluster kept warm",
+      "components": [
+        {
+          "name": "ADF orchestration proxy",
+          "type": "per-run",
+          "units": 2,
+          "resourceFactor": 1,
+          "resourceUnit": "ADF activity runs"
+        },
+        {
+          "name": "ADF copy proxy",
+          "type": "input-gb",
+          "units": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Input-equivalent GB"
+        },
+        {
+          "name": "Interactive DBU",
+          "type": "fixed-hour",
+          "units": 2,
+          "hoursPerDay": 10,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated DBUs"
+        },
+        {
+          "name": "Azure VM",
+          "type": "fixed-hour",
+          "units": 2,
+          "hoursPerDay": 10,
+          "resourceFactor": 1,
+          "resourceUnit": "VM node-hours"
+        },
+        {
+          "name": "Raw + curated",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 1.8,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    },
+    "proposed": {
+      "label": "Scheduled classic jobs compute",
+      "components": [
+        {
+          "name": "ADF orchestration proxy",
+          "type": "per-run",
+          "units": 2,
+          "resourceFactor": 1,
+          "resourceUnit": "ADF activity runs"
+        },
+        {
+          "name": "ADF copy proxy",
+          "type": "input-gb",
+          "units": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Input-equivalent GB"
+        },
+        {
+          "name": "Jobs DBU",
+          "type": "run-hour",
+          "units": 2,
+          "startupMinutes": 5,
+          "throughputGBh": 80,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated DBUs"
+        },
+        {
+          "name": "Azure VM",
+          "type": "run-hour",
+          "units": 2,
+          "startupMinutes": 5,
+          "throughputGBh": 80,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "VM node-hours"
+        },
+        {
+          "name": "Raw + curated",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 1.8,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "databricks-incremental-watermark",
+    "title": "Incremental ADF extracts and Delta MERGE",
+    "platform": "Databricks",
+    "level": "Foundation",
+    "summary": "Refresh only new or changed data without silently losing late updates.",
+    "scenario": "A fictitious order feed sends hourly changes. The pipeline rereads its entire historical snapshot, repeatedly processing unchanged rows.",
+    "objective": "Maintain an accurate current-state table and measurable incremental workload.",
+    "architecture": [
+      [
+        {
+          "name": "Changeable source",
+          "detail": "Update timestamp / sequence",
+          "icon": "sql"
+        }
+      ],
+      [
+        {
+          "name": "ADF watermark control",
+          "detail": "Committed lower bound and captured upper bound",
+          "icon": "adf"
+        }
+      ],
+      [
+        {
+          "name": "ADLS landing",
+          "detail": "Durable batch files",
+          "icon": "storage"
+        }
+      ],
+      [
+        {
+          "name": "Databricks",
+          "detail": "Validate and deduplicate changes",
+          "icon": "databricks"
+        }
+      ],
+      [
+        {
+          "name": "Delta MERGE",
+          "detail": "Upsert current-state rows",
+          "icon": "delta"
+        },
+        {
+          "name": "Validation results",
+          "detail": "Advance watermark after success",
+          "icon": "monitor"
+        }
+      ]
+    ],
+    "solution": [
+      "Capture a consistent upper watermark before extracting records newer than the last committed lower bound; copy to a replayable landing path.",
+      "Use deterministic keys and ordering to keep only the newest change per key before MERGE.",
+      "Handle delayed arrivals with a bounded overlap or change-tracking feed and deterministic deduplication; distinguish deletes explicitly where the source supports them.",
+      "Advance the watermark only after the Delta target commit is validated. Test retry after interruption and reconcile source counts."
+    ],
+    "tradeoffs": [
+      "Watermarks require an appropriate monotonic value; timestamp-only sources can have ties and late updates.",
+      "MERGE can rewrite files and incur scan overhead; performance depends on target layout and update distribution.",
+      "Full backfills remain necessary for initial loads and controlled repairs."
+    ],
+    "impact": "Compare input-equivalent GB copied, estimated node-hours and retained storage; check output parity, late updates and replay before concluding that incremental work is lower.",
+    "assumptions": [
+      "Inputs represent changed bytes; baseline copies eight input-equivalent volumes; proposed two including validation. Effective throughput represents the additional historical scan work. Initial backfill and source load excluded.",
+      "All workload, throughput, resource factors and runtime assumptions are editable planning inputs, not measured benchmarks.",
+      "Classic compute includes driver and workers. Estimated DBUs use an illustrative 1 DBU per node-hour; actual SKU, runtime and VM family determine consumption. VM node-hours are shown separately and must not be added to DBUs.",
+      "Storage is a steady-state retained input-equivalent footprint adjusted by the copy/compression multiplier. External networking, disk overhead, monitoring, replay and maintenance resources are excluded unless explicit."
+    ],
+    "sources": [
+      {
+        "label": "Incremental ADF load patterns",
+        "url": "https://learn.microsoft.com/en-us/azure/data-factory/tutorial-incremental-copy-overview"
+      },
+      {
+        "label": "ADF watermark tutorial",
+        "url": "https://learn.microsoft.com/en-us/azure/data-factory/tutorial-incremental-copy-portal"
+      },
+      {
+        "label": "Delta Lake MERGE",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/delta/merge"
+      }
+    ],
+    "inputs": {
+      "filesPerRun": 45,
+      "fileSizeMB": 30,
+      "runsPerDay": 4,
+      "daysPerMonth": 30,
+      "retentionDays": 45
+    },
+    "baseline": {
+      "label": "Rebuild from full snapshot",
+      "components": [
+        {
+          "name": "ADF activity proxy",
+          "type": "per-run",
+          "units": 4,
+          "resourceFactor": 1,
+          "resourceUnit": "ADF activity runs"
+        },
+        {
+          "name": "Copy full history proxy",
+          "type": "input-gb",
+          "units": 8,
+          "resourceFactor": 1,
+          "resourceUnit": "Input-equivalent GB"
+        },
+        {
+          "name": "Jobs DBU",
+          "type": "run-hour",
+          "units": 4,
+          "startupMinutes": 6,
+          "throughputGBh": 18,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated DBUs"
+        },
+        {
+          "name": "Azure VM",
+          "type": "run-hour",
+          "units": 4,
+          "startupMinutes": 6,
+          "throughputGBh": 18,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "VM node-hours"
+        },
+        {
+          "name": "Landing and curated",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 2.5,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    },
+    "proposed": {
+      "label": "Incremental extraction and MERGE",
+      "components": [
+        {
+          "name": "ADF activity proxy",
+          "type": "per-run",
+          "units": 5,
+          "resourceFactor": 1,
+          "resourceUnit": "ADF activity runs"
+        },
+        {
+          "name": "Copy + validation proxy",
+          "type": "input-gb",
+          "units": 2,
+          "resourceFactor": 1,
+          "resourceUnit": "Input-equivalent GB"
+        },
+        {
+          "name": "Jobs DBU",
+          "type": "run-hour",
+          "units": 4,
+          "startupMinutes": 6,
+          "throughputGBh": 60,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated DBUs"
+        },
+        {
+          "name": "Azure VM",
+          "type": "run-hour",
+          "units": 4,
+          "startupMinutes": 6,
+          "throughputGBh": 60,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "VM node-hours"
+        },
+        {
+          "name": "Landing and curated",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 2.5,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "databricks-shared-job-medallion",
+    "title": "Medallion pipelines without repeated cluster starts",
+    "platform": "Databricks",
+    "level": "Intermediate",
+    "summary": "Coordinate Bronze, Silver and Gold as dependent tasks on an appropriately bounded job cluster.",
+    "scenario": "A fictitious analytics pipeline has three notebooks. ADF starts a distinct cluster for each stage and each spends several minutes provisioning before it processes data.",
+    "objective": "Preserve layer boundaries, retryability and quality gates while reducing repeated startup.",
+    "architecture": [
+      [
+        {
+          "name": "ADF pipeline",
+          "detail": "Batch boundary and source readiness",
+          "icon": "adf"
+        }
+      ],
+      [
+        {
+          "name": "ADLS landing",
+          "detail": "Raw source files",
+          "icon": "storage"
+        }
+      ],
+      [
+        {
+          "name": "Lakeflow Jobs",
+          "detail": "Ordered Bronze, Silver, Gold tasks",
+          "icon": "databricks"
+        }
+      ],
+      [
+        {
+          "name": "Bronze Delta",
+          "detail": "Raw + lineage",
+          "icon": "delta"
+        },
+        {
+          "name": "Silver Delta",
+          "detail": "Validated business records",
+          "icon": "delta"
+        }
+      ],
+      [
+        {
+          "name": "Gold Delta",
+          "detail": "Aggregates and serving tables",
+          "icon": "delta"
+        }
+      ]
+    ],
+    "solution": [
+      "Ingest source files once and preserve raw batch IDs in Bronze.",
+      "Schedule a multi-task Databricks job, with explicit Bronze→Silver→Gold dependencies and a shared classic jobs compute resource for compatible tasks; ADF can invoke the orchestration entry point.",
+      "Write each layer transactionally to Delta. Keep failed data identifiable and ensure downstream tasks wait on required checks.",
+      "Publish daily row-count and freshness evidence; isolate compute for stages with divergent memory or security needs instead of sharing blindly."
+    ],
+    "tradeoffs": [
+      "Shared compute can stay up during blocked dependencies and retries, reducing isolation.",
+      "A larger cluster chosen for one high-memory stage may waste capacity on other tasks; independent clusters may fit radically different workloads.",
+      "Stable task boundaries and persisted Delta state are more important than removing a small amount of startup overhead."
+    ],
+    "impact": "Compare startup overhead and monthly node-hours using identical data and compute size; preserve separate layer checkpoints.",
+    "assumptions": [
+      "Baseline models three five-minute starts as 15 minutes total, proposed one five-minute start. Both use four classic nodes; throughput represents entire chain.",
+      "All workload, throughput, resource factors and runtime assumptions are editable planning inputs, not measured benchmarks.",
+      "Classic compute includes driver and workers. Estimated DBUs use an illustrative 1 DBU per node-hour; actual SKU, runtime and VM family determine consumption. VM node-hours are shown separately and must not be added to DBUs.",
+      "Storage is a steady-state retained input-equivalent footprint adjusted by the copy/compression multiplier. External networking, disk overhead, monitoring, replay and maintenance resources are excluded unless explicit."
+    ],
+    "sources": [
+      {
+        "label": "Shared job task compute",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/jobs/compute"
+      },
+      {
+        "label": "Azure Databricks cost optimization practices",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/lakehouse-architecture/cost-optimization/best-practices"
+      },
+      {
+        "label": "Azure Data Factory pipeline activities",
+        "url": "https://learn.microsoft.com/en-us/azure/data-factory/concepts-pipelines-activities"
+      }
+    ],
+    "inputs": {
+      "filesPerRun": 75,
+      "fileSizeMB": 80,
+      "runsPerDay": 3,
+      "daysPerMonth": 30,
+      "retentionDays": 45
+    },
+    "baseline": {
+      "label": "Independent clusters for three layers",
+      "components": [
+        {
+          "name": "ADF task activities proxy",
+          "type": "per-run",
+          "units": 4,
+          "resourceFactor": 1,
+          "resourceUnit": "ADF activity runs"
+        },
+        {
+          "name": "ADF copy proxy",
+          "type": "input-gb",
+          "units": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Input-equivalent GB"
+        },
+        {
+          "name": "Jobs DBU",
+          "type": "run-hour",
+          "units": 4,
+          "startupMinutes": 15,
+          "throughputGBh": 30,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated DBUs"
+        },
+        {
+          "name": "Azure VM",
+          "type": "run-hour",
+          "units": 4,
+          "startupMinutes": 15,
+          "throughputGBh": 30,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "VM node-hours"
+        },
+        {
+          "name": "Three retained layers",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 3,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    },
+    "proposed": {
+      "label": "One shared compatible job cluster",
+      "components": [
+        {
+          "name": "ADF activity proxy",
+          "type": "per-run",
+          "units": 2,
+          "resourceFactor": 1,
+          "resourceUnit": "ADF activity runs"
+        },
+        {
+          "name": "ADF copy proxy",
+          "type": "input-gb",
+          "units": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Input-equivalent GB"
+        },
+        {
+          "name": "Jobs DBU",
+          "type": "run-hour",
+          "units": 4,
+          "startupMinutes": 5,
+          "throughputGBh": 30,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated DBUs"
+        },
+        {
+          "name": "Azure VM",
+          "type": "run-hour",
+          "units": 4,
+          "startupMinutes": 5,
+          "throughputGBh": 30,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "VM node-hours"
+        },
+        {
+          "name": "Three retained layers",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 3,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "databricks-autoloader-small-files",
+    "title": "High fan-in ingestion with Auto Loader and Delta compaction",
+    "platform": "Databricks",
+    "level": "Intermediate",
+    "summary": "Handle huge numbers of tiny file arrivals without treating every file as its own compute job.",
+    "scenario": "A fictitious telemetry system delivers thousands of small JSON objects per processing window. Repeated directory scans and tiny Delta outputs are becoming disproportionate to the payload itself.",
+    "objective": "Discover arrivals incrementally, process in bounded batches and keep downstream layout efficient.",
+    "architecture": [
+      [
+        {
+          "name": "Telemetry producers",
+          "detail": "Many independent small files",
+          "icon": "file"
+        }
+      ],
+      [
+        {
+          "name": "ADLS landing",
+          "detail": "Object arrivals",
+          "icon": "storage"
+        },
+        {
+          "name": "Managed file events",
+          "detail": "Incremental discovery",
+          "icon": "azure"
+        }
+      ],
+      [
+        {
+          "name": "Auto Loader",
+          "detail": "Checkpointed ingestion and bounded trigger",
+          "icon": "databricks"
+        }
+      ],
+      [
+        {
+          "name": "Bronze Delta",
+          "detail": "Parsed records and rescued data",
+          "icon": "delta"
+        },
+        {
+          "name": "Checkpoint storage",
+          "detail": "Processing state",
+          "icon": "storage"
+        }
+      ],
+      [
+        {
+          "name": "Optimized Delta layout",
+          "detail": "Compacted files for readers",
+          "icon": "delta"
+        }
+      ]
+    ],
+    "solution": [
+      "Configure an authorized Unity Catalog external location with file events and a durable checkpoint separate from the source path.",
+      "Use Auto Loader with a bounded AvailableNow batch or equivalent supported trigger; set schema evolution policy and inspect rescued records.",
+      "Use one processing checkpoint per independent source. Test new, late and duplicate inputs and recover interrupted processing without reusing an unrelated checkpoint.",
+      "Enable appropriate optimized writes or controlled compaction, then measure file counts and query scans; keep maintenance work visible in usage."
+    ],
+    "tradeoffs": [
+      "File events can reduce repeated listing work, but initial discovery and reconciliation can still scan the source.",
+      "Compaction trades extra writing and compute for fewer output objects; a tiny dataset may not benefit.",
+      "Longer processing windows reduce control overhead but increase freshness latency."
+    ],
+    "impact": "Compare file-equivalent operations, node-hours and retained storage separately; validate actual event/listing activity and maintenance requirements.",
+    "assumptions": [
+      "Same file count and processing windows. File-operation proxies approximate ten file-equivalent operations per source file versus three; actual blob operations require telemetry. Compaction and maintenance compute are not included.",
+      "All workload, throughput, resource factors and runtime assumptions are editable planning inputs, not measured benchmarks.",
+      "Classic compute includes driver and workers. Estimated DBUs use an illustrative 1 DBU per node-hour; actual SKU, runtime and VM family determine consumption. VM node-hours are shown separately and must not be added to DBUs.",
+      "Storage is a steady-state retained input-equivalent footprint adjusted by the copy/compression multiplier. External networking, disk overhead, monitoring, replay and maintenance resources are excluded unless explicit."
+    ],
+    "sources": [
+      {
+        "label": "Auto Loader best practices",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/ingestion/cloud-object-storage/auto-loader/best-practices"
+      },
+      {
+        "label": "Managed file events",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/ingestion/cloud-object-storage/auto-loader/file-events-explained"
+      },
+      {
+        "label": "Control Delta file size",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/tables/tune-file-size"
+      }
+    ],
+    "inputs": {
+      "filesPerRun": 5000,
+      "fileSizeMB": 0.3,
+      "runsPerDay": 4,
+      "daysPerMonth": 30,
+      "retentionDays": 30
+    },
+    "baseline": {
+      "label": "Repeated listing and small-file writes",
+      "components": [
+        {
+          "name": "Storage operation proxy",
+          "type": "file-1000",
+          "units": 10,
+          "resourceFactor": 1,
+          "resourceUnit": "Thousand file-equivalent operations"
+        },
+        {
+          "name": "Jobs DBU",
+          "type": "run-hour",
+          "units": 4,
+          "startupMinutes": 5,
+          "throughputGBh": 8,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated DBUs"
+        },
+        {
+          "name": "Azure VM",
+          "type": "run-hour",
+          "units": 4,
+          "startupMinutes": 5,
+          "throughputGBh": 8,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "VM node-hours"
+        },
+        {
+          "name": "Raw and Bronze",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 2,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    },
+    "proposed": {
+      "label": "Event discovery and bounded ingestion",
+      "components": [
+        {
+          "name": "Storage + events proxy",
+          "type": "file-1000",
+          "units": 3,
+          "resourceFactor": 1,
+          "resourceUnit": "Thousand file-equivalent operations"
+        },
+        {
+          "name": "Jobs DBU",
+          "type": "run-hour",
+          "units": 4,
+          "startupMinutes": 5,
+          "throughputGBh": 25,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated DBUs"
+        },
+        {
+          "name": "Azure VM",
+          "type": "run-hour",
+          "units": 4,
+          "startupMinutes": 5,
+          "throughputGBh": 25,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "VM node-hours"
+        },
+        {
+          "name": "Raw and Bronze",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 2,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "databricks-rightsize-spot-workers",
+    "title": "Right-sizing elastic job clusters with Spot workers",
+    "platform": "Databricks",
+    "level": "Intermediate",
+    "summary": "Match classic cluster size to the measured phase profile, not largest historical workload.",
+    "scenario": "A fictitious engineering team provisions six identical on-demand nodes for every scheduled batch. Load changes during processing, and compute is lightly utilized in some phases.",
+    "objective": "Find a bounded configuration that absorbs variability without oversizing.",
+    "architecture": [
+      [
+        {
+          "name": "ADF or jobs schedule",
+          "detail": "Queue bounded batch requests",
+          "icon": "adf"
+        }
+      ],
+      [
+        {
+          "name": "Cluster policy",
+          "detail": "Permitted sizes and autoscale bounds",
+          "icon": "azure"
+        }
+      ],
+      [
+        {
+          "name": "On-demand driver",
+          "detail": "Coordinates Spark tasks",
+          "icon": "databricks"
+        },
+        {
+          "name": "Elastic worker pool",
+          "detail": "Spot with on-demand fallback",
+          "icon": "databricks"
+        }
+      ],
+      [
+        {
+          "name": "Delta output",
+          "detail": "Durable transaction boundary",
+          "icon": "delta"
+        }
+      ],
+      [
+        {
+          "name": "Run metrics",
+          "detail": "Resource and completion evidence",
+          "icon": "monitor"
+        }
+      ]
+    ],
+    "solution": [
+      "Capture representative executor utilization, spill, skew, throughput and duration before changing compute sizes.",
+      "Select a job-specific policy, bounded worker range and memory/CPU profile. Keep driver on demand; where availability and workload permit, configure Spot workers with fallback.",
+      "Make stages retry-safe using stable batch keys and Delta transactions; test interrupted processing and retry on same input.",
+      "Compare total DBU plus VM consumption and p95 completion time across multiple normal and peak runs. Choose smallest setup meeting target."
+    ],
+    "tradeoffs": [
+      "Spot VMs may be interrupted or unavailable; fallback or retries can increase resource use and miss deadlines.",
+      "Autoscaling needs time to react; too small a minimum worker count can harm throughput during wide shuffles.",
+      "An oversized driver or badly skewed workload is not fixed merely by reducing workers."
+    ],
+    "impact": "Compare estimated DBUs and VM node-hours for the two node configurations. Spot availability and retry behavior require independent testing.",
+    "assumptions": [
+      "Baseline six on-demand nodes; proposed one on-demand driver plus three average worker nodes. Spot and on-demand both count as node-hours. Retries and additional fallback overhead are not modeled.",
+      "All workload, throughput, resource factors and runtime assumptions are editable planning inputs, not measured benchmarks.",
+      "Classic compute includes driver and workers. Estimated DBUs use an illustrative 1 DBU per node-hour; actual SKU, runtime and VM family determine consumption. VM node-hours are shown separately and must not be added to DBUs.",
+      "Storage is a steady-state retained input-equivalent footprint adjusted by the copy/compression multiplier. External networking, disk overhead, monitoring, replay and maintenance resources are excluded unless explicit."
+    ],
+    "sources": [
+      {
+        "label": "Classic cluster configuration and Spot guidance",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/compute/cluster-config-best-practices"
+      },
+      {
+        "label": "Compute policy attributes",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/admin/clusters/policy-definition"
+      },
+      {
+        "label": "Cost optimization",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/lakehouse-architecture/cost-optimization"
+      }
+    ],
+    "inputs": {
+      "filesPerRun": 180,
+      "fileSizeMB": 120,
+      "runsPerDay": 3,
+      "daysPerMonth": 30,
+      "retentionDays": 30
+    },
+    "baseline": {
+      "label": "Six on-demand nodes fixed per run",
+      "components": [
+        {
+          "name": "Jobs DBU",
+          "type": "run-hour",
+          "units": 6,
+          "startupMinutes": 6,
+          "throughputGBh": 85,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated DBUs"
+        },
+        {
+          "name": "On-demand VMs",
+          "type": "run-hour",
+          "units": 6,
+          "startupMinutes": 6,
+          "throughputGBh": 85,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "VM node-hours"
+        },
+        {
+          "name": "Delta + landing",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 2,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    },
+    "proposed": {
+      "label": "Four effective nodes; Spot workers",
+      "components": [
+        {
+          "name": "Jobs DBU",
+          "type": "run-hour",
+          "units": 4,
+          "startupMinutes": 7,
+          "throughputGBh": 70,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated DBUs"
+        },
+        {
+          "name": "Driver VM on-demand",
+          "type": "run-hour",
+          "units": 1,
+          "startupMinutes": 7,
+          "throughputGBh": 70,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "VM node-hours"
+        },
+        {
+          "name": "Worker VM blended",
+          "type": "run-hour",
+          "units": 3,
+          "startupMinutes": 7,
+          "throughputGBh": 70,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "VM node-hours"
+        },
+        {
+          "name": "Delta + landing",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 2,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "databricks-photon-join-economics",
+    "title": "Photon versus Spark: resource-performance for wide joins",
+    "platform": "Databricks",
+    "level": "Advanced",
+    "summary": "Test whether a different effective DBU consumption is offset by fewer compute-hours.",
+    "scenario": "A fictitious warehouse refresh joins a large fact dataset to multiple dimensions and computes aggregation layers. Profiling points to SQL/DataFrame execution and shuffle time rather than ingestion.",
+    "objective": "Compare equivalent output for the same workload and size using standard execution versus Photon.",
+    "architecture": [
+      [
+        {
+          "name": "Fact and dimension inputs",
+          "detail": "Same source snapshot",
+          "icon": "storage"
+        }
+      ],
+      [
+        {
+          "name": "Transform plan",
+          "detail": "Filter, join and aggregate",
+          "icon": "sql"
+        }
+      ],
+      [
+        {
+          "name": "Classic standard runtime",
+          "detail": "Baseline execution engine",
+          "icon": "databricks"
+        },
+        {
+          "name": "Photon-enabled runtime",
+          "detail": "Alternative vectorized execution",
+          "icon": "databricks"
+        }
+      ],
+      [
+        {
+          "name": "Delta result",
+          "detail": "Same schema and business values",
+          "icon": "delta"
+        }
+      ],
+      [
+        {
+          "name": "Reference checks",
+          "detail": "Compare counts, aggregates, runtime and resource use",
+          "icon": "monitor"
+        }
+      ]
+    ],
+    "solution": [
+      "Pin same dataset, schema, runtime compatibility, cluster sizes and transformation plan.",
+      "Use DataFrame/SQL operations supported by Photon where practical, configure Photon on test job, and inspect query profiles for actual acceleration and fallbacks.",
+      "Check equivalent output with row and aggregate comparisons, then measure shuffle spill, runtime and billed DBUs over repeated matched runs.",
+      "Compare end-to-end resource usage including VM node-hours; adopt faster mode only when resource-performance and reliability meet needs."
+    ],
+    "tradeoffs": [
+      "Photon-capable workloads differ from Python UDF-heavy jobs; unsupported operations may fall back to Spark.",
+      "Photon instances consume DBUs at a different rate. Reducing wall time does not automatically reduce DBU consumption.",
+      "A benchmark must represent peak skew and realistic storage/compute conditions, not one easy query."
+    ],
+    "impact": "Compare classic node-hours and estimated DBUs under editable throughput and resource factors. Faster execution alone does not establish lower overall resource consumption.",
+    "assumptions": [
+      "Same five classic nodes and retained storage in both alternatives. Throughput and DBU factors are editable and hypothetical; no Photon acceleration or actual DBU factor is asserted.",
+      "All workload, throughput, resource factors and runtime assumptions are editable planning inputs, not measured benchmarks.",
+      "Classic compute includes driver and workers. Estimated DBUs use an illustrative 1 DBU per node-hour; actual SKU, runtime and VM family determine consumption. VM node-hours are shown separately and must not be added to DBUs.",
+      "Storage is a steady-state retained input-equivalent footprint adjusted by the copy/compression multiplier. External networking, disk overhead, monitoring, replay and maintenance resources are excluded unless explicit."
+    ],
+    "sources": [
+      {
+        "label": "Photon execution engine and DBU charging",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/compute/photon"
+      },
+      {
+        "label": "Performance efficiency best practices",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/lakehouse-architecture/performance-efficiency/best-practices"
+      }
+    ],
+    "inputs": {
+      "filesPerRun": 220,
+      "fileSizeMB": 180,
+      "runsPerDay": 2,
+      "daysPerMonth": 30,
+      "retentionDays": 45
+    },
+    "baseline": {
+      "label": "Classic Spark standard execution",
+      "components": [
+        {
+          "name": "Standard jobs DBU",
+          "type": "run-hour",
+          "units": 5,
+          "startupMinutes": 5,
+          "throughputGBh": 50,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated DBUs"
+        },
+        {
+          "name": "Azure VM",
+          "type": "run-hour",
+          "units": 5,
+          "startupMinutes": 5,
+          "throughputGBh": 50,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "VM node-hours"
+        },
+        {
+          "name": "Source and curated",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 2.2,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    },
+    "proposed": {
+      "label": "Photon with assumed accelerated execution",
+      "components": [
+        {
+          "name": "Photon jobs DBU",
+          "type": "run-hour",
+          "units": 5,
+          "startupMinutes": 5,
+          "throughputGBh": 90,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated DBUs"
+        },
+        {
+          "name": "Azure VM",
+          "type": "run-hour",
+          "units": 5,
+          "startupMinutes": 5,
+          "throughputGBh": 90,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "VM node-hours"
+        },
+        {
+          "name": "Source and curated",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 2.2,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "databricks-serverless-vs-classic",
+    "title": "Serverless Jobs versus classic compute for bursty ETL",
+    "platform": "Databricks",
+    "level": "Advanced",
+    "summary": "Compare managed compute with a classic cluster on intermittent short runs.",
+    "scenario": "A fictitious ingestion service runs twelve short, uneven workloads per day. Cluster provisioning and maintenance consume a material fraction of classic run time.",
+    "objective": "Choose appropriate compute for task types, workload profile and networking constraints.",
+    "architecture": [
+      [
+        {
+          "name": "Scheduled batch triggers",
+          "detail": "Intermittent ETL windows",
+          "icon": "adf"
+        }
+      ],
+      [
+        {
+          "name": "Lakeflow Jobs",
+          "detail": "Repeatable task definition",
+          "icon": "databricks"
+        }
+      ],
+      [
+        {
+          "name": "Classic jobs compute",
+          "detail": "Driver + workers in Azure account",
+          "icon": "azure"
+        },
+        {
+          "name": "Serverless Jobs",
+          "detail": "Databricks-managed compute",
+          "icon": "databricks"
+        }
+      ],
+      [
+        {
+          "name": "Unity Catalog + ADLS",
+          "detail": "Governed storage and Delta data",
+          "icon": "storage"
+        }
+      ],
+      [
+        {
+          "name": "Usage records",
+          "detail": "Compare resource usage and completion time",
+          "icon": "monitor"
+        }
+      ]
+    ],
+    "solution": [
+      "Inventory task types, dependencies, libraries and networking; check regional/serverless eligibility and Unity Catalog requirements.",
+      "Run equivalent supported job on classic compute and serverless, with idempotent writes and same data and deadlines.",
+      "Measure startup, wall-clock duration, DBU usage and output equivalence over repeated cold and warm runs. Query usage records to attribute DBUs.",
+      "Retain classic compute for unsupported tasks or specialized configurations; adopt managed option only where it fits."
+    ],
+    "tradeoffs": [
+      "Serverless management can simplify provisioning but task, networking and streaming constraints differ from classic.",
+      "Serverless DBU consumption varies by resource and task execution. The effective DBU/workload-hour is a sizing assumption, not measured consumption.",
+      "Review networking and storage requirements; do not assume lower startup or monthly resource consumption without evidence."
+    ],
+    "impact": "Compare estimated DBUs and elapsed runtime under the two planning configurations. The classic VM node-hours are shown separately; internal managed compute is not measured.",
+    "assumptions": [
+      "Classic uses three nodes. Serverless uses an illustrative 1 DBU per active workload-hour and no separately modeled VM nodes; actual serverless DBUs depend on task and SKU.",
+      "All workload, throughput, resource factors and runtime assumptions are editable planning inputs, not measured benchmarks.",
+      "Classic compute includes driver and workers. Estimated DBUs use an illustrative 1 DBU per node-hour; actual SKU, runtime and VM family determine consumption. VM node-hours are shown separately and must not be added to DBUs.",
+      "Storage is a steady-state retained input-equivalent footprint adjusted by the copy/compression multiplier. External networking, disk overhead, monitoring, replay and maintenance resources are excluded unless explicit."
+    ],
+    "sources": [
+      {
+        "label": "Compute selection for jobs",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/jobs/compute"
+      },
+      {
+        "label": "Run serverless jobs",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/jobs/run-serverless-jobs"
+      },
+      {
+        "label": "Monitor serverless costs by billable usage",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/admin/system-tables/serverless-billing"
+      }
+    ],
+    "inputs": {
+      "filesPerRun": 12,
+      "fileSizeMB": 100,
+      "runsPerDay": 12,
+      "daysPerMonth": 30,
+      "retentionDays": 30
+    },
+    "baseline": {
+      "label": "Classic jobs with provisioning overhead",
+      "components": [
+        {
+          "name": "ADF activity proxy",
+          "type": "per-run",
+          "units": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "ADF activity runs"
+        },
+        {
+          "name": "Jobs DBU",
+          "type": "run-hour",
+          "units": 3,
+          "startupMinutes": 6,
+          "throughputGBh": 35,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated DBUs"
+        },
+        {
+          "name": "Azure VM",
+          "type": "run-hour",
+          "units": 3,
+          "startupMinutes": 6,
+          "throughputGBh": 35,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "VM node-hours"
+        },
+        {
+          "name": "Landing + Delta",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 2,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    },
+    "proposed": {
+      "label": "Serverless Jobs for supported tasks",
+      "components": [
+        {
+          "name": "ADF activity proxy",
+          "type": "per-run",
+          "units": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "ADF activity runs"
+        },
+        {
+          "name": "Serverless DBU proxy",
+          "type": "run-hour",
+          "units": 1,
+          "startupMinutes": 2,
+          "throughputGBh": 45,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated DBUs"
+        },
+        {
+          "name": "Landing + Delta",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 2,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "databricks-sql-warehouse-auto-stop",
+    "title": "Separate SQL serving from ETL and eliminate avoidable idle hours",
+    "platform": "Databricks",
+    "level": "Advanced",
+    "summary": "Use a right-sized, auto-stopping BI warehouse instead of holding analytics compute open all day.",
+    "scenario": "A fictitious reporting team refreshes Gold Delta tables in batches. Analysts query dashboards at variable times, but current SQL warehouse stays running throughout workday regardless of activity.",
+    "objective": "Protect ETL schedule and BI responsiveness using independent compute, controlled concurrency and explicit idle budget.",
+    "architecture": [
+      [
+        {
+          "name": "Batch sources",
+          "detail": "Daily file arrivals",
+          "icon": "file"
+        }
+      ],
+      [
+        {
+          "name": "Databricks jobs",
+          "detail": "Transform into Gold",
+          "icon": "databricks"
+        }
+      ],
+      [
+        {
+          "name": "Gold Delta tables",
+          "detail": "Governed curated datasets",
+          "icon": "delta"
+        }
+      ],
+      [
+        {
+          "name": "SQL warehouse",
+          "detail": "Serverless query serving with auto-stop",
+          "icon": "sql"
+        }
+      ],
+      [
+        {
+          "name": "Dashboards",
+          "detail": "Scheduled refreshes and interactive BI",
+          "icon": "powerbi"
+        }
+      ],
+      [
+        {
+          "name": "Query history + billing",
+          "detail": "Usage and latency evidence",
+          "icon": "monitor"
+        }
+      ]
+    ],
+    "solution": [
+      "Separate ETL job service identity and compute from SQL warehouse used by analysts.",
+      "Measure dashboard concurrency and query durations; choose warehouse size, scaling bounds and auto-stop window that meet freshness target.",
+      "Coordinate refreshes where appropriate, inspect query history for repeated scans, missing predicates and high queue times.",
+      "Compare active warehouse hours, DBUs and p95 dashboard response across equivalent workloads; tune auto-stop and size to balance cold starts against idle resource allocation."
+    ],
+    "tradeoffs": [
+      "Short auto-stop windows can cause repeated cold starts for sporadic queries. Longer windows improve continuity but may increase idle DBUs.",
+      "High concurrency can start additional clusters. Effective active hours and cluster equivalents must reflect real usage.",
+      "A cheap SQL setup is unsuccessful if queue time or reporting SLA becomes unacceptable."
+    ],
+    "impact": "Compare SQL serving warehouse availability, estimated DBUs and ETL node-hours. Query queue and cold-start behavior must be checked against requirements.",
+    "assumptions": [
+      "Both plans have identical three-node ETL. SQL serving models one warehouse with ten active hours/day versus four hours/day. SQL DBUs use a separate editable 1 DBU per warehouse-hour placeholder. Classic SQL serving VM node count is not known, so those VM node-hours are excluded.",
+      "All workload, throughput, resource factors and runtime assumptions are editable planning inputs, not measured benchmarks.",
+      "Classic compute includes driver and workers. Estimated DBUs use an illustrative 1 DBU per node-hour; actual SKU, runtime and VM family determine consumption. VM node-hours are shown separately and must not be added to DBUs.",
+      "Storage is a steady-state retained input-equivalent footprint adjusted by the copy/compression multiplier. External networking, disk overhead, monitoring, replay and maintenance resources are excluded unless explicit."
+    ],
+    "sources": [
+      {
+        "label": "Create and configure SQL warehouses",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/compute/sql-warehouse/create"
+      },
+      {
+        "label": "Warehouse size, scaling and queuing",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/compute/sql-warehouse/warehouse-behavior"
+      },
+      {
+        "label": "Billable usage system table",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/admin/system-tables/billing"
+      }
+    ],
+    "inputs": {
+      "filesPerRun": 100,
+      "fileSizeMB": 80,
+      "runsPerDay": 2,
+      "daysPerMonth": 30,
+      "retentionDays": 60
+    },
+    "baseline": {
+      "label": "Always-on SQL serving during business hours",
+      "components": [
+        {
+          "name": "Jobs DBU",
+          "type": "run-hour",
+          "units": 3,
+          "startupMinutes": 5,
+          "throughputGBh": 45,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated DBUs"
+        },
+        {
+          "name": "Azure VM",
+          "type": "run-hour",
+          "units": 3,
+          "startupMinutes": 5,
+          "throughputGBh": 45,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "VM node-hours"
+        },
+        {
+          "name": "SQL DBU",
+          "type": "fixed-hour",
+          "units": 1,
+          "hoursPerDay": 10,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated DBUs"
+        },
+        {
+          "name": "Gold + landing",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 2.5,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    },
+    "proposed": {
+      "label": "Right-sized serverless SQL with auto-stop",
+      "components": [
+        {
+          "name": "Jobs DBU",
+          "type": "run-hour",
+          "units": 3,
+          "startupMinutes": 5,
+          "throughputGBh": 45,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated DBUs"
+        },
+        {
+          "name": "Azure VM",
+          "type": "run-hour",
+          "units": 3,
+          "startupMinutes": 5,
+          "throughputGBh": 45,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "VM node-hours"
+        },
+        {
+          "name": "Serverless SQL DBU proxy",
+          "type": "fixed-hour",
+          "units": 1,
+          "hoursPerDay": 4,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated DBUs"
+        },
+        {
+          "name": "Gold + landing",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 2.5,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "databricks-raw-retention-tiering",
+    "title": "Lifecycle management for raw replay data, without breaking Delta",
+    "platform": "Databricks",
+    "level": "Advanced",
+    "summary": "Separate durable raw retention from actively queried table files.",
+    "scenario": "A fictitious telemetry lake retains 120 days of incoming files on the same hot tier. Most old raw objects are rarely read, but curated Delta tables remain actively queried and must stay consistent.",
+    "objective": "Compare retained hot and cool storage allocation while preserving recoverability and transactional table files.",
+    "architecture": [
+      [
+        {
+          "name": "Producer files",
+          "detail": "Immutable raw delivery",
+          "icon": "file"
+        }
+      ],
+      [
+        {
+          "name": "ADLS hot landing",
+          "detail": "Recent replay window",
+          "icon": "storage"
+        }
+      ],
+      [
+        {
+          "name": "Databricks ETL",
+          "detail": "Process and validate source",
+          "icon": "databricks"
+        }
+      ],
+      [
+        {
+          "name": "Active Delta tables",
+          "detail": "Keep governed files and transaction log intact",
+          "icon": "delta"
+        },
+        {
+          "name": "Raw retention copy",
+          "detail": "Separate eligible historical object prefix",
+          "icon": "storage"
+        }
+      ],
+      [
+        {
+          "name": "Lifecycle policy",
+          "detail": "Move eligible old raw blobs into cool tier",
+          "icon": "azure"
+        }
+      ],
+      [
+        {
+          "name": "Replay request",
+          "detail": "Read retained raw objects; restore process tested",
+          "icon": "file"
+        }
+      ]
+    ],
+    "solution": [
+      "Measure raw retention, read frequency and replay requirements; classify raw landing separately from managed or external Delta table directories.",
+      "Define a prefix-scoped Azure Storage lifecycle policy for eligible immutable raw files only. Model hot and cool fractions using the agreed age threshold.",
+      "Do not move or delete live Delta files through generic lifecycle rules; manage table retention and maintenance with Delta-supported operations and approved recovery requirements.",
+      "Test replay of older files, check access-tier minimum duration and retrieval and operation requirements, and verify that retention policy aligns with legal and business requirements."
+    ],
+    "tradeoffs": [
+      "Cool-tier retrieval and operations differ from hot-tier access; check latency and minimum-duration requirements.",
+      "The lifecycle engine has its own timing and constraints; the actual retained volume may differ from a perfectly uniform steady-state model.",
+      "A raw retention copy does not guarantee application-consistent recovery. Periodic replay testing and independently governed table retention remain necessary."
+    ],
+    "impact": "Compare raw hot and cool retained-storage footprints by tier, keeping compute and total retained volume identical. Tier eligibility and replay remain constraints.",
+    "assumptions": [
+      "120-day retention defaults split raw history 25% hot and 75% cool, plus 1.5 volume of active data. Update the fractions if changing the age threshold; tiering does not reduce total retained storage. Retrieval and replay compute are excluded and need separate measurement.",
+      "All workload, throughput, resource factors and runtime assumptions are editable planning inputs, not measured benchmarks.",
+      "Classic compute includes driver and workers. Estimated DBUs use an illustrative 1 DBU per node-hour; actual SKU, runtime and VM family determine consumption. VM node-hours are shown separately and must not be added to DBUs.",
+      "Storage is a steady-state retained input-equivalent footprint adjusted by the copy/compression multiplier. External networking, disk overhead, monitoring, replay and maintenance resources are excluded unless explicit."
+    ],
+    "sources": [
+      {
+        "label": "Azure Blob access tiers and minimum retention",
+        "url": "https://learn.microsoft.com/azure/storage/blobs/access-tiers-overview"
+      },
+      {
+        "label": "Azure Blob lifecycle management",
+        "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview?tabs=azure-portal"
+      },
+      {
+        "label": "Delta data layout and supported optimization",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/tables/operations/optimize"
+      },
+      {
+        "label": "Delta best practices",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/delta/best-practices"
+      }
+    ],
+    "inputs": {
+      "filesPerRun": 400,
+      "fileSizeMB": 150,
+      "runsPerDay": 3,
+      "daysPerMonth": 30,
+      "retentionDays": 120
+    },
+    "baseline": {
+      "label": "All raw and active data in hot tier",
+      "components": [
+        {
+          "name": "Jobs DBU",
+          "type": "run-hour",
+          "units": 4,
+          "startupMinutes": 5,
+          "throughputGBh": 110,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated DBUs"
+        },
+        {
+          "name": "Azure VM",
+          "type": "run-hour",
+          "units": 4,
+          "startupMinutes": 5,
+          "throughputGBh": 110,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "VM node-hours"
+        },
+        {
+          "name": "Raw hot",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Hot retained GB-months"
+        },
+        {
+          "name": "Active tables hot",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 1.5,
+          "resourceFactor": 1,
+          "resourceUnit": "Hot retained GB-months"
+        }
+      ]
+    },
+    "proposed": {
+      "label": "Keep active tables hot, tier eligible raw history",
+      "components": [
+        {
+          "name": "Jobs DBU",
+          "type": "run-hour",
+          "units": 4,
+          "startupMinutes": 5,
+          "throughputGBh": 110,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated DBUs"
+        },
+        {
+          "name": "Azure VM",
+          "type": "run-hour",
+          "units": 4,
+          "startupMinutes": 5,
+          "throughputGBh": 110,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "VM node-hours"
+        },
+        {
+          "name": "Recent raw hot",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.25,
+          "resourceFactor": 1,
+          "resourceUnit": "Hot retained GB-months"
+        },
+        {
+          "name": "Older raw cool",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.75,
+          "resourceFactor": 1,
+          "resourceUnit": "Cool retained GB-months"
+        },
+        {
+          "name": "Active tables hot",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 1.5,
+          "resourceFactor": 1,
+          "resourceUnit": "Hot retained GB-months"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "databricks-finops-cost-allocation",
+    "title": "FinOps for multi-team Lakehouse deployments",
+    "platform": "Databricks",
+    "level": "Advanced",
+    "summary": "Establish attributable workload ownership, policy bounds and a resource-performance feedback loop.",
+    "scenario": "A fictitious organization operates one shared interactive cluster with data ingestion, experiments and support notebooks. Teams cannot attribute resource use accurately and some interactive compute remains available long after it is needed.",
+    "objective": "Make team and environment resource allocation visible, retire avoidable idle compute, and preserve deadlines and access controls.",
+    "architecture": [
+      [
+        {
+          "name": "Production workflows",
+          "detail": "Repeatable ETL workloads",
+          "icon": "adf"
+        },
+        {
+          "name": "Development notebooks",
+          "detail": "Exploration and experiments",
+          "icon": "databricks"
+        }
+      ],
+      [
+        {
+          "name": "Compute policies + tags",
+          "detail": "Allowed sizes, timeout, ownership",
+          "icon": "azure"
+        }
+      ],
+      [
+        {
+          "name": "Dedicated jobs compute",
+          "detail": "Production run isolation",
+          "icon": "databricks"
+        },
+        {
+          "name": "Limited interactive compute",
+          "detail": "Explicit working-hour availability",
+          "icon": "databricks"
+        }
+      ],
+      [
+        {
+          "name": "Unity Catalog Delta",
+          "detail": "Shared governed datasets",
+          "icon": "delta"
+        }
+      ],
+      [
+        {
+          "name": "Billing + job system tables",
+          "detail": "DBUs, run attribution and job evidence",
+          "icon": "sql"
+        },
+        {
+          "name": "Azure usage records",
+          "detail": "VM, storage and infrastructure usage",
+          "icon": "azure"
+        }
+      ],
+      [
+        {
+          "name": "FinOps dashboard",
+          "detail": "Monthly resource variance and DBUs/input GB",
+          "icon": "powerbi"
+        },
+        {
+          "name": "Budget alerts",
+          "detail": "Owner reviews scaling and idle waste",
+          "icon": "monitor"
+        }
+      ]
+    ],
+    "solution": [
+      "Define a small non-sensitive tagging scheme for environment, product and owner; apply it through compute/workload policies wherever supported.",
+      "Separate scheduled production jobs from exploration, enforce approved node families, per-cluster resource bounds, auto-termination and permissions after profiling requirements.",
+      "Link attributable DBU usage to jobs and tags using billing and job system tables. Reconcile VM, storage and networking usage against Azure usage records; treat unallocated usage explicitly rather than guessing.",
+      "Set budget thresholds and owner notifications; compare monthly resource usage per processed input GB, freshness and failure rates. Review candidates for resource optimization against real run evidence."
+    ],
+    "tradeoffs": [
+      "Usage alerts are not universal hard resource limits and telemetry can arrive late. Some resource use is shared or lacks historical tags.",
+      "Separate clusters improve attribution and isolation but may duplicate startup overhead; a measured shared compute design may be appropriate for some workloads.",
+      "Strict compute policies can constrain experimentation. Provide a governed exception process for special memory, performance and security needs."
+    ],
+    "impact": "Compare monthly resource allocation: shared versus bounded production and development compute. Attribution and policy controls are essential, but resource improvement still needs telemetry.",
+    "assumptions": [
+      "Baseline four shared nodes for 16 hours/day. Proposed four production jobs nodes plus two dev nodes for four hours/day. Reporting queries and usage-reporting infrastructure are excluded.",
+      "All workload, throughput, resource factors and runtime assumptions are editable planning inputs, not measured benchmarks.",
+      "Classic compute includes driver and workers. Estimated DBUs use an illustrative 1 DBU per node-hour; actual SKU, runtime and VM family determine consumption. VM node-hours are shown separately and must not be added to DBUs.",
+      "Storage is a steady-state retained input-equivalent footprint adjusted by the copy/compression multiplier. External networking, disk overhead, monitoring, replay and maintenance resources are excluded unless explicit."
+    ],
+    "sources": [
+      {
+        "label": "Monitor and control Azure Databricks costs",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/getting-started/starter-journey/cost-monitoring/"
+      },
+      {
+        "label": "Classic compute policies",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/admin/clusters/policies"
+      },
+      {
+        "label": "Billable usage system table",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/admin/system-tables/billing"
+      },
+      {
+        "label": "Job costs and performance system tables",
+        "url": "https://learn.microsoft.com/en-us/azure/databricks/admin/system-tables/jobs-cost"
+      }
+    ],
+    "inputs": {
+      "filesPerRun": 150,
+      "fileSizeMB": 100,
+      "runsPerDay": 4,
+      "daysPerMonth": 30,
+      "retentionDays": 45
+    },
+    "baseline": {
+      "label": "Long-lived mixed-purpose compute",
+      "components": [
+        {
+          "name": "Shared all-purpose DBU",
+          "type": "fixed-hour",
+          "units": 4,
+          "hoursPerDay": 16,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated DBUs"
+        },
+        {
+          "name": "Shared Azure VM",
+          "type": "fixed-hour",
+          "units": 4,
+          "hoursPerDay": 16,
+          "resourceFactor": 1,
+          "resourceUnit": "VM node-hours"
+        },
+        {
+          "name": "Data storage",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 2.4,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    },
+    "proposed": {
+      "label": "Production jobs + bounded development compute",
+      "components": [
+        {
+          "name": "Production jobs DBU",
+          "type": "run-hour",
+          "units": 4,
+          "startupMinutes": 5,
+          "throughputGBh": 60,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated DBUs"
+        },
+        {
+          "name": "Production Azure VM",
+          "type": "run-hour",
+          "units": 4,
+          "startupMinutes": 5,
+          "throughputGBh": 60,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "VM node-hours"
+        },
+        {
+          "name": "Development DBU",
+          "type": "fixed-hour",
+          "units": 2,
+          "hoursPerDay": 4,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated DBUs"
+        },
+        {
+          "name": "Development Azure VM",
+          "type": "fixed-hour",
+          "units": 2,
+          "hoursPerDay": 4,
+          "resourceFactor": 1,
+          "resourceUnit": "VM node-hours"
+        },
+        {
+          "name": "Data storage",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 2.4,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "fabric-retail-foot-traffic-lakehouse-warehouse",
+    "title": "Retail foot-traffic analytics: Lakehouse, Warehouse, or hybrid?",
+    "platform": "Fabric",
+    "level": "Foundation",
+    "summary": "A fictitious retail chain turns irregular door-counter JSON and small store-reference files into consistent hourly footfall dashboards, while comparing three distinct Fabric storage designs.",
+    "scenario": "A fictional multi-store retailer receives door-counter JSON files containing event_id, observed_utc, store_id, entrance_id, direction and count_increment, plus a small structured store directory with region and timezone. Files can arrive late, contain duplicate event IDs or have malformed values. The business wants hourly inbound footfall, day-of-week trends, region comparisons and a clear distinction between zero traffic and missing sensor readings. No device-level identities or real customer data are required. This is entry-count analytics, not unique-visitor tracking.",
+    "objective": "Select the simplest architecture that preserves repeatable raw-data replay, handles semi-structured events correctly and serves a governed SQL dimensional model. Keep the report definition and 24-hour accessibility requirement identical when comparing resources.",
+    "architecture": [
+      [
+        {
+          "name": "Synthetic traffic JSON and store directory",
+          "detail": "Door events plus a small store, region and timezone reference export",
+          "icon": "storage"
+        }
+      ],
+      [
+        {
+          "name": "Fabric Data Pipeline",
+          "detail": "Schedule, manifest checks, copy, dependency ordering, retries and run status",
+          "icon": "adf"
+        }
+      ],
+      [
+        {
+          "name": "Bronze Lakehouse",
+          "detail": "Copy immutable traffic files to OneLake; partition by arrival date and retain manifest",
+          "icon": "onelake"
+        },
+        {
+          "name": "Dataflow Gen2",
+          "detail": "Power Query on small store reference; validate types, normalize labels and publish mapping",
+          "icon": "fabric"
+        }
+      ],
+      [
+        {
+          "name": "Spark Notebook and Silver Delta",
+          "detail": "PySpark deduplication by event ID, schema checks, UTC conversion, late-event handling and replay-safe MERGE",
+          "icon": "fabric"
+        }
+      ],
+      [
+        {
+          "name": "Gold Warehouse",
+          "detail": "T-SQL fact/dimension model, short transactional updates and governed reporting views",
+          "icon": "sql"
+        }
+      ],
+      [
+        {
+          "name": "Power BI semantic model and reports",
+          "detail": "Hour, store and region measures; freshness, missing-sensor and reconciliation indicators",
+          "icon": "powerbi"
+        }
+      ]
+    ],
+    "solution": [
+      "Decision — Lakehouse-only: select this when files, semi-structured feeds, replay and Spark transformations dominate. Store Bronze files and Silver/Gold Delta tables in a Lakehouse; serve the model from the read-only T-SQL SQL analytics endpoint or a supported Direct Lake mode. The endpoint can query Delta tables and define SQL views, but it does not replace a writable Warehouse for table DML. If the team does not need a separately managed SQL mart, this is often the simplest mixed-format option.",
+      "Decision — Warehouse-only: select this when upstream data is already predictably structured, the team develops in T-SQL, and a SQL star schema and multi-table transactions are the main requirement. Use Data Pipeline Copy to load compatible relational staging tables, Dataflow Gen2 for small Power Query-friendly reference files, and T-SQL to transform/load facts and dimensions. Preserve original replayable files in an approved source or OneLake landing archive; a Warehouse is not a general-purpose file store or a Spark transformation engine. Avoid maintaining unnecessary staging copies.",
+      "Decision — hybrid: this illustrative feed warrants a Lakehouse Bronze/Silver plus Warehouse Gold only if replayable mixed JSON and complex PySpark transformations are both genuinely needed, and the served facts/dimensions need SQL-managed updates or transaction boundaries. Both stores use Delta in OneLake, but their authoring, write and transaction patterns differ. Warehouse queries can use cross-item SQL views to consume compatible Lakehouse Delta tables without copying all Silver rows; physically materialize only the required hourly facts and store dimensions.",
+      "Implementation — use the Fabric Data Pipeline as the orchestrator, not the heavy row-transformation engine: schedule each load, check manifest and file readiness, initiate Copy to Bronze, invoke Dataflow Gen2 on small store/time-zone definitions using familiar Power Query steps, run a parameterized Spark/PySpark Notebook for complex JSON flattening, type validation, deterministic event deduplication, late updates and Delta MERGE, then call a T-SQL Warehouse load and reconciliation. Keep Dataflow Gen2 and Notebook responsibility distinct; choose based on data shape, scale, maintainability and measured capacity usage.",
+      "Model and verify — create DimStore, DimDate, DimHour and FactFootfallHourly at store × local date/hour grain, keeping UTC observations for replay and daylight-saving reconciliation. Count valid inbound increments, reject malformed or contradictory duplicates, identify late corrections, publish missing-sensor flags rather than converting unknown readings to zero, and test replays against source totals. Power BI uses a governed semantic model (Direct Lake where eligible, or another supported mode after testing) with total inbound counts, period/store comparisons, permissions and freshness indicators. Compare the three architectures for quality, latency, capacity metrics and storage before approving a deployment."
+    ],
+    "tradeoffs": [
+      "Lakehouse-only is a valid choice for this feed if SQL serving is read-only and a separate T-SQL mart adds no demonstrated need; it avoids duplicated Gold materialization but still needs well-designed Delta tables and a semantic model.",
+      "Warehouse-only can be simpler for clean, structured inputs and a SQL-first team. In this mixed-file scenario, it needs an explicit replayable source archive and a reliable supported ingestion/normalization path before loading relational tables; complex nested transformations may be less natural than PySpark.",
+      "Hybrid adds a second storage surface, permissions, lineage, refresh dependencies and possible physical copies. Use compatible cross-database views or a single carefully scoped Gold fact/dimension copy, not a mirror of every Bronze/Silver table.",
+      "Dataflow Gen2 is appropriate for the small, maintainable Power Query store reference in this case; large JSON deduplication and late-data processing are assigned to Spark Notebook. Query folding, runtime configuration and actual CU use can reverse simplistic assumptions.",
+      "Fabric provisioned capacity is shared across Pipeline, Dataflow, Notebook, Lakehouse, Warehouse and Power BI. Lower workload consumption can create headroom but capacity must be sized using observed peak utilization and throttling."
+    ],
+    "impact": "Compare identical provisioned capacity, illustrative processing allocations, and distinct retained-layer footprints. A hybrid layout is not inherently superior to a Lakehouse-only or Warehouse-only design; test correctness, capacity and latency using representative workloads.",
+    "assumptions": [
+      "Both modeled alternatives use one illustrative F8 capacity, 8 CUs available 24 hours/day. Pipeline, Dataflow, Notebook and SQL workloads share that budget; no separate per-tool capacity is included.",
+      "Same original landing and scoped Gold layers (multipliers 1 and 0.25); baseline includes normalized and enriched intermediate copies (0.55 each); hybrid includes one normalized layer (0.55). Views or a Lakehouse-only architecture may avoid these copies.",
+      "A larger input does not automatically resize the modeled F8. Validate CU seconds, peak usage and throttling and adjust configured capacity or hours.",
+      "Workload sizes, throughput, time and retention multipliers are editable illustrative planning assumptions, not measured utilization.",
+      "Allocated CU-hours are a hypothetical workload allocation, not measured consumed CUs. Provisioned CU-hours represent configured capacity size × active hours; do not add allocated CU-hours to provisioned CU-hours. Validate with Capacity Metrics before sizing.",
+      "Retained storage is a steady-state logical-input equivalent adjusted by the copy/compression multiplier; measure actual physical storage and retention. External systems, connectors, licensing, networking and operational overhead are outside the estimate.",
+      "For workload sensitivity, the educational runtime proxy assumes 18 GB/hour plus 4 minutes of startup for the Warehouse-only design and 32 GB/hour plus 3 minutes for the hybrid design, each with a 5-minute minimum. These are arbitrary editable scenario assumptions, not measured throughput or a claim of hybrid superiority. Processing allocation CU-hours sit within the same provisioned F8 capacity and are not additional capacity. Validate actual CU-seconds and processing duration."
+    ],
+    "sources": [
+      {
+        "label": "Microsoft Fabric Warehouse and Lakehouse decision guide",
+        "url": "https://learn.microsoft.com/en-us/fabric/get-started/decision-guide-lakehouse-warehouse"
+      },
+      {
+        "label": "Microsoft Fabric Pipeline, Dataflow and Spark decision guide",
+        "url": "https://learn.microsoft.com/en-us/fabric/get-started/decision-guide-pipeline-dataflow-spark"
+      },
+      {
+        "label": "Lakehouse medallion architecture and combinations",
+        "url": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture"
+      },
+      {
+        "label": "Lakehouse SQL analytics endpoint and Warehouse interplay",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/get-started-lakehouse-sql-analytics-endpoint"
+      },
+      {
+        "label": "Dataflow Gen2 overview and Power Query",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-factory/dataflows-gen2-overview"
+      },
+      {
+        "label": "Fabric Data Factory pipeline orchestration",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-overview"
+      },
+      {
+        "label": "Fabric notebooks and Spark development",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/how-to-use-notebook"
+      },
+      {
+        "label": "Fabric Capacity Metrics app",
+        "url": "https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app"
+      }
+    ],
+    "inputs": {
+      "filesPerRun": 48,
+      "fileSizeMB": 128,
+      "runsPerDay": 4,
+      "daysPerMonth": 30,
+      "retentionDays": 90
+    },
+    "baseline": {
+      "label": "Duplicated Warehouse-only design",
+      "components": [
+        {
+          "name": "One shared F8-equivalent capacity",
+          "type": "fixed-hour",
+          "units": 1,
+          "hoursPerDay": 24,
+          "resourceFactor": 8,
+          "resourceUnit": "Provisioned CU-hours"
+        },
+        {
+          "name": "Warehouse-only processing allocation proxy",
+          "type": "run-hour",
+          "units": 1,
+          "startupMinutes": 4,
+          "throughputGBh": 18,
+          "minMinutes": 5,
+          "resourceFactor": 8,
+          "resourceUnit": "Allocated CU-hours"
+        },
+        {
+          "name": "Original landing files",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        },
+        {
+          "name": "Normalized warehouse staging",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.55,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        },
+        {
+          "name": "Duplicated enriched warehouse staging",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.55,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        },
+        {
+          "name": "Scoped Gold facts and dimensions",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.25,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    },
+    "proposed": {
+      "label": "Scoped hybrid Lakehouse + Warehouse",
+      "components": [
+        {
+          "name": "One shared F8-equivalent capacity",
+          "type": "fixed-hour",
+          "units": 1,
+          "hoursPerDay": 24,
+          "resourceFactor": 8,
+          "resourceUnit": "Provisioned CU-hours"
+        },
+        {
+          "name": "Hybrid processing allocation proxy",
+          "type": "run-hour",
+          "units": 1,
+          "startupMinutes": 3,
+          "throughputGBh": 32,
+          "minMinutes": 5,
+          "resourceFactor": 8,
+          "resourceUnit": "Allocated CU-hours"
+        },
+        {
+          "name": "Original Bronze landing files",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        },
+        {
+          "name": "Normalized Silver Delta data",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.55,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        },
+        {
+          "name": "Scoped Gold facts and dimensions",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.25,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    }
+  },
+  {
+    "platform": "Fabric",
+    "slug": "fabric-incremental-ingestion",
+    "title": "Incremental Lakehouse ingestion without daily full reloads",
+    "level": "Foundation",
+    "summary": "A watermark-driven ingestion pipeline moves only changed records, preserving a repeatable Bronze-to-Gold path.",
+    "scenario": "A mid-sized operational reporting team receives multiple source extracts each day. The original pipeline reloads every file and rebuilds curated tables even when few records changed. Refresh windows grow as history accumulates.",
+    "objective": "Preserve reporting freshness and replayability while reducing bytes scanned, repeated writes and transformation work.",
+    "architecture": [
+      [
+        {
+          "name": "Operational extracts",
+          "detail": "Source records with supported update marker",
+          "icon": "sql"
+        }
+      ],
+      [
+        {
+          "name": "Data Factory pipeline",
+          "detail": "Capture high watermark, select a bounded interval",
+          "icon": "adf"
+        },
+        {
+          "name": "Control table",
+          "detail": "Persist last validated successful watermark",
+          "icon": "sql"
+        }
+      ],
+      [
+        {
+          "name": "Bronze Lakehouse",
+          "detail": "Immutable changed-record landing with run metadata",
+          "icon": "onelake"
+        }
+      ],
+      [
+        {
+          "name": "Silver Delta tables",
+          "detail": "Deduplicate and MERGE on stable business key",
+          "icon": "fabric"
+        }
+      ],
+      [
+        {
+          "name": "Gold reporting",
+          "detail": "Curated measures and consumer views",
+          "icon": "powerbi"
+        }
+      ]
+    ],
+    "solution": [
+      "Profile source change semantics. Use change data capture where deletes are required; otherwise use a reliable timestamp or sequence and a deterministic tie-breaker.",
+      "Read old and high watermarks at run start; copy a bounded change interval and store run identifiers alongside immutable landed data.",
+      "Deduplicate within Silver and apply an idempotent merge. Reconcile counts, keys and rejected records before advancing the watermark.",
+      "Periodically reconcile against source totals and use a controlled snapshot only for initial loads, corrections or missing change history."
+    ],
+    "tradeoffs": [
+      "An update marker alone will not capture hard deletes; use CDC or explicit reconciliation.",
+      "Late records and timestamp collisions require overlap/replay and deterministic deduplication.",
+      "Retention must cover correction and replay requirements; aggressive cleanup risks recoverability."
+    ],
+    "impact": "Compare hypothetical allocated CU-hours and retained data while preserving a repeatable recovery path. Confirm capacity headroom with actual metrics.",
+    "assumptions": [
+      "Illustrative allocation of one F8-equivalent processing pool (8 CUs). Changed-file input; full reload scans roughly five input-equivalent volumes via lower effective throughput. Initial history load excluded.",
+      "Workload sizes, throughput, time and retention multipliers are editable illustrative planning assumptions, not measured utilization.",
+      "Allocated CU-hours are a hypothetical workload allocation, not measured consumed CUs. Provisioned CU-hours represent configured capacity size × active hours; do not add allocated CU-hours to provisioned CU-hours. Validate with Capacity Metrics before sizing.",
+      "Retained storage is a steady-state logical-input equivalent adjusted by the copy/compression multiplier; measure actual physical storage and retention. External systems, connectors, licensing, networking and operational overhead are outside the estimate."
+    ],
+    "sources": [
+      {
+        "label": "Incremental copy tutorial",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-factory/tutorial-incremental-copy-data-warehouse-lakehouse"
+      },
+      {
+        "label": "Copy job incremental and CDC behavior",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-factory/what-is-copy-job"
+      },
+      {
+        "label": "Fabric Capacity Metrics",
+        "url": "https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app"
+      }
+    ],
+    "inputs": {
+      "filesPerRun": 40,
+      "fileSizeMB": 100,
+      "runsPerDay": 4,
+      "daysPerMonth": 30,
+      "retentionDays": 30
+    },
+    "baseline": {
+      "label": "Repeated full refresh allocation",
+      "components": [
+        {
+          "name": "Full scan and rebuild allocation",
+          "type": "run-hour",
+          "units": 1,
+          "startupMinutes": 5,
+          "throughputGBh": 12,
+          "minMinutes": 10,
+          "resourceFactor": 8,
+          "resourceUnit": "Allocated CU-hours"
+        },
+        {
+          "name": "Retained outputs and staging",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 3,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    },
+    "proposed": {
+      "label": "Incremental processing allocation",
+      "components": [
+        {
+          "name": "Changed-row copy and merge allocation",
+          "type": "run-hour",
+          "units": 1,
+          "startupMinutes": 5,
+          "throughputGBh": 60,
+          "minMinutes": 5,
+          "resourceFactor": 8,
+          "resourceUnit": "Allocated CU-hours"
+        },
+        {
+          "name": "Retained Bronze + curated data",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 1.8,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    }
+  },
+  {
+    "platform": "Fabric",
+    "slug": "fabric-onelake-shortcuts",
+    "title": "Share governed data products with OneLake shortcuts",
+    "level": "Foundation",
+    "summary": "A single curated Delta data product serves multiple teams via shortcuts rather than repeated physical copies.",
+    "scenario": "Three analytics teams duplicate the same curated transaction tables into their own workspaces to create reports. Each copy increases storage and has an independent refresh failure mode.",
+    "objective": "Preserve domain ownership and distinct consumer workspaces while removing unnecessary replicated storage and movement.",
+    "architecture": [
+      [
+        {
+          "name": "Producer workspace",
+          "detail": "Owns authoritative curated Delta tables",
+          "icon": "fabric"
+        }
+      ],
+      [
+        {
+          "name": "OneLake",
+          "detail": "Internal shortcut target is the authoritative data",
+          "icon": "onelake"
+        }
+      ],
+      [
+        {
+          "name": "Finance workspace",
+          "detail": "Read-only shortcut and local measures",
+          "icon": "fabric"
+        },
+        {
+          "name": "Operations workspace",
+          "detail": "Read-only shortcut and operational model",
+          "icon": "fabric"
+        },
+        {
+          "name": "Analytics workspace",
+          "detail": "Read-only shortcut and exploratory model",
+          "icon": "fabric"
+        }
+      ],
+      [
+        {
+          "name": "Power BI and notebooks",
+          "detail": "Consumers query shared data under tested access rules",
+          "icon": "powerbi"
+        }
+      ]
+    ],
+    "solution": [
+      "Assign one domain owner, document schemas and retention, and publish stable curated tables.",
+      "Create internal OneLake shortcuts in approved consumer workspaces; verify source and consumer permissions with real restricted identities.",
+      "Retire redundant copy jobs only after comparing query results and freshness across workspaces.",
+      "Monitor shortcut dependencies, schema changes and consumer query capacity; keep recovery copies when the business requires them."
+    ],
+    "tradeoffs": [
+      "A broken producer contract or unavailable target can affect every consumer.",
+      "Cross-workspace access and identity modes require explicit security testing; a shortcut is not an authorization bypass.",
+      "External shortcuts introduce separate considerations including egress, caching and source availability; this model assumes internal OneLake only."
+    ],
+    "impact": "Compare retained copies and copy-processing allocation; validate permissions, producer dependency and query capacity separately.",
+    "assumptions": [
+      "Illustrative F8-equivalent allocation per replica-copy processing run. Baseline retains three copies plus producer; proposed single producer. Shared query workloads identical and excluded.",
+      "Workload sizes, throughput, time and retention multipliers are editable illustrative planning assumptions, not measured utilization.",
+      "Allocated CU-hours are a hypothetical workload allocation, not measured consumed CUs. Provisioned CU-hours represent configured capacity size × active hours; do not add allocated CU-hours to provisioned CU-hours. Validate with Capacity Metrics before sizing.",
+      "Retained storage is a steady-state logical-input equivalent adjusted by the copy/compression multiplier; measure actual physical storage and retention. External systems, connectors, licensing, networking and operational overhead are outside the estimate."
+    ],
+    "sources": [
+      {
+        "label": "OneLake shortcuts",
+        "url": "https://learn.microsoft.com/fabric/onelake/onelake-shortcuts"
+      },
+      {
+        "label": "OneLake quickstart",
+        "url": "https://learn.microsoft.com/fabric/onelake/create-lakehouse-onelake"
+      },
+      {
+        "label": "Fabric Capacity Metrics",
+        "url": "https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app"
+      }
+    ],
+    "inputs": {
+      "filesPerRun": 20,
+      "fileSizeMB": 250,
+      "runsPerDay": 2,
+      "daysPerMonth": 30,
+      "retentionDays": 60
+    },
+    "baseline": {
+      "label": "Replicated datasets allocation",
+      "components": [
+        {
+          "name": "Three replica-copy allocations",
+          "type": "run-hour",
+          "units": 3,
+          "startupMinutes": 3,
+          "throughputGBh": 80,
+          "minMinutes": 5,
+          "resourceFactor": 8,
+          "resourceUnit": "Allocated CU-hours"
+        },
+        {
+          "name": "Producer and three physical copies",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 4,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    },
+    "proposed": {
+      "label": "Internal shortcut allocation",
+      "components": [
+        {
+          "name": "Single authoritative copy",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    }
+  },
+  {
+    "platform": "Fabric",
+    "slug": "fabric-spark-session-consolidation",
+    "title": "Consolidate small Spark transformations into shared sessions",
+    "level": "Intermediate",
+    "summary": "Batch small transformations and reuse compatible Spark sessions to reduce repeated session startup and idle resource allocation.",
+    "scenario": "An engineering team schedules numerous short notebook executions against the same Lakehouse. Jobs are logically distinct but have identical environments; each launches its own Spark application and incurs repetitive setup.",
+    "objective": "Keep modular transforms and failure isolation while reducing start-up overhead and unnecessary concurrent sessions.",
+    "architecture": [
+      [
+        {
+          "name": "Data Factory",
+          "detail": "Groups compatible work by environment and data contract",
+          "icon": "adf"
+        }
+      ],
+      [
+        {
+          "name": "Delta landing tables",
+          "detail": "Ready-to-transform microbatches",
+          "icon": "onelake"
+        }
+      ],
+      [
+        {
+          "name": "Shared Spark session",
+          "detail": "Tagged compatible notebooks, bounded parallelism",
+          "icon": "fabric"
+        }
+      ],
+      [
+        {
+          "name": "Silver validation",
+          "detail": "Per-task commits, data checks and retries",
+          "icon": "fabric"
+        }
+      ],
+      [
+        {
+          "name": "Gold tables",
+          "detail": "Compact curated Delta output",
+          "icon": "onelake"
+        }
+      ]
+    ],
+    "solution": [
+      "Measure session startup, execution, queue time, idle duration and input bytes per notebook before changing the orchestration.",
+      "Group tasks by workspace, default lakehouse, libraries and Spark settings; enable high concurrency mode for compatible pipeline notebooks and use explicit session tags.",
+      "Preserve idempotent writes and notebook-level retry boundaries; cap parallelism to avoid saturating a shared session.",
+      "Prevent unnecessary idle time and use compaction only where measured small-file overhead justifies its resource use."
+    ],
+    "tradeoffs": [
+      "Incompatible notebooks do not share a session; contention can increase latency when shared executors saturate.",
+      "A long-running task may interfere with short jobs, so isolate heavy or latency-sensitive workloads.",
+      "File compaction consumes capacity itself and should be justified by downstream read behavior."
+    ],
+    "impact": "Compare separate session allocation, startup and shared-session throughput; retained storage remains identical. Verify actual CU use and queue time.",
+    "assumptions": [
+      "Illustrative F8-equivalent allocation per session. Four baseline allocations and one shared session; candidate throughput represents combined work. Same storage footprint.",
+      "Workload sizes, throughput, time and retention multipliers are editable illustrative planning assumptions, not measured utilization.",
+      "Allocated CU-hours are a hypothetical workload allocation, not measured consumed CUs. Provisioned CU-hours represent configured capacity size × active hours; do not add allocated CU-hours to provisioned CU-hours. Validate with Capacity Metrics before sizing.",
+      "Retained storage is a steady-state logical-input equivalent adjusted by the copy/compression multiplier; measure actual physical storage and retention. External systems, connectors, licensing, networking and operational overhead are outside the estimate."
+    ],
+    "sources": [
+      {
+        "label": "Spark high concurrency mode",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/high-concurrency-overview"
+      },
+      {
+        "label": "Configure notebook pipeline session sharing",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/configure-high-concurrency-session-notebooks-in-pipelines"
+      },
+      {
+        "label": "Fabric Capacity Metrics",
+        "url": "https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app"
+      }
+    ],
+    "inputs": {
+      "filesPerRun": 16,
+      "fileSizeMB": 125,
+      "runsPerDay": 24,
+      "daysPerMonth": 30,
+      "retentionDays": 30
+    },
+    "baseline": {
+      "label": "Separate Spark sessions",
+      "components": [
+        {
+          "name": "Independent session allocations",
+          "type": "run-hour",
+          "units": 4,
+          "startupMinutes": 6,
+          "throughputGBh": 100,
+          "minMinutes": 10,
+          "resourceFactor": 8,
+          "resourceUnit": "Allocated CU-hours"
+        },
+        {
+          "name": "Curated Lakehouse",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 1.5,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    },
+    "proposed": {
+      "label": "Compatible shared session",
+      "components": [
+        {
+          "name": "Shared session allocation",
+          "type": "run-hour",
+          "units": 1,
+          "startupMinutes": 6,
+          "throughputGBh": 25,
+          "minMinutes": 10,
+          "resourceFactor": 8,
+          "resourceUnit": "Allocated CU-hours"
+        },
+        {
+          "name": "Curated Lakehouse",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 1.5,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    }
+  },
+  {
+    "platform": "Fabric",
+    "slug": "fabric-direct-lake-reporting",
+    "title": "Direct Lake semantic models on curated Delta tables",
+    "level": "Intermediate",
+    "summary": "Replace repeated full semantic model imports with Direct Lake where model features, access controls and capacity guardrails permit.",
+    "scenario": "Operational dashboards refresh several times a day from a curated Lakehouse. The model reimports a large curated dataset, increasing refresh contention and maintaining a separate cached copy.",
+    "objective": "Reduce repetitive import processing and freshness delays while retaining governed Power BI semantic definitions and acceptable interactive response.",
+    "architecture": [
+      [
+        {
+          "name": "Curated Lakehouse",
+          "detail": "Validated Delta fact and dimension tables",
+          "icon": "onelake"
+        }
+      ],
+      [
+        {
+          "name": "Data preparation",
+          "detail": "Filter, aggregate and maintain performant Delta tables",
+          "icon": "fabric"
+        }
+      ],
+      [
+        {
+          "name": "Direct Lake semantic model",
+          "detail": "Relationships, measures and security policy",
+          "icon": "powerbi"
+        }
+      ],
+      [
+        {
+          "name": "Reports",
+          "detail": "Interactive user queries under capacity guardrails",
+          "icon": "powerbi"
+        }
+      ],
+      [
+        {
+          "name": "Capacity monitoring",
+          "detail": "Query latency, warm/cold cache and overload signals",
+          "icon": "fabric"
+        }
+      ]
+    ],
+    "solution": [
+      "Inventory current model features, relationships, access policies and refresh resource consumption; confirm chosen Direct Lake mode supports the design.",
+      "Prepare physical Delta tables upstream and validate row-level security and caller identity with separate roles.",
+      "Configure model metadata refresh after the committed upstream data build; compare report output against the import model.",
+      "Test representative cold and warm query mixes, model limits, refresh latency and fallback behavior before retiring the import flow."
+    ],
+    "tradeoffs": [
+      "Direct Lake still consumes query memory and capacity; first access may be slower than warm-cache queries.",
+      "Direct Lake on SQL endpoints may fall back to DirectQuery under specific unsupported configurations; test the actual mode.",
+      "Small, infrequently refreshed models may already be more resource-efficient in Import mode."
+    ],
+    "impact": "Compare refresh allocated CU-hours and existing storage. Query memory, response times and runtime mode need independent measurement.",
+    "assumptions": [
+      "Illustrative F8-equivalent processing allocation in both designs. Refresh processing and curated storage only; semantic query memory and capacity assumed similar and excluded until tested.",
+      "Workload sizes, throughput, time and retention multipliers are editable illustrative planning assumptions, not measured utilization.",
+      "Allocated CU-hours are a hypothetical workload allocation, not measured consumed CUs. Provisioned CU-hours represent configured capacity size × active hours; do not add allocated CU-hours to provisioned CU-hours. Validate with Capacity Metrics before sizing.",
+      "Retained storage is a steady-state logical-input equivalent adjusted by the copy/compression multiplier; measure actual physical storage and retention. External systems, connectors, licensing, networking and operational overhead are outside the estimate."
+    ],
+    "sources": [
+      {
+        "label": "Direct Lake overview",
+        "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-create-lakehouse"
+      },
+      {
+        "label": "Fabric Capacity Metrics",
+        "url": "https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app"
+      },
+      {
+        "label": "Capacity smoothing and throttling",
+        "url": "https://learn.microsoft.com/fabric/enterprise/throttling"
+      }
+    ],
+    "inputs": {
+      "filesPerRun": 40,
+      "fileSizeMB": 500,
+      "runsPerDay": 4,
+      "daysPerMonth": 30,
+      "retentionDays": 90
+    },
+    "baseline": {
+      "label": "Full import refresh allocation",
+      "components": [
+        {
+          "name": "Import refresh allocation",
+          "type": "run-hour",
+          "units": 1,
+          "startupMinutes": 3,
+          "throughputGBh": 35,
+          "minMinutes": 10,
+          "resourceFactor": 8,
+          "resourceUnit": "Allocated CU-hours"
+        },
+        {
+          "name": "Curated Delta data",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    },
+    "proposed": {
+      "label": "Direct Lake metadata framing allocation",
+      "components": [
+        {
+          "name": "Metadata refresh allocation",
+          "type": "run-hour",
+          "units": 1,
+          "startupMinutes": 1,
+          "throughputGBh": 2000,
+          "minMinutes": 1,
+          "resourceFactor": 8,
+          "resourceUnit": "Allocated CU-hours"
+        },
+        {
+          "name": "Curated Delta data",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    }
+  },
+  {
+    "platform": "Fabric",
+    "slug": "fabric-capacity-isolation",
+    "title": "Isolate burst compute from steady reporting capacity",
+    "level": "Advanced",
+    "summary": "Separate a predictable reporting pool from scheduled heavy transformations, then size and pause PAYG compute only where evidence permits.",
+    "scenario": "A shared capacity supports interactive reports and heavy engineering batches. Large refreshes and notebooks overlap with business-critical access; scaling the whole shared pool permanently creates unnecessary idle headroom.",
+    "objective": "Maintain a responsive reporting tier while assigning temporary compute headroom to declared engineering windows.",
+    "architecture": [
+      [
+        {
+          "name": "Source arrivals and orchestration",
+          "detail": "Batch scheduler, dependency and freshness checks",
+          "icon": "adf"
+        }
+      ],
+      [
+        {
+          "name": "Engineering capacity",
+          "detail": "Separate PAYG capacity with dedicated workspace",
+          "icon": "fabric"
+        },
+        {
+          "name": "Reporting capacity",
+          "detail": "Always-on interactive capacity with protected headroom",
+          "icon": "fabric"
+        }
+      ],
+      [
+        {
+          "name": "Governed OneLake tables",
+          "detail": "Engineering writes curated tables; reporting consumes via supported access",
+          "icon": "onelake"
+        }
+      ],
+      [
+        {
+          "name": "Capacity Metrics and controls",
+          "detail": "Observe real CU consumption, throttling and availability",
+          "icon": "fabric"
+        }
+      ],
+      [
+        {
+          "name": "Business consumers",
+          "detail": "Reports remain available during engineering windows",
+          "icon": "powerbi"
+        }
+      ]
+    ],
+    "solution": [
+      "Record a full representative cycle including refreshes, user queries, overlapping operations, smoothed CU consumption and throttling.",
+      "Separate heavy background jobs into an engineering workspace assigned to a distinct PAYG F SKU; keep business-facing data and serving path accessible from the always-on reporting capacity.",
+      "Schedule engineering activations before the required batch, use completion checks, and pause only after work and dependencies are safe; avoid pausing capacity on which users depend.",
+      "Measure both capacities under expected peak concurrency and review actual capacity metrics including excess usage before pause. If workloads or SLAs do not fit, resize or retain longer windows."
+    ],
+    "tradeoffs": [
+      "Capacity isolation introduces operational complexity and separate sizing; excessive concurrency can still cause throttling.",
+      "Pausing makes items assigned to that capacity unavailable. Prove consumers remain available and data access does not depend on an inactive item.",
+      "Smoothing spreads consumption over time. Validate accumulated future consumption, excess and pause behavior before selecting the schedule."
+    ],
+    "impact": "Compare provisioned CU-hours under the illustrative schedules and test capacity adequacy and interactive latency at peak.",
+    "assumptions": [
+      "Illustrative baseline one F32 capacity (32 CUs) active 24 hours/day. Proposed two F16 capacities (16 CUs each): reporting 24 hours/day, engineering six active hours/day. This is provisioned resource availability, not measured consumption; startup, smoothing and pause-related behavior need validation.",
+      "Workload sizes, throughput, time and retention multipliers are editable illustrative planning assumptions, not measured utilization.",
+      "Allocated CU-hours are a hypothetical workload allocation, not measured consumed CUs. Provisioned CU-hours represent configured capacity size × active hours; do not add allocated CU-hours to provisioned CU-hours. Validate with Capacity Metrics before sizing.",
+      "Retained storage is a steady-state logical-input equivalent adjusted by the copy/compression multiplier; measure actual physical storage and retention. External systems, connectors, licensing, networking and operational overhead are outside the estimate.",
+      "For workload sensitivity, both designs assume the same engineering workload throughput of 40 GB/hour, 3 minutes of startup and 5-minute minimum, using an illustrative F8-equivalent allocation. These are editable planning assumptions, not measured capacity usage. This workload allocation is contained within the separately shown provisioned capacity budget; do not add the two. Isolation changes scheduling and contention rather than guaranteeing a throughput increase."
+    ],
+    "sources": [
+      {
+        "label": "Capacity smoothing and throttling",
+        "url": "https://learn.microsoft.com/fabric/enterprise/throttling"
+      },
+      {
+        "label": "Fabric Capacity Metrics",
+        "url": "https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app"
+      },
+      {
+        "label": "Pause and resume Fabric capacity",
+        "url": "https://learn.microsoft.com/en-us/fabric/enterprise/pause-resume"
+      },
+      {
+        "label": "Capacity planning and governance",
+        "url": "https://learn.microsoft.com/en-us/fabric/enterprise/capacity-planning-manage-capacity-growth-governance"
+      }
+    ],
+    "inputs": {
+      "filesPerRun": 120,
+      "fileSizeMB": 250,
+      "runsPerDay": 3,
+      "daysPerMonth": 30,
+      "retentionDays": 60
+    },
+    "baseline": {
+      "label": "Single permanently scaled capacity",
+      "components": [
+        {
+          "name": "Combined 24-hour capacity budget",
+          "type": "fixed-hour",
+          "units": 1,
+          "hoursPerDay": 24,
+          "resourceFactor": 32,
+          "resourceUnit": "Provisioned CU-hours"
+        },
+        {
+          "name": "Persistent OneLake tables",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 1.5,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        },
+        {
+          "name": "Engineering workload processing allocation proxy",
+          "type": "run-hour",
+          "units": 1,
+          "startupMinutes": 3,
+          "throughputGBh": 40,
+          "minMinutes": 5,
+          "resourceFactor": 8,
+          "resourceUnit": "Allocated CU-hours"
+        }
+      ]
+    },
+    "proposed": {
+      "label": "Separate steady and scheduled capacity budgets",
+      "components": [
+        {
+          "name": "Reporting capacity budget",
+          "type": "fixed-hour",
+          "units": 1,
+          "hoursPerDay": 24,
+          "resourceFactor": 16,
+          "resourceUnit": "Provisioned CU-hours"
+        },
+        {
+          "name": "Scheduled engineering PAYG budget",
+          "type": "fixed-hour",
+          "units": 1,
+          "hoursPerDay": 6,
+          "resourceFactor": 16,
+          "resourceUnit": "Provisioned CU-hours"
+        },
+        {
+          "name": "Persistent OneLake tables",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 1.5,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        },
+        {
+          "name": "Engineering workload processing allocation proxy",
+          "type": "run-hour",
+          "units": 1,
+          "startupMinutes": 3,
+          "throughputGBh": 40,
+          "minMinutes": 5,
+          "resourceFactor": 8,
+          "resourceUnit": "Allocated CU-hours"
+        }
+      ]
+    }
+  },
+  {
+    "platform": "Fabric",
+    "slug": "fabric-streaming-tiered-retention",
+    "title": "Tier real-time telemetry by operational value and retention",
+    "level": "Advanced",
+    "summary": "Route urgent telemetry into Eventhouse for real-time analysis while retaining durable raw events and aggregates in OneLake for historical reporting.",
+    "scenario": "A monitoring team retains years of detailed device events in its interactive analytics tier. Real-time operators need recent detailed events, while analysts mostly use hourly and daily aggregates.",
+    "objective": "Separate hot investigation from long-term analytical retention while preserving replay, duplicate handling and operational visibility.",
+    "architecture": [
+      [
+        {
+          "name": "Telemetry producers",
+          "detail": "Events with stable identifiers and timestamps",
+          "icon": "storage"
+        }
+      ],
+      [
+        {
+          "name": "Fabric Eventstream",
+          "detail": "Validate and route events with delivery monitoring",
+          "icon": "fabric"
+        }
+      ],
+      [
+        {
+          "name": "Eventhouse hot tier",
+          "detail": "KQL exploration and real-time dashboards",
+          "icon": "fabric"
+        },
+        {
+          "name": "Lakehouse archive",
+          "detail": "Durable raw Delta events and aggregate preparation",
+          "icon": "onelake"
+        }
+      ],
+      [
+        {
+          "name": "Operator dashboard",
+          "detail": "Recent anomalies and incident analysis",
+          "icon": "powerbi"
+        },
+        {
+          "name": "Historical reports",
+          "detail": "Curated aggregate tables and replay validation",
+          "icon": "powerbi"
+        }
+      ]
+    ],
+    "solution": [
+      "Design stable event identifiers, event time, schema evolution and arrival-lag handling. Define a bounded recent investigation window and separate legal retention requirements.",
+      "Configure Eventstream routing to Eventhouse and durable Lakehouse destination. Verify at-least-once delivery, deduplication, late events, schema failures and replay behavior.",
+      "Build historical aggregates from the archive, reconcile event counts against source, and retain minimum detailed hot history needed for investigations.",
+      "Monitor capacity, ingestion lag, destination outages, retention expiry and query performance; test outage recovery before applying retention policies."
+    ],
+    "tradeoffs": [
+      "Aggressive hot retention reduces immediate detail available for forensic investigation; archived detail may require slower rehydration.",
+      "Dual paths create reconciliation and duplicate-delivery complexity; archive completeness must be independently validated.",
+      "Eventhouse storage/cache, streaming compute and OneLake storage have distinct operational characteristics; model them without assuming an identical actual billing meter."
+    ],
+    "impact": "Compare retained footprint and equivalent event-batch processing allocation, while continuous streaming compute, queries and recovery activity require separate sizing.",
+    "assumptions": [
+      "Input files represent event-batch equivalents; baseline two full retained volumes, proposed full archive plus hot/aggregate footprint of 20% volume. For sensitivity only, each alternative assumes the same 20 GB/hour equivalent batch-processing rate, 0.5 minute startup, one-minute minimum and F8-equivalent allocation. This is not a measurement of continuous streaming CU consumption and should not be interpreted as a continuous streaming job model. Query, cache and recovery usage are unestimated.",
+      "Workload sizes, throughput, time and retention multipliers are editable illustrative planning assumptions, not measured utilization.",
+      "Allocated CU-hours are a hypothetical workload allocation, not measured consumed CUs. Provisioned CU-hours represent configured capacity size × active hours; do not add allocated CU-hours to provisioned CU-hours. Validate with Capacity Metrics before sizing.",
+      "Retained storage is a steady-state logical-input equivalent adjusted by the copy/compression multiplier; measure actual physical storage and retention. External systems, connectors, licensing, networking and operational overhead are outside the estimate."
+    ],
+    "sources": [
+      {
+        "label": "Eventstream overview",
+        "url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/overview"
+      },
+      {
+        "label": "Eventstream retention and throughput settings",
+        "url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/configure-settings"
+      },
+      {
+        "label": "Fabric ingestion options",
+        "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/get-data"
+      },
+      {
+        "label": "Fabric Capacity Metrics",
+        "url": "https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app"
+      }
+    ],
+    "inputs": {
+      "filesPerRun": 12,
+      "fileSizeMB": 50,
+      "runsPerDay": 144,
+      "daysPerMonth": 30,
+      "retentionDays": 365
+    },
+    "baseline": {
+      "label": "Long-lived duplicated detail storage",
+      "components": [
+        {
+          "name": "Event-batch processing allocation proxy",
+          "type": "run-hour",
+          "units": 1,
+          "startupMinutes": 0.5,
+          "throughputGBh": 20,
+          "minMinutes": 1,
+          "resourceFactor": 8,
+          "resourceUnit": "Allocated CU-hours"
+        },
+        {
+          "name": "Full-volume retained telemetry copies",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 2,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    },
+    "proposed": {
+      "label": "Archive and reduced hot/aggregate footprint",
+      "components": [
+        {
+          "name": "Event-batch processing allocation proxy",
+          "type": "run-hour",
+          "units": 1,
+          "startupMinutes": 0.5,
+          "throughputGBh": 20,
+          "minMinutes": 1,
+          "resourceFactor": 8,
+          "resourceUnit": "Allocated CU-hours"
+        },
+        {
+          "name": "Retained archive and recent/aggregate data",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 1.2,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "snowflake-batch-warehouse-autosuspend",
+    "title": "Right-size batch ingestion with warehouse autosuspend",
+    "platform": "Snowflake",
+    "level": "Foundation",
+    "summary": "Use four isolated load windows instead of leaving a warehouse running between batches.",
+    "scenario": "A small monthly reporting platform receives periodic, predictable files. A warehouse is kept online throughout the workday even though loads are scheduled only four times a day. Reports need the same four refresh windows, not continuous ingestion.",
+    "objective": "Keep batch freshness and reliable retries while reducing idle virtual warehouse credit consumption.",
+    "architecture": [
+      [
+        {
+          "name": "Scheduled source exports",
+          "detail": "Four windows per day; source delivery monitored",
+          "icon": "generic"
+        }
+      ],
+      [
+        {
+          "name": "Object storage stage",
+          "detail": "Immutable input files and manifest",
+          "icon": "storage"
+        }
+      ],
+      [
+        {
+          "name": "Auto-resuming XS warehouse",
+          "detail": "COPY INTO; batch validation; explicit idle timeout",
+          "icon": "snowflake"
+        }
+      ],
+      [
+        {
+          "name": "Retained staging and curated tables",
+          "detail": "Compressed, governed data in Snowflake",
+          "icon": "snowflake"
+        }
+      ],
+      [
+        {
+          "name": "Reporting refresh",
+          "detail": "Use published data after validation",
+          "icon": "powerbi"
+        }
+      ]
+    ],
+    "solution": [
+      "Land files in a durable stage using a storage integration and verify each delivery against its manifest before loading.",
+      "Use an X-Small Gen1 warehouse as a trial size, auto-resume on query and short auto-suspend matched to gaps between batches. The baseline starts with the same warehouse generation and size.",
+      "Load by COPY INTO with deterministic file names and check load history so retries do not inadvertently load duplicate data.",
+      "Compare actual bytes loaded, elapsed runtime and queue time on a representative batch, then set a credit resource monitor and review warehouse metering. Increase warehouse size only when measurements and the SLA justify it."
+    ],
+    "tradeoffs": [
+      "Frequent resumes can incur the 60-second minimum repeatedly; longer auto-suspend may be more efficient for closely spaced requests.",
+      "A cold warehouse can take time to start and drops its local data cache when suspended; benchmark the effect on the refresh SLA.",
+      "A resource monitor controls user-managed warehouse usage, not all serverless or cloud-services usage."
+    ],
+    "impact": "Compare estimated credits for warehouse availability and isolated load windows. Retained storage is unchanged.",
+    "assumptions": [
+      "Gen1 XS warehouse one credit/hour, baseline active 12 hours/day; candidate modeled batch throughput 20 GB/hour. Three-minute resume/setup/idle overhead and one-minute minimum. Compressed retained footprint multiplier 0.5.",
+      "Throughput and resource sizing are editable illustrative assumptions, not observed performance. Standard Gen1 warehouse defaults use XS=1, Small=2 and Medium=4 credits per cluster-hour; actual generation, features and metered usage matter.",
+      "Retained storage approximates steady-state compressed input-equivalent volume. Cloud-services adjustments, external stages, data transfer, connector use and initial backfills are excluded unless explicit."
+    ],
+    "sources": [
+      {
+        "label": "Snowflake compute metering and warehouse billing",
+        "url": "https://docs.snowflake.com/en/user-guide/cost-understanding-compute"
+      },
+      {
+        "label": "Warehouse sizing, per-second billing and suspension",
+        "url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations"
+      },
+      {
+        "label": "Snowflake storage cost and compressed daily average",
+        "url": "https://docs.snowflake.com/en/user-guide/cost-understanding-data-storage"
+      },
+      {
+        "label": "Exploring warehouse and serverless compute cost",
+        "url": "https://docs.snowflake.com/en/user-guide/cost-exploring-compute"
+      }
+    ],
+    "inputs": {
+      "filesPerRun": 80,
+      "fileSizeMB": 128,
+      "runsPerDay": 4,
+      "daysPerMonth": 30,
+      "retentionDays": 30
+    },
+    "baseline": {
+      "label": "XS warehouse left on for the workday",
+      "components": [
+        {
+          "name": "XS virtual warehouse — 12 hours/day",
+          "type": "fixed-hour",
+          "units": 1,
+          "hoursPerDay": 12,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated Snowflake credits"
+        },
+        {
+          "name": "Retained compressed tables",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.5,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    },
+    "proposed": {
+      "label": "XS warehouse active only for load windows",
+      "components": [
+        {
+          "name": "XS load warehouse",
+          "type": "run-hour",
+          "units": 1,
+          "startupMinutes": 3,
+          "throughputGBh": 20,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated Snowflake credits"
+        },
+        {
+          "name": "Retained compressed tables",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.5,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "snowflake-snowpipe-burst-ingestion",
+    "title": "Snowpipe for bursty near-real-time file ingestion",
+    "platform": "Snowflake",
+    "level": "Foundation",
+    "summary": "Replace dozens of short warehouse starts with event-triggered Snowpipe metered by billable data volume.",
+    "scenario": "A transactional feed lands small binary-format files frequently, including during low-demand periods. A micro-batch job checks every five minutes using a warehouse, causing repeated start and idle-tail resource use. Consumers need new rows within minutes rather than a subsecond streaming guarantee.",
+    "objective": "Compare a scheduled warehouse loader with native serverless file ingestion at the same daily file volume and freshness goal.",
+    "architecture": [
+      [
+        {
+          "name": "Source events",
+          "detail": "Small files at irregular arrival rates",
+          "icon": "generic"
+        }
+      ],
+      [
+        {
+          "name": "Object storage and notifications",
+          "detail": "Parquet objects plus delivery events",
+          "icon": "storage"
+        }
+      ],
+      [
+        {
+          "name": "Snowpipe",
+          "detail": "Event-driven COPY definition; managed compute",
+          "icon": "snowflake"
+        }
+      ],
+      [
+        {
+          "name": "Landing table",
+          "detail": "Validate accepted rows; audit pipe and load history",
+          "icon": "snowflake"
+        }
+      ],
+      [
+        {
+          "name": "Downstream ELT",
+          "detail": "Existing transformations consuming loaded data",
+          "icon": "snowflake"
+        }
+      ]
+    ],
+    "solution": [
+      "Choose an event-notification integration, supported cloud stage and storage integration; test authorization, event routing and replay behavior.",
+      "Define Snowpipe with COPY INTO and a compatible Parquet file format. Keep producer paths immutable and monitor duplicate/rejected files.",
+      "Measure billable input, loader latency and failures in pipe usage history before choosing a target design.",
+      "Use account budgets and usage alerting for serverless Snowpipe; resource monitors do not limit this metering. Keep downstream transform compute separately budgeted."
+    ],
+    "tradeoffs": [
+      "Snowpipe targets continuous file loading rather than a guaranteed five-minute SLA; bursts, notification delay and downstream tasks affect freshness.",
+      "Current Snowpipe billing is per GB rather than a legacy per-file fee. Text inputs are billed by uncompressed size; binary inputs such as Parquet are billed by observed file size, so file format changes invalidate the input assumption.",
+      "A warehouse bulk loader may still be suitable for compact, predictable batches or a reusable already-running warehouse."
+    ],
+    "impact": "Compare estimated ingestion credits for volume-metered Snowpipe and a repeated-start warehouse with the same file input and retention.",
+    "assumptions": [
+      "Baseline XS warehouse with 1.1-minute resume/poll/idle overhead and one-minute minimum. Parquet file bytes assumed equal metered input volume; no empty polls or late replays modeled. Snowpipe direct 0.0037 credits/GB is the documented December 2025 metering example; verify the official consumption table and update the factor. Downstream transforms excluded. Same storage multiplier 0.7.",
+      "Throughput and resource sizing are editable illustrative assumptions, not observed performance. Standard Gen1 warehouse defaults use XS=1, Small=2 and Medium=4 credits per cluster-hour; actual generation, features and metered usage matter.",
+      "Retained storage approximates steady-state compressed input-equivalent volume. Cloud-services adjustments, external stages, data transfer, connector use and initial backfills are excluded unless explicit."
+    ],
+    "sources": [
+      {
+        "label": "Snowpipe cost and billable text or binary size",
+        "url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-billing"
+      },
+      {
+        "label": "December 2025 Snowpipe credit metering change",
+        "url": "https://docs.snowflake.com/en/release-notes/2025/other/2025-12-08-snowpipe-simplified-pricing"
+      },
+      {
+        "label": "Snowpipe loading behavior",
+        "url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro"
+      },
+      {
+        "label": "Snowflake compute metering and warehouse billing",
+        "url": "https://docs.snowflake.com/en/user-guide/cost-understanding-compute"
+      },
+      {
+        "label": "Snowflake storage cost and compressed daily average",
+        "url": "https://docs.snowflake.com/en/user-guide/cost-understanding-data-storage"
+      }
+    ],
+    "inputs": {
+      "filesPerRun": 3,
+      "fileSizeMB": 16,
+      "runsPerDay": 288,
+      "daysPerMonth": 30,
+      "retentionDays": 30
+    },
+    "baseline": {
+      "label": "Frequent isolated XS warehouse polling",
+      "components": [
+        {
+          "name": "XS micro-batch loader",
+          "type": "run-hour",
+          "units": 1,
+          "startupMinutes": 1.1,
+          "throughputGBh": 40,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated Snowflake credits"
+        },
+        {
+          "name": "Retained compressed landing data",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.7,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    },
+    "proposed": {
+      "label": "Event-driven Snowpipe loading",
+      "components": [
+        {
+          "name": "Snowpipe billed volume",
+          "type": "input-gb",
+          "units": 1,
+          "resourceFactor": 0.0037,
+          "resourceUnit": "Estimated Snowflake credits"
+        },
+        {
+          "name": "Retained compressed landing data",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.7,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "snowflake-streams-tasks-incremental-elt",
+    "title": "Incremental ELT with Streams and Tasks",
+    "platform": "Snowflake",
+    "level": "Intermediate",
+    "summary": "Transform changed records instead of rebuilding the entire reporting layer every hour.",
+    "scenario": "A reporting platform has a growing retained history, but each micro-batch contains only a limited set of inserts, updates and deletions. The original hourly transform rescans and rebuilds its complete aggregates after every delivery.",
+    "objective": "Maintain the same final reporting definitions and refresh cadence while reducing work proportional to historical scan amplification.",
+    "architecture": [
+      [
+        {
+          "name": "Raw append and CDC",
+          "detail": "New or changed application records",
+          "icon": "storage"
+        }
+      ],
+      [
+        {
+          "name": "Landing tables and stream",
+          "detail": "Transactional change offset",
+          "icon": "snowflake"
+        }
+      ],
+      [
+        {
+          "name": "Task graph",
+          "detail": "Predicate checks and scoped warehouse compute",
+          "icon": "snowflake"
+        }
+      ],
+      [
+        {
+          "name": "Idempotent MERGE",
+          "detail": "Apply changes, deletes and affected aggregates",
+          "icon": "sql"
+        }
+      ],
+      [
+        {
+          "name": "Curated reporting tables",
+          "detail": "Reconciled totals and quality gates",
+          "icon": "snowflake"
+        }
+      ]
+    ],
+    "solution": [
+      "Identify a stable business key, update ordering and deletion semantics. Record a reproducible watermark and validate a full-reference output.",
+      "Create a stream on the landing table and a user-managed warehouse task that only consumes changes after a successful transaction. Handle stale-stream recovery explicitly.",
+      "Use MERGE and targeted aggregate recalculation on affected keys, not an unrestricted rebuild. Add tests for replay, duplicates, out-of-order updates and deletes.",
+      "Compare full-rebuild and incremental outputs for the same test intervals. Benchmark warehouse runtime, bytes scanned and cloud-services usage; suspend tasks that repeatedly fail.",
+      "Keep an approved backfill path and recovery process for missed changes or schema evolution."
+    ],
+    "tradeoffs": [
+      "CDC logic increases correctness and operations complexity; watermark handling, deletes and late events must be tested.",
+      "If most rows change on every run, a full refresh can be simpler or faster. Effective throughput assumptions need empirical calibration.",
+      "Streams can become stale if not consumed in time; enforce a monitoring and recovery window that matches source retention."
+    ],
+    "impact": "Compare estimated warehouse credits and retained storage; verify equivalent results and actual scan amplification.",
+    "assumptions": [
+      "One Medium Gen1 full-rebuild warehouse (4 credits/hour) at 5 GB new input/hour, compared with one Small (2 credits/hour) at 20 GB changed input/hour. Same run count, two-minute overhead and one-minute minimum. No empty-run skipping. Same retained compressed footprint 0.7.",
+      "Throughput and resource sizing are editable illustrative assumptions, not observed performance. Standard Gen1 warehouse defaults use XS=1, Small=2 and Medium=4 credits per cluster-hour; actual generation, features and metered usage matter.",
+      "Retained storage approximates steady-state compressed input-equivalent volume. Cloud-services adjustments, external stages, data transfer, connector use and initial backfills are excluded unless explicit."
+    ],
+    "sources": [
+      {
+        "label": "Introduction to Streams and Tasks",
+        "url": "https://docs.snowflake.com/en/user-guide/data-pipelines-intro"
+      },
+      {
+        "label": "Streams and transactional change tracking",
+        "url": "https://docs.snowflake.com/en/user-guide/streams-intro"
+      },
+      {
+        "label": "Tasks and user-managed versus serverless compute",
+        "url": "https://docs.snowflake.com/en/user-guide/tasks-intro"
+      },
+      {
+        "label": "Snowflake compute metering and warehouse billing",
+        "url": "https://docs.snowflake.com/en/user-guide/cost-understanding-compute"
+      },
+      {
+        "label": "Snowflake storage cost and compressed daily average",
+        "url": "https://docs.snowflake.com/en/user-guide/cost-understanding-data-storage"
+      }
+    ],
+    "inputs": {
+      "filesPerRun": 50,
+      "fileSizeMB": 64,
+      "runsPerDay": 24,
+      "daysPerMonth": 30,
+      "retentionDays": 90
+    },
+    "baseline": {
+      "label": "Hourly full refresh",
+      "components": [
+        {
+          "name": "Medium full-rebuild warehouse",
+          "type": "run-hour",
+          "units": 1,
+          "startupMinutes": 2,
+          "throughputGBh": 5,
+          "minMinutes": 1,
+          "resourceFactor": 4,
+          "resourceUnit": "Estimated Snowflake credits"
+        },
+        {
+          "name": "Retained raw and curated data",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.7,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    },
+    "proposed": {
+      "label": "Hourly incremental change application",
+      "components": [
+        {
+          "name": "Small incremental task warehouse",
+          "type": "run-hour",
+          "units": 1,
+          "startupMinutes": 2,
+          "throughputGBh": 20,
+          "minMinutes": 1,
+          "resourceFactor": 2,
+          "resourceUnit": "Estimated Snowflake credits"
+        },
+        {
+          "name": "Retained raw and curated data",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.7,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "snowflake-storage-lifecycle-zero-copy",
+    "title": "Storage lifecycle and zero-copy development environments",
+    "platform": "Snowflake",
+    "level": "Intermediate",
+    "summary": "Keep durable business data protected while avoiding long-lived duplicates and rebuildable staging history.",
+    "scenario": "A production data platform stores permanent copies for its curated tables, ETL scratch data and development environments. Full copies are refreshed routinely although the incoming source files can rebuild the scratch data, and development only needs isolated snapshots.",
+    "objective": "Separate durable recovery obligations from disposable storage and model the average compressed footprint rather than reducing business retention indiscriminately.",
+    "architecture": [
+      [
+        {
+          "name": "Durable source archive",
+          "detail": "Recoverable upstream copies and verified manifests",
+          "icon": "storage"
+        }
+      ],
+      [
+        {
+          "name": "Permanent curated tables",
+          "detail": "Business retention, recovery and data governance",
+          "icon": "snowflake"
+        }
+      ],
+      [
+        {
+          "name": "Transient ETL scratch",
+          "detail": "Short retention only for reproducible staging",
+          "icon": "snowflake"
+        },
+        {
+          "name": "Zero-copy dev clones",
+          "detail": "Shared partitions initially; changed blocks add storage",
+          "icon": "snowflake"
+        }
+      ],
+      [
+        {
+          "name": "Validation and lifecycle controls",
+          "detail": "Rebuild test, drop stale clones and clean stages",
+          "icon": "generic"
+        }
+      ],
+      [
+        {
+          "name": "Resource review",
+          "detail": "Daily storage and data-protection usage monitored",
+          "icon": "snowflake"
+        }
+      ]
+    ],
+    "solution": [
+      "Classify every table by recovery obligations, reproducibility and retention requirements. Do not change permanent source-of-truth data to transient.",
+      "Use transient staging only for independently recoverable inputs and set a short lifecycle matched to rollback and reload requirements. Prove reloading before removing protection.",
+      "Create isolated zero-copy clones instead of full development copies; track clone lifetimes, changed partitions and object dependencies.",
+      "Purge expired stage files when safe and monitor average active, Time Travel and Fail-safe storage. Keep recovery evidence and retention approvals.",
+      "Measure storage usage before and after a normal development cycle; track warehouse compute separately."
+    ],
+    "tradeoffs": [
+      "Transient tables have no Fail-safe; after their limited Time Travel window data may not be recoverable. Use only when upstream recovery is independently proven.",
+      "A clone initially shares storage but subsequent changes can allocate new partitions; clone rotation is not free.",
+      "Retention and recovery rules differ by table type and account edition. Regulatory or operational requirements may outweigh retained-storage reduction."
+    ],
+    "impact": "Compare retained production, scratch, development and historical-storage footprint while preserving core recovery obligations. Compute is unchanged.",
+    "assumptions": [
+      "Both retain production data at 0.5 volume and use the same compute. Baseline staging and dev copies each 0.5, protection/churn 0.15. Proposed short-lived scratch 0.04, changed clone blocks 0.08 and protection/churn 0.10. Re-estimate multipliers with retention or change rate. Copy/snapshot setup and replay compute excluded.",
+      "Throughput and resource sizing are editable illustrative assumptions, not observed performance. Standard Gen1 warehouse defaults use XS=1, Small=2 and Medium=4 credits per cluster-hour; actual generation, features and metered usage matter.",
+      "Retained storage approximates steady-state compressed input-equivalent volume. Cloud-services adjustments, external stages, data transfer, connector use and initial backfills are excluded unless explicit."
+    ],
+    "sources": [
+      {
+        "label": "Snowflake storage cost and compressed daily average",
+        "url": "https://docs.snowflake.com/en/user-guide/cost-understanding-data-storage"
+      },
+      {
+        "label": "Temporary and transient table recoverability",
+        "url": "https://docs.snowflake.com/en/user-guide/tables-temp-transient"
+      },
+      {
+        "label": "Storage and zero-copy clone behavior",
+        "url": "https://docs.snowflake.com/en/user-guide/tables-storage-considerations"
+      },
+      {
+        "label": "Time Travel and Fail-safe storage cost",
+        "url": "https://docs.snowflake.com/en/user-guide/data-cdp-storage-costs"
+      }
+    ],
+    "inputs": {
+      "filesPerRun": 64,
+      "fileSizeMB": 128,
+      "runsPerDay": 6,
+      "daysPerMonth": 30,
+      "retentionDays": 90
+    },
+    "baseline": {
+      "label": "Permanent staging plus full development copies",
+      "components": [
+        {
+          "name": "Common load/transform warehouse",
+          "type": "run-hour",
+          "units": 1,
+          "startupMinutes": 2,
+          "throughputGBh": 30,
+          "minMinutes": 1,
+          "resourceFactor": 2,
+          "resourceUnit": "Estimated Snowflake credits"
+        },
+        {
+          "name": "Durable compressed tables",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.5,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        },
+        {
+          "name": "Permanent staging copy",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.5,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        },
+        {
+          "name": "Full development copy",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.5,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        },
+        {
+          "name": "Historical retention and churn allowance",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.15,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    },
+    "proposed": {
+      "label": "Durable core plus short-lived scratch and clones",
+      "components": [
+        {
+          "name": "Common load/transform warehouse",
+          "type": "run-hour",
+          "units": 1,
+          "startupMinutes": 2,
+          "throughputGBh": 30,
+          "minMinutes": 1,
+          "resourceFactor": 2,
+          "resourceUnit": "Estimated Snowflake credits"
+        },
+        {
+          "name": "Durable compressed tables",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.5,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        },
+        {
+          "name": "Short-lived transient scratch",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.04,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        },
+        {
+          "name": "Development clone changed blocks",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.08,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        },
+        {
+          "name": "Historical retention and churn allowance",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.1,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "snowflake-concurrency-autoscale-isolation",
+    "title": "Isolate ingestion and autoscale concurrent analytics",
+    "platform": "Snowflake",
+    "level": "Advanced",
+    "summary": "Operate one analytics cluster through normal demand, add clusters only during measured peaks and isolate scheduled loads.",
+    "scenario": "An analytics environment uses three Medium clusters in maximized mode throughout a twelve-hour reporting window. Its busiest user queries overlap with scheduled ingestion, but the query queue is light for much of the day. Maintaining maximum capacity simplifies operations, yet creates idle credit exposure.",
+    "objective": "Reduce idle concurrency capacity without assuming equivalent user experience; isolate ingestion and verify tail latency and queue time.",
+    "architecture": [
+      [
+        {
+          "name": "Ingestion files",
+          "detail": "Scheduled validated batch arrivals",
+          "icon": "storage"
+        },
+        {
+          "name": "BI and analyst requests",
+          "detail": "Bursty concurrent read queries",
+          "icon": "powerbi"
+        }
+      ],
+      [
+        {
+          "name": "Dedicated XS load warehouse",
+          "detail": "Batch compute isolated from queries",
+          "icon": "snowflake"
+        },
+        {
+          "name": "Medium multi-cluster warehouse",
+          "detail": "Auto-scale, min 1 max 3",
+          "icon": "snowflake"
+        }
+      ],
+      [
+        {
+          "name": "Shared curated data",
+          "detail": "One governed storage layer accessed independently",
+          "icon": "snowflake"
+        }
+      ],
+      [
+        {
+          "name": "Resource and latency monitoring",
+          "detail": "Credit usage, queued query time and p95 latency",
+          "icon": "generic"
+        }
+      ]
+    ],
+    "solution": [
+      "Record concurrency peaks, queue time and query duration for the same workload mix. Establish explicit acceptable p95 latency and ingest completion time.",
+      "Route BI tools to a separate multi-cluster analytics warehouse using Auto-scale, initially min 1/max 3, and select Standard or Economy scaling policy based on measured latency versus resource use.",
+      "Move scheduled ingestion to a dedicated XS warehouse with automatic suspension and a bounded resource monitor, without copying the curated tables.",
+      "Compare matched high- and low-demand periods using warehouse metering, query attribution and query history. Attribute resources separately by workload and revise cluster bounds as demand changes.",
+      "Keep permissioned roles and regression checks in place; reject a lower-resource design that fails the reporting or ingestion SLA."
+    ],
+    "tradeoffs": [
+      "Multi-cluster standard virtual warehouses require Enterprise Edition or higher; feature eligibility varies by edition and region.",
+      "Scaling out improves concurrent capacity, not necessarily individual slow-query latency. Optimize expensive statements independently and validate queueing under bursts.",
+      "Autoscale and autosuspend react to actual demand; cold start, cache warmup and minimum billing can offset assumed resource reductions."
+    ],
+    "impact": "Compare warehouse cluster-hours and estimated credits under the modeled demand and test query latency and ingestion deadlines.",
+    "assumptions": [
+      "Gen1 Medium 4 credits/hour per cluster; XS 1 credit/hour. Baseline three Medium clusters 12 hours/day. Proposed one Medium 12 hours/day plus two additional clusters each two hours/day, with dedicated XS loader at 30 GB/hour. This is an explicit demand scenario, not a prediction of autoscale behavior. Same shared retained data multiplier 0.6.",
+      "Throughput and resource sizing are editable illustrative assumptions, not observed performance. Standard Gen1 warehouse defaults use XS=1, Small=2 and Medium=4 credits per cluster-hour; actual generation, features and metered usage matter.",
+      "Retained storage approximates steady-state compressed input-equivalent volume. Cloud-services adjustments, external stages, data transfer, connector use and initial backfills are excluded unless explicit."
+    ],
+    "sources": [
+      {
+        "label": "Snowflake multi-cluster warehouses and scaling policies",
+        "url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster"
+      },
+      {
+        "label": "Credit consumption by warehouse and cluster",
+        "url": "https://docs.snowflake.com/en/user-guide/warehouses-overview"
+      },
+      {
+        "label": "Cost attribution by warehouse and query",
+        "url": "https://docs.snowflake.com/en/user-guide/cost-attributing"
+      },
+      {
+        "label": "Snowflake compute metering and warehouse billing",
+        "url": "https://docs.snowflake.com/en/user-guide/cost-understanding-compute"
+      },
+      {
+        "label": "Snowflake storage cost and compressed daily average",
+        "url": "https://docs.snowflake.com/en/user-guide/cost-understanding-data-storage"
+      }
+    ],
+    "inputs": {
+      "filesPerRun": 100,
+      "fileSizeMB": 32,
+      "runsPerDay": 12,
+      "daysPerMonth": 30,
+      "retentionDays": 60
+    },
+    "baseline": {
+      "label": "Maximized three-cluster analytics warehouse",
+      "components": [
+        {
+          "name": "Three Medium clusters × 12 hours/day",
+          "type": "fixed-hour",
+          "units": 3,
+          "hoursPerDay": 12,
+          "resourceFactor": 4,
+          "resourceUnit": "Estimated Snowflake credits"
+        },
+        {
+          "name": "Shared curated data",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.6,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    },
+    "proposed": {
+      "label": "Auto-scale analytics plus isolated ingestion",
+      "components": [
+        {
+          "name": "One Medium cluster × 12 hours/day",
+          "type": "fixed-hour",
+          "units": 1,
+          "hoursPerDay": 12,
+          "resourceFactor": 4,
+          "resourceUnit": "Estimated Snowflake credits"
+        },
+        {
+          "name": "Two additional Medium clusters × 2 hours/day",
+          "type": "fixed-hour",
+          "units": 2,
+          "hoursPerDay": 2,
+          "resourceFactor": 4,
+          "resourceUnit": "Estimated Snowflake credits"
+        },
+        {
+          "name": "Dedicated XS load warehouse",
+          "type": "run-hour",
+          "units": 1,
+          "startupMinutes": 2,
+          "throughputGBh": 30,
+          "minMinutes": 1,
+          "resourceFactor": 1,
+          "resourceUnit": "Estimated Snowflake credits"
+        },
+        {
+          "name": "Shared curated data",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.6,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "snowflake-secure-sharing-vs-copy",
+    "title": "Same-region Secure Data Sharing instead of replicated exports",
+    "platform": "Snowflake",
+    "level": "Advanced",
+    "summary": "Eliminate scheduled duplicate distribution copies when partner Snowflake accounts can directly consume governed same-region data.",
+    "scenario": "A producing organization delivers governed analytics datasets to three separate consumer Snowflake accounts in the same region. The current design exports changed data each day and each consumer builds its own retained physical copy. Consumers need read-only analytical access but do not need disconnected, independently mutable snapshots.",
+    "objective": "Compare aggregate producer and consumer resource usage for COPY-based distribution versus a governed direct share at the same data access requirement.",
+    "architecture": [
+      [
+        {
+          "name": "Provider curated data",
+          "detail": "Protected retained tables in Snowflake",
+          "icon": "snowflake"
+        }
+      ],
+      [
+        {
+          "name": "Secure views and direct share",
+          "detail": "Scope permitted columns, rows and objects",
+          "icon": "snowflake"
+        }
+      ],
+      [
+        {
+          "name": "Consumer account A",
+          "detail": "Imported shared database and own warehouse",
+          "icon": "snowflake"
+        },
+        {
+          "name": "Consumers B and C",
+          "detail": "Their own imported database and compute",
+          "icon": "snowflake"
+        }
+      ],
+      [
+        {
+          "name": "Consumer analytics",
+          "detail": "Query external read-only shared objects; local reporting",
+          "icon": "powerbi"
+        }
+      ],
+      [
+        {
+          "name": "Governance and metering",
+          "detail": "Review grants, revocation and resource usage",
+          "icon": "generic"
+        }
+      ]
+    ],
+    "solution": [
+      "Confirm that every consumer has a compatible Snowflake account in the same cloud region and accepts live read-only access. Document access, residency and recovery requirements.",
+      "Expose only approved datasets using a direct share and suitable secure views/policies. Configure least-privilege grants and test unauthorized query paths.",
+      "Let each consumer create an imported database from the share and query using its own warehouse. Remove copy jobs only after quality and availability checks.",
+      "Keep separate provider and consumer compute attribution and compare retention storage and distribution job credits across the same scopes.",
+      "If a consumer requires a different region, immutable snapshots or disconnected ownership, evaluate replication or listing-based auto-fulfillment separately rather than treating it as a free direct share."
+    ],
+    "tradeoffs": [
+      "Direct sharing works within the same region; cross-region or cross-cloud delivery must account for replication, transfer and replica storage.",
+      "Shared data is read-only and availability depends on the provider and revocation policy; consumers requiring independent writable copies may still need to materialize data.",
+      "Consumer query compute still consumes credits. Access rules, auditability and service-level commitments must be agreed before replacing existing deliveries."
+    ],
+    "impact": "Compare estimated copy-job and consumer-query credits and retained storage. Direct sharing does not eliminate consumer query resources.",
+    "assumptions": [
+      "Same-region provider and three consumers. Baseline one Small distribution warehouse at 60 GB/hour covering exports, plus three Small import warehouses at 30 GB/hour per recipient; all Small clusters meter two credits/hour. Two-minute resume/setup and one-minute minimum. Both designs include three Small consumer query warehouses operating two hours/day and provider retained storage at multiplier 0.5. Baseline three consumer copies at 0.5 each. Extra external staging and cross-region egress excluded.",
+      "Throughput and resource sizing are editable illustrative assumptions, not observed performance. Standard Gen1 warehouse defaults use XS=1, Small=2 and Medium=4 credits per cluster-hour; actual generation, features and metered usage matter.",
+      "Retained storage approximates steady-state compressed input-equivalent volume. Cloud-services adjustments, external stages, data transfer, connector use and initial backfills are excluded unless explicit."
+    ],
+    "sources": [
+      {
+        "label": "Secure Data Sharing and consumer storage/compute responsibilities",
+        "url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro"
+      },
+      {
+        "label": "Snowflake region and data-transfer cost",
+        "url": "https://docs.snowflake.com/en/user-guide/cost-understanding-data-transfer"
+      },
+      {
+        "label": "Replication compute, transfer and secondary storage cost",
+        "url": "https://docs.snowflake.com/en/user-guide/account-replication-cost"
+      },
+      {
+        "label": "Snowflake compute metering and warehouse billing",
+        "url": "https://docs.snowflake.com/en/user-guide/cost-understanding-compute"
+      },
+      {
+        "label": "Snowflake storage cost and compressed daily average",
+        "url": "https://docs.snowflake.com/en/user-guide/cost-understanding-data-storage"
+      }
+    ],
+    "inputs": {
+      "filesPerRun": 120,
+      "fileSizeMB": 64,
+      "runsPerDay": 2,
+      "daysPerMonth": 30,
+      "retentionDays": 90
+    },
+    "baseline": {
+      "label": "Three physical consumer copies",
+      "components": [
+        {
+          "name": "Provider distribution Small warehouse",
+          "type": "run-hour",
+          "units": 1,
+          "startupMinutes": 2,
+          "throughputGBh": 60,
+          "minMinutes": 1,
+          "resourceFactor": 2,
+          "resourceUnit": "Estimated Snowflake credits"
+        },
+        {
+          "name": "Three Small consumer import warehouses",
+          "type": "run-hour",
+          "units": 3,
+          "startupMinutes": 2,
+          "throughputGBh": 30,
+          "minMinutes": 1,
+          "resourceFactor": 2,
+          "resourceUnit": "Estimated Snowflake credits"
+        },
+        {
+          "name": "Common three Small consumer query warehouses",
+          "type": "fixed-hour",
+          "units": 3,
+          "hoursPerDay": 2,
+          "resourceFactor": 2,
+          "resourceUnit": "Estimated Snowflake credits"
+        },
+        {
+          "name": "Provider retained data",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.5,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        },
+        {
+          "name": "Three consumer data copies",
+          "type": "storage-gb-month",
+          "units": 3,
+          "multiplier": 0.5,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    },
+    "proposed": {
+      "label": "Direct secure share in the same region",
+      "components": [
+        {
+          "name": "Common three Small consumer query warehouses",
+          "type": "fixed-hour",
+          "units": 3,
+          "hoursPerDay": 2,
+          "resourceFactor": 2,
+          "resourceUnit": "Estimated Snowflake credits"
+        },
+        {
+          "name": "Provider retained data",
+          "type": "storage-gb-month",
+          "units": 1,
+          "multiplier": 0.5,
+          "resourceFactor": 1,
+          "resourceUnit": "Retained GB-months"
+        }
+      ]
+    }
+  }
+]

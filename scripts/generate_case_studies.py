@@ -120,6 +120,8 @@ def outputs():
     files={ROOT/route(c['slug'])/'index.html':render(c,i,cases) for i,c in enumerate(cases)}
     files[ROOT/'case-study.html']=legacy(cases)
     urls=[BASE+'/']+[BASE+'/'+route(c['slug']) for c in cases]
+    lab=json.loads((ROOT/'lab-data.json').read_text())
+    urls += [BASE+'/architecture-lab/']+[BASE+'/architecture-lab/'+a['slug']+'/' for a in lab]
     files[ROOT/'sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{h(url)}</loc></url>\n' for url in urls)+'</urlset>\n'
     files[ROOT/'robots.txt']='User-agent: *\nAllow: /\nSitemap: '+BASE+'/sitemap.xml\n'
     return files
