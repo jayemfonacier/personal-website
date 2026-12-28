@@ -25,7 +25,14 @@ assert '.hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))
 assert '.hero-cert-logo,.hero-cert-generic{width:28px;height:28px' in html
 assert html.count('class="feature-panel feature-panel-work"')==1
 assert html.count('class="feature-panel feature-panel-lab"')==1
-assert '23</strong><span>Reference designs' in html and '3</strong><span>Data platforms' in html
+assert '#architecture-lab .lab-preview-action .lab-entry:focus-visible' in html
+assert '[data-theme="dark"] #architecture-lab .lab-preview-action .lab-entry{background:#83b8ff' in html
+def linear(c): return c/12.92 if c<=.04045 else ((c+.055)/1.055)**2.4
+def luminance(h): return sum(w*linear(int(h[i:i+2],16)/255) for i,w in zip((0,2,4),(.2126,.7152,.0722)))
+for fg,bg in [('ffffff','2854c5'),('ffffff','2047b0'),('101b32','83b8ff'),('101b32','aed1ff')]:
+    l=sorted([luminance(fg),luminance(bg)])
+    assert (l[1]+.05)/(l[0]+.05)>=4.5, (fg,bg)
+assert '23</strong><span>Reference designs'  in html and '3</strong><span>Data platforms' in html
 assert 'id="work-group-controls"' in html.split('class="feature-panel feature-panel-work"',1)[1].split('id="work-items"',1)[0]
 print('Hero credential counts, icons, action styles and both backdrops validated statically')
 if '--static-only' in sys.argv: sys.exit(0)
@@ -57,6 +64,10 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,direct
             icons=page.locator('.hero-cert-logo,.hero-cert-generic').evaluate_all('(xs)=>xs.map(x=>{const r=x.getBoundingClientRect();return {w:r.width,h:r.height}})')
             assert all(i['w']==28 and i['h']==28 for i in icons)
             assert page.locator('.feature-panel').count()==2
+            lab_button=page.locator('#architecture-lab .lab-preview-action .lab-entry')
+            assert lab_button.get_attribute('href')=='/architecture-lab/'
+            assert lab_button.bounding_box()['height']>=48
+            assert lab_button.evaluate('(e)=>getComputedStyle(e).backgroundColor')==('rgb(131, 184, 255)' if theme=='dark' else 'rgb(40, 84, 197)')
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             bgs=[page.locator(s).evaluate('(e)=>getComputedStyle(e).backgroundImage') for s in ('#projects','#architecture-lab')]
             assert all('gradient' in b for b in bgs) and bgs[0]!=bgs[1]
