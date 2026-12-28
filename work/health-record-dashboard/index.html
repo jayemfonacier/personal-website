@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health Record Dashboard | John Matthew Fonacier</title>
+<meta name="description" content="Private health dashboard that derives screening due dates from stored history and displays recorded next-dose reminders.">
+<link rel="canonical" href="https://jmfonacier.dev/work/health-record-dashboard/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="John Matthew Fonacier">
+<meta property="og:title" content="Health Record Dashboard | John Matthew Fonacier">
+<meta property="og:description" content="Private health dashboard that derives screening due dates from stored history and displays recorded next-dose reminders.">
+<meta property="og:url" content="https://jmfonacier.dev/work/health-record-dashboard/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../case-study.css">
+</head>
+<body>
+<header><div class="top"><a class="back" id="back" href="../../index.html?workPage=1#projects">← Back to Work Log</a><button type="button" class="theme" id="theme" aria-label="Toggle color theme" hidden>Toggle theme</button></div></header>
+<main>
+<p class="eyebrow">Work Log / Case Study</p>
+<h1 id="title">Health Record Dashboard</h1>
+<p id="intro" class="lede">Project 4 of 19</p>
+<div id="content">
+<section class="case-section" aria-labelledby="problem-title"><h2 id="problem-title"><span class="section-id">01</span>Problem statement</h2><p id="problem">Screening dates and vaccination reminders are difficult to track when the supporting schedules and completed records are separate.</p></section>
+<section class="case-section" aria-labelledby="solution-title"><h2 id="solution-title"><span class="section-id">02</span>Solution</h2><p id="solution">Implemented a private local overview that derives screening due dates from owner-configured intervals and saved completion records, including linked history and laboratory records. The overview combines due dates with recorded next-dose dates and recalculates when records change.</p></section>
+<section class="case-section" aria-labelledby="architecture-title"><h2 id="architecture-title"><span class="section-id">03</span>Architecture diagram</h2>
+<figure><svg id="diagram" class="diagram" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="mobile-flow" class="mobile-flow" aria-label="Architecture stages">
+<div class="mobile-stage"><div class="fallback-stage"><strong>Owner-entered records</strong><span>Schedules, completion and dose dates</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Form validation</strong><span>Validate inputs and links</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>PostgreSQL</strong><span>Schedules and record history</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Rust calculation</strong><span>Derive next due dates</span></div><div class="fallback-stage"><strong>Recorded next doses</strong><span>Read recorded dates</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Overview dashboard</strong><span>Overdue and upcoming items</span></div></div>
+</div><figcaption id="flow">The calculation reads stored schedule and history; recorded next-dose dates feed the overview independently.</figcaption><p class="icon-legend">Technology logos identify confirmed products or tools; neutral icons show logical components.</p></figure><p id="scope" class="scope">Repository-backed local development; informational reminders only, not clinical recommendations or diagnosis.</p></section>
+<section class="case-section" aria-labelledby="impact-title"><h2 id="impact-title"><span class="section-id">04</span>Results / Impact</h2><span class="impact-label" id="impact-label">Demonstrated capability</span><p id="impact">Screening due dates and recorded next-dose dates appear together and recalculate from saved history as records change. The overview makes it easier to identify upcoming reminders without searching each underlying record.</p></section>
+<nav class="more" aria-label="Other case studies"><a id="previous" href="../game-prototyping/">← Game Prototyping</a><a id="next" href="../travel-track-import-export/">Travel Track Import &amp; Export →</a></nav>
+</div>
+</main>
+<script type="application/json" id="case-model">{"title":"Health Record Dashboard","flow":"The calculation reads stored schedule and history; recorded next-dose dates feed the overview independently.","stages":[[["Owner-entered records","Schedules, completion and dose dates"]],[["Form validation","Validate inputs and links"]],[["PostgreSQL","Schedules and record history"]],[["Rust calculation","Derive next due dates"],["Recorded next doses","Read recorded dates"]],[["Overview dashboard","Overdue and upcoming items"]]],"edges":[["0:0","1:0"],["1:0","2:0"],["2:0","3:0"],["2:0","3:1"],["3:0","4:0"],["3:1","4:0"]],"icons":{"2:0":["postgresql"],"3:0":["rust"]}}</script>
+<script src="../../case-study.js" defer></script>
+<div id="analytics-settings"><a href="/privacy/">Privacy notice</a></div>
+<script src="/analytics.js" defer></script>
+</body></html>

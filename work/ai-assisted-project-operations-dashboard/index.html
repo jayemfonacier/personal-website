@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Assisted Project Operations Dashboard | John Matthew Fonacier</title>
+<meta name="description" content="Offline AI-assisted project operations dashboard with task ownership, review checkpoints, local storage and SQLite revision history.">
+<link rel="canonical" href="https://jmfonacier.dev/work/ai-assisted-project-operations-dashboard/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="John Matthew Fonacier">
+<meta property="og:title" content="AI-Assisted Project Operations Dashboard | John Matthew Fonacier">
+<meta property="og:description" content="Offline AI-assisted project operations dashboard with task ownership, review checkpoints, local storage and SQLite revision history.">
+<meta property="og:url" content="https://jmfonacier.dev/work/ai-assisted-project-operations-dashboard/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../case-study.css">
+</head>
+<body>
+<header><div class="top"><a class="back" id="back" href="../../index.html?workPage=1#projects">← Back to Work Log</a><button type="button" class="theme" id="theme" aria-label="Toggle color theme" hidden>Toggle theme</button></div></header>
+<main>
+<p class="eyebrow">Work Log / Case Study</p>
+<h1 id="title">AI-Assisted Project Operations Dashboard</h1>
+<p id="intro" class="lede">Project 1 of 19</p>
+<div id="content">
+<section class="case-section" aria-labelledby="problem-title"><h2 id="problem-title"><span class="section-id">01</span>Problem statement</h2><p id="problem">Managing several AI-assisted workstreams made it difficult to see what was blocked, who owned the next step, and what changed since the previous review.</p></section>
+<section class="case-section" aria-labelledby="solution-title"><h2 id="solution-title"><span class="section-id">02</span>Solution</h2><p id="solution">Built an offline dashboard for task ownership, review decisions, and checkpoint history. A browser preview uses local storage; a separate local Python service persists revision snapshots in SQLite, validates inputs and rejects stale writes. JSON import and export support manual review continuity.</p></section>
+<section class="case-section" aria-labelledby="architecture-title"><h2 id="architecture-title"><span class="section-id">03</span>Architecture diagram</h2>
+<figure><svg id="diagram" class="diagram" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="mobile-flow" class="mobile-flow" aria-label="Architecture stages">
+<div class="mobile-stage"><div class="fallback-stage"><strong>Owner / reviewer</strong><span>Record decisions and ownership</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>JavaScript dashboard</strong><span>Attention queue, projects and checkpoints</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Browser storage</strong><span>Offline preview</span></div><div class="fallback-stage"><strong>Local Python API</strong><span>Validate and reject stale saves</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>JSON import/export</strong><span>Manual transfer</span></div><div class="fallback-stage"><strong>SQLite</strong><span>Append revision history</span></div></div>
+</div><figcaption id="flow">The local-storage preview and local API are alternative storage modes. The dashboard can import/export JSON; the API writes revision snapshots to SQLite. No automatic approval or live provider ingestion.</figcaption><p class="icon-legend">Technology logos identify confirmed products or tools; neutral icons show logical components.</p></figure><p id="scope" class="scope">Repository-backed local prototype; no claim of a hosted production service.</p></section>
+<section class="case-section" aria-labelledby="impact-title"><h2 id="impact-title"><span class="section-id">04</span>Results / Impact</h2><span class="impact-label" id="impact-label">Demonstrated capability</span><p id="impact">The local dashboard makes blocked tasks, owners, approvals and checkpoint history visible together. JSON import/export and SQLite revision snapshots let reviews resume with a traceable record of changes; stale updates are rejected by the local service.</p></section>
+<nav class="more" aria-label="Other case studies"><a id="previous" hidden></a><a id="next" href="../schedule-automation/">Schedule Automation →</a></nav>
+</div>
+</main>
+<script type="application/json" id="case-model">{"title":"AI-Assisted Project Operations Dashboard","flow":"The local-storage preview and local API are alternative storage modes. The dashboard can import/export JSON; the API writes revision snapshots to SQLite. No automatic approval or live provider ingestion.","stages":[[["Owner / reviewer","Record decisions and ownership"]],[["JavaScript dashboard","Attention queue, projects and checkpoints"]],[["Browser storage","Offline preview"],["Local Python API","Validate and reject stale saves"]],[["JSON import/export","Manual transfer"],["SQLite","Append revision history"]]],"edges":[["0:0","1:0"],["1:0","2:0"],["1:0","2:1"],["1:0","3:0"],["2:1","3:1"]],"icons":{"1:0":["javascript"],"2:1":["python"],"3:1":["sqlite"]}}</script>
+<script src="../../case-study.js" defer></script>
+<div id="analytics-settings"><a href="/privacy/">Privacy notice</a></div>
+<script src="/analytics.js" defer></script>
+</body></html>

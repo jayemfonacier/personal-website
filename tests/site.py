@@ -30,6 +30,16 @@ def check_compact_static():
         assert fragment.count(f'class="{kind}-item"') == sum(counts)
 
 check_compact_static()
+def check_cert_marks():
+    import json, base64
+    root = Path(__file__).resolve().parent.parent
+    html = root.joinpath('index.html').read_text()
+    logos = json.loads(root.joinpath('cert-icons.json').read_text())
+    marks = re.findall(r'data-cert-icon="([^"]+)"', html)
+    assert len(marks)==27 and set(marks)<=set(logos)
+    assert b'#FF3621' in base64.b64decode(logos['databricks']['data'].split(',')[1])
+    assert re.search(r'\.cert-icon-placeholder\{[^}]*background:transparent;', html)
+check_cert_marks()
 if '--static-only' in sys.argv:
     print('Static disclosure markup passed: 72 skills, 27 certifications, 11 groups.')
     raise SystemExit(0)
@@ -195,23 +205,39 @@ with ThreadingHTTPServer(('127.0.0.1', 0), SimpleHTTPRequestHandler) as server, 
         full_titles = page.locator('.project-title').all_text_contents()
         for index, href in enumerate(hrefs):
             page.goto(href)
-            page.wait_for_selector('#content')
+            page.wait_for_function("document.documentElement.dataset.diagramReady === 'true'")
             assert page.locator('h1').inner_text() == full_titles[index]
             assert page.locator('#problem').inner_text().strip()
             assert page.locator('#solution').inner_text().strip()
             assert page.locator('#scope').inner_text().strip()
+            assert page.locator('#impact').inner_text().strip()
+            assert page.locator('#impact-label').inner_text() in ('Demonstrated capability','Qualitative outcome')
             assert page.locator('#diagram .node').count() >= 3
             assert page.locator('#diagram .link').count() >= 2
             assert page.locator('#diagram image').count() >= page.locator('#diagram .node').count()
             assert page.locator('.mobile-node:visible').count() >= 3 if width <= 600 else page.locator('#diagram').is_visible()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-            assert page.locator('#back').get_attribute('href') == f'index.html?workPage={index//6+1}#projects'
+            assert page.locator('#back').get_attribute('href') == f'../../index.html?workPage={index//6+1}#projects'
         page.locator('#back').click()
         page.wait_for_url('**/index.html?workPage=4#projects')
         assert page.locator('#work-pages span').inner_text() == 'Page 4 of 4'
         page.goto(f'http://127.0.0.1:{server.server_port}/case-study.html?work=unknown')
         page.wait_for_function("document.querySelector('h1').textContent === 'Case study not found'")
-        assert page.locator('#content').is_hidden()
+        assert page.locator('main ul a').count() == 19
+        for href in hrefs:
+            slug=href.rstrip('/').rsplit('/',1)[-1]
+            page.goto(f'http://127.0.0.1:{server.server_port}/case-study.html?work={slug}')
+            page.wait_for_url('**/work/'+slug+'/')
+        no_js=browser.new_page(java_script_enabled=False,viewport={'width':width,'height':800})
+        for index,href in enumerate(hrefs):
+            no_js.goto(href)
+            assert no_js.locator('h1').inner_text() == full_titles[index]
+            assert no_js.locator('#problem').inner_text().strip()
+            assert no_js.locator('#solution').inner_text().strip()
+            assert no_js.locator('#impact').inner_text().strip()
+            assert no_js.locator('.fallback-stage:visible').count() >= 3
+            assert not no_js.locator('#theme').is_visible()
+        no_js.close()
         print(width, 'all 19 case-study links and back navigation passed')
         page.close()
     browser.close()

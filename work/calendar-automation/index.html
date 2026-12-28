@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar Automation | John Matthew Fonacier</title>
+<meta name="description" content="Microsoft 365 and Power Automate workflow that processes shared-inbox invitations into calendar updates.">
+<link rel="canonical" href="https://jmfonacier.dev/work/calendar-automation/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="John Matthew Fonacier">
+<meta property="og:title" content="Calendar Automation | John Matthew Fonacier">
+<meta property="og:description" content="Microsoft 365 and Power Automate workflow that processes shared-inbox invitations into calendar updates.">
+<meta property="og:url" content="https://jmfonacier.dev/work/calendar-automation/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../case-study.css">
+</head>
+<body>
+<header><div class="top"><a class="back" id="back" href="../../index.html?workPage=2#projects">← Back to Work Log</a><button type="button" class="theme" id="theme" aria-label="Toggle color theme" hidden>Toggle theme</button></div></header>
+<main>
+<p class="eyebrow">Work Log / Case Study</p>
+<h1 id="title">Calendar Automation</h1>
+<p id="intro" class="lede">Project 8 of 19</p>
+<div id="content">
+<section class="case-section" aria-labelledby="problem-title"><h2 id="problem-title"><span class="section-id">01</span>Problem statement</h2><p id="problem">Invitations arriving in a shared inbox were easy to overlook, leaving calendars incomplete.</p></section>
+<section class="case-section" aria-labelledby="solution-title"><h2 id="solution-title"><span class="section-id">02</span>Solution</h2><p id="solution">Automated calendar updates with Power Automate and Microsoft 365 so shared-inbox invitations are processed instead of manually copied to a calendar.</p></section>
+<section class="case-section" aria-labelledby="architecture-title"><h2 id="architecture-title"><span class="section-id">03</span>Architecture diagram</h2>
+<figure><svg id="diagram" class="diagram" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="mobile-flow" class="mobile-flow" aria-label="Architecture stages">
+<div class="mobile-stage"><div class="fallback-stage"><strong>Shared inbox</strong><span>Incoming invitations</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Power Automate</strong><span>Process the invitation</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Event details</strong><span>Prepare scheduling information</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Microsoft 365 calendar</strong><span>Apply update</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Calendar visibility</strong><span>Updated appointments</span></div></div>
+</div><figcaption id="flow">The shared inbox is the input; the calendar is the updated output.</figcaption><p class="icon-legend">Technology logos identify confirmed products or tools; neutral icons show logical components.</p></figure><p id="scope" class="scope">High-level functional view; exact triggers and matching rules are omitted.</p></section>
+<section class="case-section" aria-labelledby="impact-title"><h2 id="impact-title"><span class="section-id">04</span>Results / Impact</h2><span class="impact-label" id="impact-label">Qualitative outcome</span><p id="impact">Shared-inbox invitations are processed into calendar updates rather than requiring someone to copy each invitation manually, addressing the missed-invitation problem.</p></section>
+<nav class="more" aria-label="Other case studies"><a id="previous" href="../business-hours-scheduling/">← Business Hours Scheduling</a><a id="next" href="../data-platform-architecture/">Data Platform Architecture →</a></nav>
+</div>
+</main>
+<script type="application/json" id="case-model">{"title":"Calendar Automation","flow":"The shared inbox is the input; the calendar is the updated output.","stages":[[["Shared inbox","Incoming invitations"]],[["Power Automate","Process the invitation"]],[["Event details","Prepare scheduling information"]],[["Microsoft 365 calendar","Apply update"]],[["Calendar visibility","Updated appointments"]]],"icons":{"1:0":["powerautomate"]}}</script>
+<script src="../../case-study.js" defer></script>
+<div id="analytics-settings"><a href="/privacy/">Privacy notice</a></div>
+<script src="/analytics.js" defer></script>
+</body></html>

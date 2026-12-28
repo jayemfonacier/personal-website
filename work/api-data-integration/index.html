@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Data Integration | John Matthew Fonacier</title>
+<meta name="description" content="REST API data integration consolidating application data into a Microsoft Fabric lakehouse for cross-system analysis.">
+<link rel="canonical" href="https://jmfonacier.dev/work/api-data-integration/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="John Matthew Fonacier">
+<meta property="og:title" content="API Data Integration | John Matthew Fonacier">
+<meta property="og:description" content="REST API data integration consolidating application data into a Microsoft Fabric lakehouse for cross-system analysis.">
+<meta property="og:url" content="https://jmfonacier.dev/work/api-data-integration/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../case-study.css">
+</head>
+<body>
+<header><div class="top"><a class="back" id="back" href="../../index.html?workPage=2#projects">← Back to Work Log</a><button type="button" class="theme" id="theme" aria-label="Toggle color theme" hidden>Toggle theme</button></div></header>
+<main>
+<p class="eyebrow">Work Log / Case Study</p>
+<h1 id="title">API Data Integration</h1>
+<p id="intro" class="lede">Project 11 of 19</p>
+<div id="content">
+<section class="case-section" aria-labelledby="problem-title"><h2 id="problem-title"><span class="section-id">01</span>Problem statement</h2><p id="problem">Data spread across application APIs made cross-system analysis difficult and repetitive.</p></section>
+<section class="case-section" aria-labelledby="solution-title"><h2 id="solution-title"><span class="section-id">02</span>Solution</h2><p id="solution">Connected REST API sources to a common Microsoft Fabric lakehouse, consolidating application records for analysis. Source-specific ingestion and consistent data preparation reduce repeated downstream work.</p></section>
+<section class="case-section" aria-labelledby="architecture-title"><h2 id="architecture-title"><span class="section-id">03</span>Architecture diagram</h2>
+<figure><svg id="diagram" class="diagram" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="mobile-flow" class="mobile-flow" aria-label="Architecture stages">
+<div class="mobile-stage"><div class="fallback-stage"><strong>Application APIs</strong><span>Multiple sources</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>REST extraction</strong><span>Retrieve source records</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Fabric ingestion</strong><span>Load records</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Fabric Lakehouse</strong><span>Shared destination</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Standardized datasets</strong><span>Prepare related data</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Analytics</strong><span>Cross-system view</span></div></div>
+</div><figcaption id="flow">Multiple application feeds converge on a shared lakehouse and are prepared for analysis.</figcaption><p class="icon-legend">Technology logos identify confirmed products or tools; neutral icons show logical components.</p></figure><p id="scope" class="scope">High-level architecture; no source-specific orchestration, credentials or exact schemas.</p></section>
+<section class="case-section" aria-labelledby="impact-title"><h2 id="impact-title"><span class="section-id">04</span>Results / Impact</h2><span class="impact-label" id="impact-label">Qualitative outcome</span><p id="impact">Application data is consolidated into a common lakehouse, allowing cross-system analysis from prepared datasets rather than repeated separate source retrieval.</p></section>
+<nav class="more" aria-label="Other case studies"><a id="previous" href="../pipeline-quality-checks/">← Pipeline Quality Checks</a><a id="next" href="../crm-activity-reporting/">CRM Activity Reporting →</a></nav>
+</div>
+</main>
+<script type="application/json" id="case-model">{"title":"API Data Integration","flow":"Multiple application feeds converge on a shared lakehouse and are prepared for analysis.","stages":[[["Application APIs","Multiple sources"]],[["REST extraction","Retrieve source records"]],[["Fabric ingestion","Load records"]],[["Fabric Lakehouse","Shared destination"]],[["Standardized datasets","Prepare related data"]],[["Analytics","Cross-system view"]]],"icons":{"2:0":["fabric"],"3:0":["fabriclakehouse"]}}</script>
+<script src="../../case-study.js" defer></script>
+<div id="analytics-settings"><a href="/privacy/">Privacy notice</a></div>
+<script src="/analytics.js" defer></script>
+</body></html>

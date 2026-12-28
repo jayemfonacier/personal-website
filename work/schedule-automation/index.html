@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule Automation | John Matthew Fonacier</title>
+<meta name="description" content="Scheduled AI-assisted engineering and review workflow with backlog selection, isolated changes, quality gates and independent review.">
+<link rel="canonical" href="https://jmfonacier.dev/work/schedule-automation/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="John Matthew Fonacier">
+<meta property="og:title" content="Schedule Automation | John Matthew Fonacier">
+<meta property="og:description" content="Scheduled AI-assisted engineering and review workflow with backlog selection, isolated changes, quality gates and independent review.">
+<meta property="og:url" content="https://jmfonacier.dev/work/schedule-automation/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../case-study.css">
+</head>
+<body>
+<header><div class="top"><a class="back" id="back" href="../../index.html?workPage=1#projects">← Back to Work Log</a><button type="button" class="theme" id="theme" aria-label="Toggle color theme" hidden>Toggle theme</button></div></header>
+<main>
+<p class="eyebrow">Work Log / Case Study</p>
+<h1 id="title">Schedule Automation</h1>
+<p id="intro" class="lede">Project 2 of 19</p>
+<div id="content">
+<section class="case-section" aria-labelledby="problem-title"><h2 id="problem-title"><span class="section-id">01</span>Problem statement</h2><p id="problem">Long-running engineering projects can stall between sessions, duplicate work, or introduce changes before they are tested.</p></section>
+<section class="case-section" aria-labelledby="solution-title"><h2 id="solution-title"><span class="section-id">02</span>Solution</h2><p id="solution">Established scheduled AI-assisted development and review runs that inspect repository state, avoid conflicting active work and choose the highest-priority unblocked task. Scoped changes are tested and documented before independent review or an owner decision.</p></section>
+<section class="case-section" aria-labelledby="architecture-title"><h2 id="architecture-title"><span class="section-id">03</span>Architecture diagram</h2>
+<figure><svg id="diagram" class="diagram" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="mobile-flow" class="mobile-flow" aria-label="Architecture stages">
+<div class="mobile-stage"><div class="fallback-stage"><strong>Scheduled trigger</strong><span>Review or development cadence</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Preflight</strong><span>Inspect current work and conflicts</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>GitHub backlog</strong><span>Choose permitted next task</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Scoped change</strong><span>Isolated AI-assisted work</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Quality gates</strong><span>Functional and performance checks</span></div></div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="mobile-stage"><div class="fallback-stage"><strong>Review / checkpoint</strong><span>Record decision and evidence</span></div></div>
+</div><figcaption id="flow">An occupied or blocked lane defers. A failed check returns to correction; review outcomes inform the next scheduled run.</figcaption><p class="icon-legend">Technology logos identify confirmed products or tools; neutral icons show logical components.</p></figure><p id="scope" class="scope">Implemented workflow; scheduling cadence can vary and successful releases are not automatic.</p></section>
+<section class="case-section" aria-labelledby="impact-title"><h2 id="impact-title"><span class="section-id">04</span>Results / Impact</h2><span class="impact-label" id="impact-label">Demonstrated capability</span><p id="impact">Scheduled development and review runs sustain work between sessions while avoiding overlapping active tasks. Changes are tested and documented before independent review; failed checks return to correction rather than being released automatically.</p></section>
+<nav class="more" aria-label="Other case studies"><a id="previous" href="../ai-assisted-project-operations-dashboard/">← AI-Assisted Project Operations Dashboard</a><a id="next" href="../game-prototyping/">Game Prototyping →</a></nav>
+</div>
+</main>
+<script type="application/json" id="case-model">{"title":"Schedule Automation","flow":"An occupied or blocked lane defers. A failed check returns to correction; review outcomes inform the next scheduled run.","stages":[[["Scheduled trigger","Review or development cadence"]],[["Preflight","Inspect current work and conflicts"]],[["GitHub backlog","Choose permitted next task"]],[["Scoped change","Isolated AI-assisted work"]],[["Quality gates","Functional and performance checks"]],[["Review / checkpoint","Record decision and evidence"]]],"edges":[["0:0","1:0"],["1:0","2:0"],["2:0","3:0"],["3:0","4:0"],["4:0","5:0"],["4:0","3:0"],["5:0","1:0"]],"icons":{"2:0":["github"]}}</script>
+<script src="../../case-study.js" defer></script>
+<div id="analytics-settings"><a href="/privacy/">Privacy notice</a></div>
+<script src="/analytics.js" defer></script>
+</body></html>
