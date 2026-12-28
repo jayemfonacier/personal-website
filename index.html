@@ -832,6 +832,22 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
 /* ─── SECTION FADE-IN ─── */
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.55s ease, transform 0.55s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* Keep the representative entries visible and disclose the full catalog on demand. */
+.skill-group, .cert-group, .compact-list { min-width: 0; }
+.skill-item, .cert-name, .compact-list summary { overflow-wrap: anywhere; }
+.compact-list { color: var(--secondary); }
+.compact-list summary {
+  min-height: 44px; cursor: pointer; font-size: .78rem; font-weight: 600;
+  color: var(--accent); padding: 10px 4px; border-radius: var(--radius-sm);
+}
+.compact-list summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.compact-list summary .compact-hide, .compact-list[open] summary .compact-show { display: none; }
+.compact-list[open] summary .compact-hide { display: inline; }
+.compact-list[open] > .skill-list, .compact-list[open] > .cert-list { margin-top: 6px; }
+#certifications .section-label, .cert-group-header, .cert-date { color: var(--secondary); }
+@media (max-width: 420px) { .skills-grid { grid-template-columns: minmax(0, 1fr); } }
+
 </style>
 </head>
 
@@ -1373,11 +1389,16 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
           <div class="skill-item">ETL / ELT Pipeline Design</div>
           <div class="skill-item">PySpark</div>
           <div class="skill-item">Micro-batch Processing</div>
+          <details class="compact-list">
+            <summary><span class="compact-show">Show 5 more skills</span><span class="compact-hide">Hide 5 additional skills</span></summary>
+            <div class="skill-list">
           <div class="skill-item">Pipeline Unit Testing</div>
           <div class="skill-item">Data Modelling</div>
           <div class="skill-item">Data Warehousing</div>
           <div class="skill-item">Medallion Architecture</div>
           <div class="skill-item">Apache Airflow</div>
+            </div>
+          </details>
         </div>
       </div>
       <div class="skill-group">
@@ -1386,10 +1407,15 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
           <div class="skill-item">Microsoft Fabric (Notebooks, Pipelines, DWH, Lakehouse, SQL DB, Dataflow Gen2)</div>
           <div class="skill-item">Azure Data Factory</div>
           <div class="skill-item">Azure Synapse</div>
+          <details class="compact-list">
+            <summary><span class="compact-show">Show 4 more skills</span><span class="compact-hide">Hide 4 additional skills</span></summary>
+            <div class="skill-list">
           <div class="skill-item">Azure Data Lake Storage</div>
           <div class="skill-item">Azure SQL Database</div>
           <div class="skill-item">Azure Logic Apps</div>
           <div class="skill-item">Event Grid</div>
+            </div>
+          </details>
         </div>
       </div>
       <div class="skill-group">
@@ -1398,8 +1424,13 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
           <div class="skill-item">Databricks (Workflows, Delta Lake, Unity Catalog)</div>
           <div class="skill-item">Power BI</div>
           <div class="skill-item">Alation Data Catalog</div>
+          <details class="compact-list">
+            <summary><span class="compact-show">Show 2 more skills</span><span class="compact-hide">Hide 2 additional skills</span></summary>
+            <div class="skill-list">
           <div class="skill-item">Data Quality Frameworks</div>
           <div class="skill-item">Data Observability</div>
+            </div>
+          </details>
         </div>
       </div>
       <div class="skill-group">
@@ -1408,6 +1439,9 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
           <div class="skill-item">AI-assisted Engineering</div>
           <div class="skill-item">Codex</div>
           <div class="skill-item">Claude (including Cowork)</div>
+          <details class="compact-list">
+            <summary><span class="compact-show">Show 8 more skills</span><span class="compact-hide">Hide 8 additional skills</span></summary>
+            <div class="skill-list">
           <div class="skill-item">ChatGPT</div>
           <div class="skill-item">n8n</div>
           <div class="skill-item">Zapier</div>
@@ -1416,6 +1450,8 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
           <div class="skill-item">Calendar Automation</div>
           <div class="skill-item">NLP / Text Classification</div>
           <div class="skill-item">Generative AI Integration</div>
+            </div>
+          </details>
         </div>
       </div>
       <div class="skill-group">
@@ -1424,9 +1460,14 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
           <div class="skill-item">Azure</div>
           <div class="skill-item">AWS (EKS, CloudWatch, SDK)</div>
           <div class="skill-item">GCP</div>
+          <details class="compact-list">
+            <summary><span class="compact-show">Show 3 more skills</span><span class="compact-hide">Hide 3 additional skills</span></summary>
+            <div class="skill-list">
           <div class="skill-item">Terraform (IaC)</div>
           <div class="skill-item">CI/CD (GitHub, Azure DevOps)</div>
           <div class="skill-item">Docker / Kubernetes</div>
+            </div>
+          </details>
         </div>
       </div>
       <div class="skill-group">
@@ -1435,9 +1476,14 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
           <div class="skill-item">Python</div>
           <div class="skill-item">SQL</div>
           <div class="skill-item">JavaScript / Node.js</div>
+          <details class="compact-list">
+            <summary><span class="compact-show">Show 3 more skills</span><span class="compact-hide">Hide 3 additional skills</span></summary>
+            <div class="skill-list">
           <div class="skill-item">Bash / Shell</div>
           <div class="skill-item">PowerShell</div>
           <div class="skill-item">REST API Design</div>
+            </div>
+          </details>
         </div>
       </div>
       <div class="skill-group">
@@ -1446,6 +1492,9 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
           <div class="skill-item">Salesforce</div>
           <div class="skill-item">HubSpot</div>
           <div class="skill-item">SharePoint</div>
+          <details class="compact-list">
+            <summary><span class="compact-show">Show 11 more skills</span><span class="compact-hide">Hide 11 additional skills</span></summary>
+            <div class="skill-list">
           <div class="skill-item">Xero</div>
           <div class="skill-item">ShiftCare</div>
           <div class="skill-item">Splose</div>
@@ -1457,6 +1506,8 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
           <div class="skill-item">Halo</div>
           <div class="skill-item">SentinelOne</div>
           <div class="skill-item">NCentral</div>
+            </div>
+          </details>
         </div>
       </div>
     </div>
@@ -1483,6 +1534,9 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
           <div class="cert-name">Security, Compliance, and Identity Fundamentals (SC-900)</div>
           <div class="cert-meta"><span class="cert-date">Issued Oct 2024</span></div>
         </div>
+          <details class="compact-list">
+            <summary><span class="compact-show">Show 7 more certifications</span><span class="compact-hide">Hide 7 additional certifications</span></summary>
+            <div class="cert-list">
                 <div class="cert-item">
           <div class="cert-name">Fabric Analytics Engineer Associate (DP-600)</div>
           <div class="cert-meta"><span class="cert-date">Issued Jul 2024</span></div>
@@ -1511,6 +1565,8 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
           <div class="cert-name">Azure Fundamentals (AZ-900)</div>
           <div class="cert-meta"><span class="cert-date">Issued Apr 2020</span></div>
         </div>
+            </div>
+          </details>
       </div>
     </div>
 
@@ -1530,6 +1586,9 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
           <div class="cert-name">Certified Data Engineer Associate</div>
           <div class="cert-meta"><span class="cert-date">Issued Jun 2024</span></div>
         </div>
+          <details class="compact-list">
+            <summary><span class="compact-show">Show 8 more certifications</span><span class="compact-hide">Hide 8 additional certifications</span></summary>
+            <div class="cert-list">
                 <div class="cert-item">
           <div class="cert-name">Certified Associate Developer</div>
           <div class="cert-meta"><span class="cert-date">Issued Jun 2024</span></div>
@@ -1562,6 +1621,8 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
           <div class="cert-name">SQL Analyst Associate</div>
           <div class="cert-meta"><span class="cert-date">Issued Apr 2022</span></div>
         </div>
+            </div>
+          </details>
       </div>
     </div>
 
@@ -1581,6 +1642,9 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
           <div class="cert-name">Professional Scrum Master 1 (PSM1) — Scrum.org</div>
           <div class="cert-meta"><span class="cert-date">Issued Jul 2021</span></div>
         </div>
+          <details class="compact-list">
+            <summary><span class="compact-show">Show 2 more certifications</span><span class="compact-hide">Hide 2 additional certifications</span></summary>
+            <div class="cert-list">
                 <div class="cert-item">
           <div class="cert-name">Terraform Associate (HCTA0-002) — HashiCorp</div>
           <div class="cert-meta"><span class="cert-date">Issued Aug 2020</span></div>
@@ -1589,6 +1653,8 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
           <div class="cert-name">AWS Certified Cloud Practitioner (CLF-C01)</div>
           <div class="cert-meta"><span class="cert-date">Issued Jan 2020</span></div>
         </div>
+            </div>
+          </details>
       </div>
     </div>
 

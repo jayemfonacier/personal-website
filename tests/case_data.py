@@ -16,6 +16,7 @@ class Cards(HTMLParser):
         if self.pending:self.titles.append(data);self.pending=False
 p=Cards();p.feed((ROOT/'index.html').read_text())
 d=json.loads((ROOT/'case-data.json').read_text())
+assets=json.loads((ROOT/'case-icons.json').read_text())
 assert len(d)==len(p.links)==len(p.titles)==19
 assert p.titles==[x['title'] for x in d]
 for item,link in zip(d,p.links):
@@ -26,5 +27,6 @@ for item,link in zip(d,p.links):
     assert all(1<=len(s)<=2 for s in item['stages'])
     assert all(len(n)==2 and all(x.strip() for x in n) for s in item['stages'] for n in s)
     assert all(a in ids and b in ids for a,b in item.get('edges',[]))
+    assert all(k in ids and 1<=len(v)<=2 and all(n in assets for n in v) for k,v in item.get('icons',{}).items())
 assert len(set(p.links))==len({x['slug'] for x in d})==19
 print('19 navigation targets, titles, diagrams, graph nodes and scope statements verified')

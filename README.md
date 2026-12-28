@@ -41,3 +41,7 @@ script for the optional accessibility scan. External assets are blocked during t
 Update expected content and page counts when adding projects.
 
 GitHub Pages serves the site. Treat changes to main as a deployment.
+
+## Compact skills and credentials
+
+Keep a maximum of three representative entries visible per skill or credential group by default. Use native accessible disclosures for the full lists; never silently delete skills, credentials, or issuance dates. Update group counts in the static test when entries change. Technology logos are local, sourced from verified public brand assets, and used only for confirmed components with nearby text labels. See ICON_CREDITS.md.
