@@ -15,3 +15,9 @@ html=(root/'index.html').read_text();assert 'id="github-activity"' in html and '
 assert 'Personal project commits' in html and 'activity-weeks' not in html and 'activity-refresh' not in html.split('id="github-activity"',1)[1].split('</section>',1)[0]
 js=(root/'activity.js').read_text();assert "fetch('/activity.json'" in js and 'github.com' not in js and 'githubusercontent.com' not in js
 print('90 consecutive days, aggregate-only schema, no private endpoints: '+str(sum(x['count'] for x in d['days']))+' commits')
+
+# Heatmap palettes preserve the five density levels in both themes.
+from pathlib import Path
+html=(Path(__file__).resolve().parents[1]/"index.html").read_text()
+for color in ("#c6efdb","#7bd6b1","#159a71","#086b48","#204f3f","#2e8060","#34d399","#86efac"):
+    assert color in html

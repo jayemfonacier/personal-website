@@ -57,6 +57,9 @@ for a in data:
     assert p.counts['input']>=5 and p.counts['details']==len(a['baseline']['components'])+len(a['proposed']['components'])
     assert p.counts['figure']==1
     assert '/architecture-lab/' in p.links
+    if any(n.get('icon')=='databricks' for stage in a['architecture'] for n in stage):
+        red=json.loads((ROOT/'cert-icons.json').read_text())['databricks']['data']
+        assert red in path.read_text(),a['slug']
 assert all('/'+route(a) in (ROOT/'architecture-lab/index.html').read_text() for a in data)
 print(len(data),'static article routes, calculator controls, citations, architecture diagrams, index and preserved homepage order passed')
 # Test the same canonical links as a static HTTP host would serve.

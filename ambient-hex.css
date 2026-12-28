@@ -1,0 +1,18 @@
+/* Subtle, decorative background. Two small compositor layers; zero JS timers. */
+body{isolation:isolate}
+body::before,body::after{
+ content:"";position:fixed;z-index:-1;pointer-events:none;aspect-ratio:1.1;
+ width:clamp(250px,44vw,620px);background-repeat:no-repeat;background-size:contain;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 510'%3E%3Cg fill='none' stroke='%232b5ce6' stroke-width='1.5'%3E%3Cpath d='M140 14H420L550 255 420 496H140L10 255Z'/%3E%3Cpath d='M183 82H377L474 255 377 428H183L86 255Z'/%3E%3C/g%3E%3C/svg%3E");
+ opacity:.075;
+}
+body::before{top:10vh;left:-18vw;animation:hex-drift-a 24s ease-in-out infinite alternate}
+body::after{bottom:-12vh;right:-13vw;transform:rotate(16deg);animation:hex-drift-b 30s ease-in-out infinite alternate;opacity:.055}
+[data-theme="dark"] body::before{opacity:.13}
+[data-theme="dark"] body::after{opacity:.10}
+@keyframes hex-drift-a{from{transform:translate3d(0,0,0) rotate(-9deg)}to{transform:translate3d(26px,34px,0) rotate(-4deg)}}
+@keyframes hex-drift-b{from{transform:translate3d(0,0,0) rotate(16deg)}to{transform:translate3d(-24px,-30px,0) rotate(11deg)}}
+/* Smaller devices retain the design without sustained animation. */
+@media(max-width:640px){body::before,body::after{animation:none;width:320px}body::before{left:-220px;top:16vh}body::after{right:-225px;bottom:-5vh}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+@media print{body::before,body::after{display:none}}

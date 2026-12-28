@@ -1,0 +1,41 @@
+/* Reversible header treatment, scoped to the homepage navigation only. */
+#portfolio-nav{--header-height:64px;position:sticky;top:0;isolation:isolate;background:var(--surface);border-bottom:1px solid var(--muted-border,var(--border));box-shadow:0 2px 9px rgb(0 0 0 / .035)}
+#portfolio-nav .nav-inner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;max-width:1180px;height:var(--header-height);padding-inline:24px;gap:16px}
+#portfolio-nav .nav-logo{white-space:nowrap;padding-right:16px;border-right:1px solid var(--border);line-height:1.25;font-weight:500}
+#portfolio-nav .nav-links{justify-content:center;align-items:center;gap:3px;min-width:0}
+#portfolio-nav .nav-links a,#portfolio-nav .nav-lab-mobile{display:flex;align-items:center;justify-content:center;min-height:38px;padding:4px 8px;border:1px solid transparent;border-radius:7px;line-height:1.2;white-space:nowrap;font-size:.74rem;font-weight:600;letter-spacing:.015em;text-transform:uppercase;color:var(--secondary)}
+#portfolio-nav .nav-links a:hover,#portfolio-nav .nav-lab-mobile:hover{background:var(--subtle);color:var(--body)}
+#portfolio-nav .nav-links a[aria-current="location"],#portfolio-nav .nav-lab-mobile[aria-current="location"]{color:var(--accent);background:var(--accent-muted);border-color:var(--accent)}
+#portfolio-nav .nav-links .nav-lab-link,#portfolio-nav .nav-lab-mobile{font-weight:750}
+#portfolio-nav .nav-right{padding-left:16px;border-left:1px solid var(--border);gap:10px;justify-content:flex-end}
+#portfolio-nav .nav-lab-mobile{display:none}
+#portfolio-nav a:focus-visible,#portfolio-nav button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#portfolio-nav .nav-mobile-toggle{display:none;min-width:44px;min-height:44px;border:1px solid var(--border);border-radius:8px;background:var(--subtle);color:var(--body)}
+#hero,#about,#ai-workflow,#projects,#services,#architecture-lab,#experience,#skills,#certifications,#contact{scroll-margin-top:76px}
+@media(max-width:1060px){
+ #portfolio-nav{--header-height:64px}
+ #portfolio-nav .nav-inner{display:flex;justify-content:space-between;gap:10px;padding-inline:16px}
+ #portfolio-nav .nav-logo{padding-right:0;border:0}
+ #portfolio-nav .nav-right{padding-left:12px}
+ #portfolio-nav .nav-lab-mobile,#portfolio-nav .nav-mobile-toggle{display:flex;align-items:center;justify-content:center}
+ #portfolio-nav .nav-lab-mobile{min-height:44px}
+ #portfolio-nav .nav-links:not(.open){display:none}
+ #portfolio-nav .nav-links.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:absolute;top:var(--header-height);left:0;right:0;gap:7px;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--muted-border,var(--border));padding:12px 16px;max-height:calc(100dvh - var(--header-height));overflow-y:auto;box-shadow:0 10px 20px rgb(0 0 0 / .10)}
+ #portfolio-nav .nav-links a{justify-content:flex-start;text-align:left;min-height:44px;padding:8px 12px;background:var(--subtle);border-color:var(--border)}
+}
+@media(max-width:360px){#portfolio-nav .nav-inner{padding-inline:10px;gap:6px}#portfolio-nav .nav-right{gap:6px;padding-left:7px}#portfolio-nav .nav-logo{font-size:.95rem}#portfolio-nav .nav-lab-mobile{padding-inline:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* A geometric, faceted sapphire accent distinguishes the Lab in the middle. */
+#portfolio-nav .nav-links .nav-lab-link,#portfolio-nav .nav-lab-mobile{
+ position:relative;isolation:isolate;min-width:64px;min-height:38px;padding:6px 12px;letter-spacing:.09em;font-weight:800;color:#fff;background:transparent;border-color:transparent;text-shadow:0 1px 2px #0b225d;
+}
+#portfolio-nav .nav-links .nav-lab-link::before,#portfolio-nav .nav-lab-mobile::before{
+ content:"";position:absolute;inset:0;z-index:-2;clip-path:polygon(18% 0,82% 0,100% 28%,100% 72%,82% 100%,18% 100%,0 72%,0 28%);background:conic-gradient(from 12deg at 50% 50%,#8edcff 0deg,#2451c1 60deg,#2a76d6 120deg,#0a2b71 180deg,#367fe2 235deg,#9ce6ff 300deg,#8edcff 360deg);
+}
+#portfolio-nav .nav-links .nav-lab-link::after,#portfolio-nav .nav-lab-mobile::after{
+ content:"";position:absolute;inset:4px 7px;z-index:-1;clip-path:polygon(12% 0,88% 0,100% 25%,100% 75%,88% 100%,12% 100%,0 75%,0 25%);background:linear-gradient(146deg,#235cb5,#0b2e79 54%,#18468e);box-shadow:inset 0 0 0 1px #568ee5;
+}
+#portfolio-nav .nav-links .nav-lab-link:hover,#portfolio-nav .nav-lab-mobile:hover{color:#fff;background:transparent;filter:brightness(1.14)}
+#portfolio-nav .nav-links .nav-lab-link[aria-current="location"],#portfolio-nav .nav-lab-mobile[aria-current="location"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-muted);color:#fff;background:transparent}
+@media(max-width:1060px){#portfolio-nav .nav-lab-mobile{min-height:44px;min-width:56px}#portfolio-nav .nav-links .nav-lab-item{display:none}}
+@media(max-width:360px){#portfolio-nav .nav-lab-mobile{min-width:49px;padding-inline:8px}}

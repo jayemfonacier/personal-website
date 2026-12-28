@@ -13,6 +13,7 @@
 <meta property="og:description" content="Data architecture, data engineering and AI orchestration portfolio with 19 work case studies.">
 <meta property="og:url" content="https://jmfonacier.dev/">
 <meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/ambient-hex.css?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
@@ -911,21 +912,22 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
 @media(max-width:760px){.nav-links:not(.open){display:none}.nav-mobile-toggle{display:block}.nav-links.open{display:flex;flex-direction:column;position:absolute;top:56px;left:0;right:0;background:var(--bg);padding:16px;gap:12px;border-bottom:1px solid var(--border)}}
 @media(max-width:560px){.workflow-figure{padding:12px}.workflow-top,.workflow-bottom,.workflow-grid{grid-template-columns:minmax(0,1fr)}.workflow-arrow{font-size:0;height:20px}.workflow-arrow::before{content:"↓";font-size:1.1rem}.workflow-grid{gap:7px}.workflow-node{padding:10px}.workflow-down{height:24px}}
 /* Compact privacy-safe activity display; data contains dates and totals only. */
-.activity-subsection{margin-top:42px}.activity-heading{font-size:1.55rem;line-height:1.25;font-weight:600;margin:5px 0 0;color:var(--body)}.activity-card{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:20px;margin-top:24px}
+.activity-subsection{margin-top:42px}.activity-heading{font-size:1.55rem;line-height:1.25;font-weight:600;margin:5px 0 0;color:var(--body)}#github-activity .section-label{color:#086b48}[data-theme=dark] #github-activity .section-label{color:#86efac}.activity-card{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:20px;margin-top:24px}
 .activity-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
 .activity-stats>div{display:flex;flex-direction:column;gap:3px;min-width:0}.activity-stats strong{font-size:clamp(1.1rem,2vw,1.6rem);color:var(--body);font-weight:600;line-height:1.3}.activity-stats span,.activity-refresh,.activity-caption{font-size:.8rem;line-height:1.45;color:var(--secondary)}
 .activity-heatmap{display:grid;grid-template-columns:31px minmax(0,1fr);gap:6px;max-width:100%}.activity-days{display:grid;grid-template-rows:repeat(7,minmax(0,1fr));gap:3px;font-size:.65rem;color:var(--secondary);text-align:right;align-items:center}
-.activity-grid{display:grid;grid-template-rows:repeat(7,minmax(0,1fr));grid-template-columns:repeat(var(--weeks),minmax(0,1fr));grid-auto-flow:column;gap:3px}.activity-cell{display:block;aspect-ratio:1;border-radius:3px;min-width:0}.activity-cell.blank{visibility:hidden}.activity-cell.level-0{background:var(--subtle);border:1px solid var(--border)}.activity-cell.level-1{background:#c4d4fd}.activity-cell.level-2{background:#8cadfa}.activity-cell.level-3{background:#527ff4}.activity-cell.level-4{background:#2451cb}[data-theme=dark] .activity-cell.level-1{background:#26396c}[data-theme=dark] .activity-cell.level-2{background:#3657a0}[data-theme=dark] .activity-cell.level-3{background:#4d7dec}[data-theme=dark] .activity-cell.level-4{background:#8fb4ff}
+.activity-grid{display:grid;grid-template-rows:repeat(7,minmax(0,1fr));grid-template-columns:repeat(var(--weeks),minmax(0,1fr));grid-auto-flow:column;gap:3px}.activity-cell{display:block;aspect-ratio:1;border-radius:3px;min-width:0}.activity-cell.blank{visibility:hidden}.activity-cell.level-0{background:var(--subtle);border:1px solid var(--border)}.activity-cell.level-1{background:#c6efdb}.activity-cell.level-2{background:#7bd6b1}.activity-cell.level-3{background:#159a71}.activity-cell.level-4{background:#086b48}[data-theme=dark] .activity-cell.level-1{background:#204f3f}[data-theme=dark] .activity-cell.level-2{background:#2e8060}[data-theme=dark] .activity-cell.level-3{background:#34d399}[data-theme=dark] .activity-cell.level-4{background:#86efac}
 .activity-legend{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:10px;color:var(--secondary);font-size:.68rem}.activity-legend i{width:12px;height:12px}.activity-details{border-top:1px solid var(--border);padding-top:10px;margin-top:12px;font-size:.8rem;color:var(--secondary)}.activity-details summary{cursor:pointer;color:var(--body);font-weight:500}.activity-details ul{margin:10px 0 0 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;}.activity-refresh{margin-top:12px}.activity-caption{margin-top:10px}
 @media(max-width:560px){.activity-card{padding:12px}.activity-heatmap{grid-template-columns:24px minmax(0,1fr);gap:3px}.activity-grid{gap:2px}.activity-days{gap:2px;font-size:.57rem}.activity-stats{grid-template-columns:1fr 1fr}.activity-stats>div:last-child{grid-column:1/-1}.activity-details ul{grid-template-columns:1fr}.activity-cell{border-radius:2px}}
 </style>
 <link rel="stylesheet" href="/lab-cards.css?v=1">
+<link rel="stylesheet" href="/header-nav.css?v=1">
 </head>
 
 <body>
 
 <!-- ─── NAV ─── -->
-<nav>
+<nav id="portfolio-nav" aria-label="Primary navigation">
   <div class="nav-inner">
     <a href="#hero" class="nav-logo">JM Fonacier</a>
     <ul class="nav-links" id="navLinks">
@@ -933,14 +935,16 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
       <li><a href="#ai-workflow">AI Workflow</a></li>
       <li><a href="#projects">Work Log</a></li>
       <li><a href="#services">Focus</a></li>
+      <li class="nav-lab-item"><a href="#architecture-lab" class="nav-lab-link" aria-label="Architecture Lab">Lab</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#certifications">Certs</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-right">
+      <a href="#architecture-lab" class="nav-lab-mobile" aria-label="Architecture Lab">Lab</a>
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark/light mode"></button>
-      <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+      <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">☰</button>
     </div>
   </div>
 </nav>
@@ -1926,19 +1930,6 @@ toggle.addEventListener('click', () => {
   localStorage.setItem('theme', next);
 });
 
-// ─── MOBILE NAV ───
-const mobileToggle = document.getElementById('mobileToggle');
-const navLinks = document.getElementById('navLinks');
-mobileToggle.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
-  mobileToggle.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
-});
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    mobileToggle.textContent = '☰';
-  });
-});
 // Certification issuer logos, served locally.
 fetch('cert-icons.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(assets=>{
  document.querySelectorAll('[data-cert-icon]').forEach(row=>{
@@ -1999,6 +1990,7 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 </script>
 
+<script src="/header-nav.js?v=1" defer></script>
 <script src="/analytics.js?v=20261228-2" defer></script>
 <script src="/activity.js?v=20261228-2" defer></script>
 </body>
