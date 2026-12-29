@@ -23,7 +23,7 @@
     if(!e||e.model!=='first-parent-v1'||Object.keys(e).length!==6||!keys.every(k=>Number.isSafeInteger(e[k])&&e[k]>=0)||keys.reduce((a,k)=>a+e[k],0)>total)return;
     const low=e.small+4*e.medium+8*e.large+16*e.very_large;
     const round=n=>Math.round(n/10)*10;
-    const fmt=n=>(n<10?n:round(n)).toLocaleString('en-US');
+    const fmt=n=>(n<10?Math.round(n):round(n)).toLocaleString('en-US');
     const included=keys.slice(0,4).reduce((a,k)=>a+e[k],0);
     el('activity-effort').textContent='≈'+fmt((low+4*low*2+low*4)/6)+' h';
     el('activity-effort-range').textContent='Likely: '+fmt(low*2)+' h · Scenario range: '+fmt(low)+'–'+fmt(low*4)+' h';
