@@ -17,7 +17,12 @@ async function run(sequence,{cache=null,storageBlocked=false}={}){
 }
 const check=(r,expected=data)=>{const e=r.el,days=expected.days.slice(-30);assert.equal(e.get('activity-total').textContent,days.reduce((s,d)=>s+d.count,0).toLocaleString('en-US'));assert.equal(e.get('activity-days').textContent,days.filter(d=>d.count).length+' / 30');const cells=e.get('activity-grid').children.filter(x=>x.title);assert.equal(cells.length,30);assert(cells[0].title.startsWith(days[0].date));assert(cells[29].title.startsWith(days[29].date));assert.equal(cells[0].textContent,String(Number(days[0].date.slice(-2))));assert.equal(e.get('activity-loaded').hidden,false);assert.equal(e.get('activity-status').hidden,true);assert(!e.has('activity-weeks')&&!e.has('activity-refresh'))};
 (async()=>{
- const valid=await run([data]);check(valid);assert.deepEqual(JSON.parse(valid.saved),data);assert.equal(valid.calls.length,1);
+ const valid=await run([data]);check(valid);
+ const modeled={...data,days:data.days.map((d,i)=>({...d,count:i===89?1517:0})),effort:{model:'first-parent-v1',small:27,medium:60,large:56,very_large:13,excluded:113}};const estimate=await run([modeled]);check(estimate,modeled);assert.equal(estimate.el.get('activity-effort').textContent,'≈1,850 h');assert.equal(estimate.el.get('activity-effort-range').textContent,'Scenario range: 920–3,690 h');assert.equal(estimate.el.get('activity-effort-tile').hidden,false);
+ const absent={...data};delete absent.effort;assert.equal((await run([absent])).el.get('activity-effort-tile').hidden,true);
+ const invalidEffort={...modeled,effort:{...modeled.effort,small:-1}};const invalidResult=await run([invalidEffort]);check(invalidResult,modeled);assert.equal(invalidResult.el.get('activity-effort-tile').hidden,true);
+ const excessive={...modeled,effort:{...modeled.effort,small:999999}};assert.equal((await run([excessive])).el.get('activity-effort-tile').hidden,true);
+ assert.deepEqual(JSON.parse(valid.saved),data);assert.equal(valid.calls.length,1);
  const older={...data,days:data.days.map((d,i)=>i<60?{...d,count:999}:d)};check(await run([older]),older);
  const retry=await run([null,data]);check(retry);assert.equal(retry.calls.length,2);assert(retry.calls[1].url.startsWith('/activity.json?retry='));assert.equal(retry.calls[1].cache,'no-store');
  const bad=await run([invalid,invalid],{cache:JSON.stringify(data)});check(bad);assert.equal(bad.el.get('activity-stale').hidden,false);assert(!bad.el.has('activity-range'));
