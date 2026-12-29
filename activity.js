@@ -17,11 +17,25 @@
     if(!Number.isFinite(+refreshed)||iso(refreshed)!==data.end)throw Error('Invalid refresh timestamp');
     return {start,end,refreshed};
   }
+  function renderEffort(data,total){
+    const tile=el('activity-effort-tile'),e=data.effort,keys=['small','medium','large','very_large','excluded'];
+    tile.hidden=true;
+    if(!e||e.model!=='first-parent-v1'||Object.keys(e).length!==6||!keys.every(k=>Number.isSafeInteger(e[k])&&e[k]>=0)||keys.reduce((a,k)=>a+e[k],0)>total)return;
+    const low=e.small+4*e.medium+8*e.large+16*e.very_large;
+    const round=n=>Math.round(n/10)*10;
+    const fmt=n=>(n<10?n:round(n)).toLocaleString('en-US');
+    const included=keys.slice(0,4).reduce((a,k)=>a+e[k],0);
+    el('activity-effort').textContent='≈'+fmt(low*2)+' h';
+    el('activity-effort-range').textContent='Scenario range: '+fmt(low)+'–'+fmt(low*4)+' h';
+    el('activity-effort-scope').textContent=included.toLocaleString('en-US')+' substantive changes; '+e.excluded.toLocaleString('en-US')+' excluded changes. Included by size: '+e.small+' small, '+e.medium+' medium, '+e.large+' large, '+e.very_large+' very large.';
+    tile.hidden=false;
+  }
   function render(data,fallback=false){
     const {refreshed}=validate(data);
     const days=data.days.slice(-DISPLAY_DAYS),start=date(days[0].date);
     const counts=days.map(d=>d.count),total=counts.reduce((a,b)=>a+b,0),active=counts.filter(n=>n>0).length;
     el('activity-total').textContent=total.toLocaleString('en-US');el('activity-days').textContent=active+' / '+DISPLAY_DAYS;
+    renderEffort(data,total);
     const hours=Math.max(0,(Date.now()-+refreshed)/3600000);
     el('activity-stale').hidden=!(fallback||hours>48);
     const grid=el('activity-grid');grid.replaceChildren();
