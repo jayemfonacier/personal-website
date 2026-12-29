@@ -25,8 +25,8 @@
     const round=n=>Math.round(n/10)*10;
     const fmt=n=>(n<10?n:round(n)).toLocaleString('en-US');
     const included=keys.slice(0,4).reduce((a,k)=>a+e[k],0);
-    el('activity-effort').textContent='≈'+fmt(low*2)+' h';
-    el('activity-effort-range').textContent='Scenario range: '+fmt(low)+'–'+fmt(low*4)+' h';
+    el('activity-effort').textContent='≈'+fmt((low+4*low*2+low*4)/6)+' h';
+    el('activity-effort-range').textContent='Likely: '+fmt(low*2)+' h · Scenario range: '+fmt(low)+'–'+fmt(low*4)+' h';
     el('activity-effort-scope').textContent=included.toLocaleString('en-US')+' substantive changes; '+e.excluded.toLocaleString('en-US')+' excluded changes. Included by size: '+e.small+' small, '+e.medium+' medium, '+e.large+' large, '+e.very_large+' very large.';
     tile.hidden=false;
   }
