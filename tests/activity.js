@@ -19,6 +19,20 @@ const check=(r,expected=data)=>{const e=r.el,days=expected.days.slice(-30);asser
 (async()=>{
  const valid=await run([data]);check(valid);
  const modeled={...data,days:data.days.map((d,i)=>({...d,count:i===89?1517:0})),effort:{model:'first-parent-v1',small:27,medium:60,large:56,very_large:13,excluded:113}};const estimate=await run([modeled]);check(estimate,modeled);assert.equal(estimate.el.get('activity-effort').textContent,'≈2,000 h');assert.equal(estimate.el.get('activity-effort-range').textContent,'Likely: 1,850 h · Scenario range: 920–3,690 h');assert.equal(estimate.el.get('activity-effort-tile').hidden,false);
+ // Whole hours below ten; nearest ten at/above ten; keep zero legitimate.
+ for(const [small,headline,range] of [
+  [0,'≈0 h','Likely: 0 h · Scenario range: 0–0 h'],
+  [1,'≈2 h','Likely: 2 h · Scenario range: 1–4 h'],
+  [4,'≈9 h','Likely: 8 h · Scenario range: 4–20 h'],
+  [5,'≈10 h','Likely: 10 h · Scenario range: 5–20 h'],
+  [7,'≈20 h','Likely: 10 h · Scenario range: 7–30 h']
+ ]) {
+  const fixture={...modeled,effort:{model:'first-parent-v1',small,medium:0,large:0,very_large:0,excluded:0}};
+  const result=await run([fixture]);check(result,fixture);
+  assert.equal(result.el.get('activity-effort').textContent,headline);
+  assert.equal(result.el.get('activity-effort-range').textContent,range);
+  assert.equal(result.el.get('activity-effort-tile').hidden,false);
+ }
  const absent={...data};delete absent.effort;assert.equal((await run([absent])).el.get('activity-effort-tile').hidden,true);
  const invalidEffort={...modeled,effort:{...modeled.effort,small:-1}};const invalidResult=await run([invalidEffort]);check(invalidResult,modeled);assert.equal(invalidResult.el.get('activity-effort-tile').hidden,true);
  const excessive={...modeled,effort:{...modeled.effort,small:999999}};assert.equal((await run([excessive])).el.get('activity-effort-tile').hidden,true);
