@@ -364,5 +364,13 @@
       "date": "2026-12-29",
       "count": 1
     }
-  ]
+  ],
+  "effort": {
+    "model": "first-parent-v1",
+    "small": 27,
+    "medium": 60,
+    "large": 56,
+    "very_large": 13,
+    "excluded": 113
+  }
 }
