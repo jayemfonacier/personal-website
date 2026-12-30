@@ -851,8 +851,11 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
 }
 
 /* ─── SECTION FADE-IN ─── */
-.reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.55s ease, transform 0.55s ease; }
-.reveal.visible { opacity: 1; transform: translateY(0); }
+/* Content is always readable; reveal is a progressive visual enhancement. */
+.reveal.visible { animation: section-reveal 0.55s ease both; }
+@keyframes section-reveal { from { opacity: 0.8; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .reveal.visible { animation: none; } }
+.reveal:focus-within { animation: none; }
 
 /* Keep the representative entries visible and disclose the full catalog on demand. */
 .skill-group, .cert-group, .compact-list { min-width: 0; }
@@ -1068,7 +1071,7 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
     </ul>
     <div class="nav-right">
       <a href="#architecture-lab" class="nav-lab-mobile" aria-label="Architecture Lab">Lab</a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark/light mode"></button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Dark mode" aria-pressed="false" title="Toggle dark/light mode"></button>
       <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">☰</button>
     </div>
   </div>
@@ -2087,14 +2090,21 @@ h1.hero-name  { animation: fadeUp 0.5s 0.1s ease both; }
 // ─── THEME TOGGLE ───
 const html = document.documentElement;
 const toggle = document.getElementById('themeToggle');
-const saved = localStorage.getItem('theme') || 'light';
-html.setAttribute('data-theme', saved);
+let saved = 'light';
+try {
+  const stored = localStorage.getItem('theme');
+  if (stored === 'light' || stored === 'dark') saved = stored;
+} catch { /* Storage can be unavailable; the page and toggle still work. */ }
+const setTheme = theme => {
+  html.setAttribute('data-theme', theme);
+  toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+};
+setTheme(saved);
 
 toggle.addEventListener('click', () => {
-  const current = html.getAttribute('data-theme');
-  const next = current === 'light' ? 'dark' : 'light';
-  html.setAttribute('data-theme', next);
-  localStorage.setItem('theme', next);
+  const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  setTheme(next);
+  try { localStorage.setItem('theme', next); } catch { /* Session-only toggle. */ }
 });
 
 // Certification issuer logos, served locally.
@@ -2112,16 +2122,18 @@ fetch('cert-icons.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(asset
 }).catch(()=>{ /* neutral credential mark remains */ });
 
 // ─── SCROLL REVEAL ───
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+if ('IntersectionObserver' in window && typeof IntersectionObserver === 'function'
+    && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
 
 </script>
 
