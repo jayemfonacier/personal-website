@@ -1,13 +1,9 @@
 {
-  "as_of": "2027-01-01T00:21:54Z",
-  "start": "2026-10-04",
-  "end": "2027-01-01",
+  "as_of": "2027-01-02T00:21:37Z",
+  "start": "2026-10-05",
+  "end": "2027-01-02",
   "scope": "Selected personal projects; default-branch commits (including agent-assisted work).",
   "days": [
-    {
-      "date": "2026-10-04",
-      "count": 0
-    },
     {
       "date": "2026-10-05",
       "count": 0
@@ -338,39 +334,43 @@
     },
     {
       "date": "2026-12-26",
-      "count": 258
+      "count": 260
     },
     {
       "date": "2026-12-27",
-      "count": 50
+      "count": 51
     },
     {
       "date": "2026-12-28",
-      "count": 72
+      "count": 73
     },
     {
       "date": "2026-12-29",
-      "count": 3
+      "count": 5
     },
     {
       "date": "2026-12-30",
-      "count": 2
+      "count": 5
     },
     {
       "date": "2026-12-31",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2027-01-01",
+      "count": 9
+    },
+    {
+      "date": "2027-01-02",
       "count": 0
     }
   ],
   "effort": {
     "model": "first-parent-v1",
     "small": 27,
-    "medium": 61,
-    "large": 56,
-    "very_large": 13,
+    "medium": 63,
+    "large": 59,
+    "very_large": 16,
     "excluded": 114
   }
 }
